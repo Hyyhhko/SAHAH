@@ -1,838 +1,274 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحدي الشات | منصة الألغاز والتخمين للبث المباشر - 8bjc games</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                        mono: ['Inter', 'monospace']
-                    },
-                    colors: {
-                        brand: {
-                            bg: '#0d0914',
-                            card: '#161022',
-                            cardHover: '#1f1730',
-                            border: '#2b2042',
-                            purple: '#8b5cf6',
-                            purpleLight: '#a78bfa',
-                            purpleDark: '#6d28d9',
-                            kick: '#53fc18',
-                            kickHover: '#45d612',
-                            muted: '#9ca3af'
-                        }
-                    },
-                    boxShadow: {
-                        'purple-glow': '0 0 25px rgba(139, 92, 246, 0.35)',
-                        'kick-glow': '0 0 25px rgba(83, 252, 24, 0.35)',
-                        'kick-strong': '0 0 40px rgba(83, 252, 24, 0.6)'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0d0914;
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(83, 252, 24, 0.07) 0%, transparent 40%);
-            color: #ffffff;
-            font-family: 'Cairo', sans-serif;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0d0914; }
-        ::-webkit-scrollbar-thumb { background: #2b2042; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
-        @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-        .animate-float { animation: floatSlow 3s ease-in-out infinite; }
-        @keyframes popReveal { 0% { opacity: 0; transform: scale(0.85) translateY(15px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
-        .animate-pop { animation: popReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes winnerPulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(83, 252, 24, 0.4); border-color: #53fc18; }
-            50% { box-shadow: 0 0 45px rgba(83, 252, 24, 0.85); border-color: #ffffff; }
-        }
-        .winner-card-glow { animation: winnerPulse 1.5s infinite; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي الشات | 8bjc games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060c;--panel:rgba(22,18,34,.72);--line:rgba(255,255,255,.08);--gold:#f6c453;--gold2:#ffdf8a;--kick:#53fc18;--violet:#8b5cf6;--pink:#ec4899;--red:#ef4444;--muted:#9a95ad;--txt:#f4f2fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+.bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.bg-orbs span{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35;animation:orb 18s ease-in-out infinite alternate}
+.bg-orbs span:nth-child(1){width:560px;height:560px;background:#6d28d9;top:-180px;right:-140px}
+.bg-orbs span:nth-child(2){width:480px;height:480px;background:#53fc18;bottom:-200px;left:-140px;opacity:.13;animation-delay:-6s}
+.bg-orbs span:nth-child(3){width:400px;height:400px;background:#f6c453;top:40%;left:38%;opacity:.1;animation-delay:-12s}
+@keyframes orb{to{transform:translate(70px,-50px) scale(1.18)}}
+.grain{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:3px 3px;pointer-events:none}
+header.top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px 22px;background:rgba(7,6,12,.72);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,#b8860b);box-shadow:0 0 30px rgba(246,196,83,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.brand h1{font-family:'Reem Kufi',Cairo;font-size:27px;line-height:1.1}
+.brand h1 span{background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{font-size:12px;color:var(--muted);margin-top:3px}
+.conn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.input{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px;font:700 14px Cairo;outline:none;transition:.2s;min-width:0}
+.input:focus{border-color:var(--kick);box-shadow:0 0 0 3px rgba(83,252,24,.15)}
+select.input{padding:7px 10px;font-size:13px;cursor:pointer}
+select.input option{background:#161022}
+#kick-input{width:210px}.input.small{width:115px}
+.btn{border:0;cursor:pointer;font:800 14px Cairo;border-radius:12px;padding:10px 16px;transition:.18s;color:var(--txt);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-kick{background:var(--kick);color:#071003;box-shadow:0 0 24px rgba(83,252,24,.35)}.btn-kick:hover:not(:disabled){box-shadow:0 0 38px rgba(83,252,24,.6)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,#c8901e);color:#1a1205;box-shadow:0 0 26px rgba(246,196,83,.35)}.btn-gold:hover:not(:disabled){box-shadow:0 0 40px rgba(246,196,83,.6)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line)}.btn-ghost:hover:not(:disabled){border-color:rgba(246,196,83,.5);background:rgba(246,196,83,.08)}
+.btn-danger{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.btn-icon{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:10px 12px}
+.btn.big{padding:15px 26px;font-size:16px}
+.status{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px}
+.status i{width:9px;height:9px;border-radius:50%;background:#fbbf24}
+.status.on i{background:var(--kick);box-shadow:0 0 10px var(--kick)}.status.on b{color:var(--kick)}
+.status.wait i{background:var(--violet);animation:blink 1s infinite}.status.wait b{color:#c4b5fd}
+.status.off b{color:#fcd34d}
+@keyframes blink{50%{opacity:.3}}
+.tabs{display:flex;gap:10px;padding:18px 22px 0;max-width:1600px;margin:0 auto;overflow-x:auto}
+.tab{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font:800 15px Cairo;padding:14px;border-radius:16px;cursor:pointer;transition:.2s;backdrop-filter:blur(12px)}
+.tab:hover{color:var(--txt);border-color:rgba(246,196,83,.3)}
+.tab.active{color:#1a1205;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#c8901e);border-color:transparent;box-shadow:0 8px 30px rgba(246,196,83,.3)}
+.layout{max-width:1600px;margin:0 auto;padding:16px 22px 30px;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(18px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.stage{padding:26px;position:relative;overflow:hidden;min-height:500px;display:flex;flex-direction:column}
+.stage::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(246,196,83,.55),transparent 35%,transparent 65%,rgba(83,252,24,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.stage.win{animation:winGlow 1.4s infinite}
+@keyframes winGlow{50%{box-shadow:0 0 70px rgba(83,252,24,.45)}}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);color:#ddd6fe}
+.badge.gold{background:rgba(246,196,83,.12);border-color:rgba(246,196,83,.4);color:var(--gold2)}
+.ring{position:relative;width:64px;height:64px}
+.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5}.ring .bgc{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:var(--kick);stroke-linecap:round;stroke-dasharray:163.4;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 20px Cairo}
+.ring.urgent .fg{stroke:var(--red)}.ring.urgent b{color:#fca5a5;animation:blink .5s infinite}
+.q-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:22px 0}
+.q-sub{font-size:13px;font-weight:700;color:var(--gold2);background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.2);padding:5px 16px;border-radius:999px}
+.q-main{font-size:clamp(24px,3.3vw,42px);font-weight:900;line-height:1.55;max-width:840px;animation:pop .45s cubic-bezier(.16,1,.3,1)}
+.q-main.emoji{font-size:clamp(56px,8vw,100px);letter-spacing:8px;animation:pop .45s cubic-bezier(.16,1,.3,1),float 3s ease-in-out infinite .45s}
+.q-main.big{font-size:clamp(40px,6vw,74px);letter-spacing:6px;background:linear-gradient(180deg,#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.flag{width:min(330px,72vw);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);display:block}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(14px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hints{display:flex;flex-direction:column;gap:8px;width:100%;max-width:620px}
+.hint{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);padding:9px 16px;border-radius:12px;font-weight:700;font-size:15px;animation:pop .35s}
+.hint b{color:var(--gold2);margin-left:6px}
+.result{margin:6px 0 14px;padding:18px;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(83,252,24,.13),rgba(83,252,24,.03));border:1px solid rgba(83,252,24,.5);animation:pop .4s}
+.result.fail{background:linear-gradient(135deg,rgba(246,196,83,.12),rgba(246,196,83,.03));border-color:rgba(246,196,83,.5)}
+.r-title{font-size:14px;font-weight:800;color:var(--kick)}.result.fail .r-title{color:var(--gold2)}
+.r-name{font-size:clamp(26px,3vw,40px);font-weight:900;margin:4px 0}
+.r-sub{font-size:13px;color:var(--muted);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.controls .big{flex:1;min-width:200px}
+.settings-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin-top:14px;font-size:13px;color:var(--muted);font-weight:700}
+.settings-row label{display:flex;align-items:center;gap:8px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
+.switch input{display:none}
+.switch span{flex:0 0 40px;width:40px;height:22px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:.2s}
+.switch span::after{content:'';position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+span{background:var(--kick)}.switch input:checked+span::after{right:21px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:8px}
+.cat{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;color:var(--txt);font:800 13px Cairo;display:flex;align-items:center;gap:8px;transition:.2s}
+.cat:hover{border-color:rgba(246,196,83,.35)}
+.cat small{font-size:10px;color:var(--muted);background:rgba(255,255,255,.07);padding:1px 7px;border-radius:999px}
+.cat.active{border-color:var(--gold);background:rgba(246,196,83,.1);box-shadow:0 0 20px rgba(246,196,83,.2)}
+.side{display:flex;flex-direction:column;gap:18px;position:sticky;top:96px}
+.panel{padding:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.panel-head h3{font-size:16px;font-weight:900}
+.lb{display:flex;flex-direction:column;gap:7px;max-height:330px;overflow-y:auto}
+.lb-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.lb-row.top1{background:linear-gradient(135deg,rgba(246,196,83,.2),rgba(246,196,83,.04));border-color:rgba(246,196,83,.5)}
+.lb-rank{width:26px;text-align:center;font-weight:900}
+.lb-name{flex:1;min-width:0;font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-name small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.lb-pts{font:900 13px Cairo;color:var(--gold2);background:rgba(246,196,83,.1);padding:4px 10px;border-radius:9px}
+.feed{height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.msg{padding:5px 9px;border-radius:9px;line-height:1.6;word-break:break-word}
+.msg .u{font-weight:800;color:#c4b5fd;margin-left:5px}
+.msg.win{background:rgba(83,252,24,.14);border:1px solid rgba(83,252,24,.5)}.msg.win .u{color:var(--kick)}
+.msg.join{background:rgba(246,196,83,.08)}.msg.join .u{color:var(--gold2)}
+.msg.sys{background:rgba(255,255,255,.04);color:var(--muted)}.msg.sys .u{color:var(--gold)}
+.tag{font-size:10px;font-weight:900;padding:1px 6px;border-radius:5px;margin-right:5px;background:var(--kick);color:#000}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:24px 8px}
+.cmds{font-size:12px;color:var(--muted);line-height:2}
+.cmds code{background:rgba(246,196,83,.12);color:var(--gold2);padding:1px 7px;border-radius:6px;font-family:Cairo;font-weight:800}
+.rl-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;margin-top:20px}
+.wheel-wrap{position:relative;width:100%;max-width:480px;margin:10px auto 0;aspect-ratio:1}
+.wheel-wrap canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px rgba(246,196,83,.28),0 0 0 15px rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(139,92,246,.35)}
+.pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:36px solid var(--gold);filter:drop-shadow(0 4px 12px rgba(246,196,83,.8));z-index:2}
+.rl-side{display:flex;flex-direction:column;gap:14px}
+.callout{padding:18px;border-radius:18px;text-align:center;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.4);min-height:130px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.big-name{font-size:30px;font-weight:900;color:var(--gold2);word-break:break-all}
+.meter{position:relative;display:flex;height:50px;border-radius:14px;overflow:hidden;margin-top:12px;border:1px solid var(--line);font-weight:900;font-size:13px}
+.meter .zk{background:linear-gradient(90deg,#991b1b,#ef4444);display:grid;place-items:center}
+.meter .zs{flex:1;background:linear-gradient(90deg,#15803d,#22c55e);display:grid;place-items:center}
+.needle{position:absolute;top:0;bottom:0;right:50%;width:5px;background:#fff;border-radius:4px;box-shadow:0 0 14px #fff;transform:translateX(50%)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+input[type=range]{accent-color:var(--gold);width:100%}
+.stat-line{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800}
+.stat-line span{background:rgba(255,255,255,.05);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.players{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow-y:auto;padding:2px}
+.pl{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:12px;font-weight:800}
+.pl.out{opacity:.38;text-decoration:line-through}
+.pl.pickable{cursor:pointer;border-color:rgba(239,68,68,.55)}.pl.pickable:hover{background:rgba(239,68,68,.22)}
+.pl button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:11px}
+.ng-big{font-size:clamp(80px,11vw,140px);font-weight:900;line-height:1;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(246,196,83,.3))}
+.range-track{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.06);width:100%;max-width:620px;direction:ltr;overflow:hidden}
+.range-fill{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--violet),var(--kick));border-radius:999px;transition:.4s}
+.guess-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:700px}
+.guess{padding:5px 11px;border-radius:10px;font-size:13px;font-weight:800;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.guess.up{border-color:rgba(83,252,24,.45)}.guess.down{border-color:rgba(239,68,68,.45)}
+.wy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.wy-opt{position:relative;overflow:hidden;border-radius:22px;padding:26px 18px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px;transition:.3s}
+.wy-fill{position:absolute;bottom:0;left:0;right:0;height:0;transition:height .5s;z-index:0}
+.wy-opt>*:not(.wy-fill){position:relative;z-index:1}
+.wy-opt.a .wy-fill{background:linear-gradient(0deg,rgba(139,92,246,.55),rgba(139,92,246,.08))}
+.wy-opt.b .wy-fill{background:linear-gradient(0deg,rgba(236,72,153,.5),rgba(236,72,153,.08))}
+.wy-key{font-size:13px;font-weight:900;color:var(--gold2)}
+.wy-txt{font-size:clamp(20px,2.4vw,30px);font-weight:900}
+.wy-pct{font-size:38px;font-weight:900}
+.wy-opt.lead{border-color:var(--gold);box-shadow:0 0 34px rgba(246,196,83,.3)}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal .glass{width:100%;max-width:460px;padding:24px;animation:pop .35s}
+.modal form{display:flex;flex-direction:column;gap:12px}
+#toasts{position:fixed;bottom:20px;left:20px;z-index:70;display:flex;flex-direction:column;gap:8px;max-width:340px}
+.toast{background:rgba(22,18,34,.96);border:1px solid var(--line);border-right:4px solid var(--violet);padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pop .3s;transition:.3s}
+.toast.success{border-right-color:var(--kick)}.toast.warning{border-right-color:var(--gold)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:780px){.rl-grid{grid-template-columns:1fr}.wy-grid{grid-template-columns:1fr}#kick-input{width:150px}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-brand-kick selection:text-black">
+<body>
+<div class="bg-orbs"><span></span><span></span><span></span></div><div class="grain"></div>
+<canvas id="confetti"></canvas>
+<div id="toasts"></div>
 
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+<header class="top">
+  <div class="brand">
+    <div class="logo">⚡</div>
+    <div><h1>تحدي <span>الشات</span></h1><p>ألعاب تفاعلية لبثوث Kick — 8bjc games</p></div>
+  </div>
+  <div class="conn">
+    <div class="status off" id="status"><i></i><b id="status-text">غير متصل</b></div>
+    <input id="kick-input" class="input" placeholder="اسم القناة أو رابطها" dir="auto">
+    <input id="chatroom-input" class="input small" placeholder="رقم الغرفة" inputmode="numeric" dir="ltr" title="اختياري — إذا ما انجاب تلقائياً">
+    <button id="btn-connect" class="btn btn-kick" onclick="startChatPolling()">⚡ ربط الشات</button>
+    <button id="btn-disconnect" class="btn btn-danger hidden" onclick="stopChatPolling()">إيقاف</button>
+    <button id="btn-sound" class="btn btn-icon" onclick="toggleSound()" title="الصوت">🔊</button>
+  </div>
+</header>
 
-    <header class="bg-brand-card/90 backdrop-blur-md border-b border-brand-border sticky top-0 z-30">
-        <div class="max-w-[1650px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-purpleDark flex items-center justify-center text-white font-black text-2xl shadow-purple-glow border border-brand-purpleLight/30 select-none">⚡</div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-l from-white via-purple-200 to-brand-purpleLight bg-clip-text text-transparent">تحدي الشات</h1>
-                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-brand-kick/15 text-brand-kick border border-brand-kick/30 font-mono">KICK LIVE</span>
-                    </div>
-                    <p class="text-xs text-brand-muted hidden sm:block">منصة الألغاز، الأمثال، والتخمين التفاعلية للبث المباشر</p>
-                </div>
-            </div>
+<nav class="tabs">
+  <button class="tab active" data-tab="quiz" onclick="switchTab('quiz')">🎯 التحديات</button>
+  <button class="tab" data-tab="roulette" onclick="switchTab('roulette')">🎡 روليت الطرد</button>
+  <button class="tab" data-tab="number" onclick="switchTab('number')">🔢 خمن الرقم</button>
+  <button class="tab" data-tab="wyr" onclick="switchTab('wyr')">⚖️ وش تفضل</button>
+</nav>
 
-            <div class="flex flex-wrap items-center gap-2 flex-1 max-w-3xl justify-end">
-                <div id="status-badge" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-bg border border-brand-border text-xs font-bold">
-                    <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                    <span id="status-text" class="text-amber-300">غير متصل</span>
-                </div>
-
-                <div class="relative w-32">
-                    <input type="text" id="chatroom-input" value="5393201" inputmode="numeric" placeholder="رقم الغرفة" dir="ltr"
-                        class="w-full bg-brand-bg border border-brand-border focus:border-brand-kick rounded-xl py-2 px-3 text-sm font-bold text-white placeholder-brand-muted/60 focus:outline-none transition">
-                </div>
-
-                <div class="relative flex-1 min-w-[180px] max-w-xs">
-                    <input type="text" id="kick-input" value="d7_ll" placeholder="اسم قناة Kick (مثال: d7_ll)" dir="auto"
-                        class="w-full bg-brand-bg border border-brand-border focus:border-brand-kick rounded-xl py-2 px-3.5 text-sm font-bold text-white placeholder-brand-muted/60 focus:outline-none transition">
-                </div>
-
-                <button id="btn-connect" onclick="startChatPolling()"
-                    class="bg-brand-kick hover:bg-brand-kickHover text-black font-black text-sm px-4 py-2 rounded-xl transition active:scale-95 flex items-center gap-1.5 shadow-kick-glow cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    <span>ربط الشات</span>
-                </button>
-                <button id="btn-disconnect" onclick="stopChatPolling()"
-                    class="hidden bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 font-bold text-sm px-3 py-2 rounded-xl transition cursor-pointer">
-                    إيقاف
-                </button>
-
-                <button onclick="toggleSound()" id="btn-sound" title="المؤثرات الصوتية"
-                    class="p-2 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-purple text-white transition cursor-pointer">
-                    <svg id="icon-sound-on" class="w-5 h-5 text-brand-kick" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                    <svg id="icon-sound-off" class="w-5 h-5 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
-                </button>
-            </div>
+<main class="layout">
+  <section>
+    <!-- ========== التحديات ========== -->
+    <div id="tab-quiz" class="tab-pane">
+      <div class="cats" id="cats"></div>
+      <div class="glass stage" id="quiz-stage">
+        <div class="stage-head">
+          <div class="badges"><span class="badge" id="q-cat">🎲 مكس شامل</span><span class="badge gold" id="q-pts">+100 نقطة</span></div>
+          <div class="ring" id="q-ring"><svg width="64" height="64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><b>30</b></div>
         </div>
-    </header>
-
-    <main class="flex-1 max-w-[1650px] w-full mx-auto p-4 flex flex-col gap-5">
-        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            <button onclick="selectGameMode('all')" id="mode-btn-all" class="mode-card group relative overflow-hidden rounded-2xl p-3.5 text-right border-2 border-brand-purple bg-brand-card shadow-purple-glow transition-all cursor-pointer">
-                <div class="flex items-center justify-between mb-1"><span class="text-2xl">🎲</span><span class="text-[10px] font-extrabold bg-brand-purple text-white px-2 py-0.5 rounded-full">شامل</span></div>
-                <div class="font-black text-sm sm:text-base text-white">الوضع الشامل (مكس)</div>
-                <div class="text-[11px] text-brand-muted mt-0.5">تشكيلة عشوائية من كل الألعاب</div>
-            </button>
-            <button onclick="selectGameMode('emoji')" id="mode-btn-emoji" class="mode-card group relative overflow-hidden rounded-2xl p-3.5 text-right border border-brand-border bg-brand-card hover:bg-brand-cardHover transition-all cursor-pointer">
-                <div class="flex items-center justify-between mb-1"><span class="text-2xl">🎭</span><span class="text-[10px] font-bold bg-brand-bg text-brand-purpleLight border border-brand-border px-2 py-0.5 rounded-full">تخمين</span></div>
-                <div class="font-black text-sm sm:text-base text-white">خمن الإيموجي</div>
-                <div class="text-[11px] text-brand-muted mt-0.5">أفلام، ألعاب، دول، ومشاهير</div>
-            </button>
-            <button onclick="selectGameMode('riddle')" id="mode-btn-riddle" class="mode-card group relative overflow-hidden rounded-2xl p-3.5 text-right border border-brand-border bg-brand-card hover:bg-brand-cardHover transition-all cursor-pointer">
-                <div class="flex items-center justify-between mb-1"><span class="text-2xl">🧠</span><span class="text-[10px] font-bold bg-brand-bg text-brand-kick border border-brand-border px-2 py-0.5 rounded-full">ذكاء</span></div>
-                <div class="font-black text-sm sm:text-base text-white">ألغاز وفوازير</div>
-                <div class="text-[11px] text-brand-muted mt-0.5">ألغاز ذكية تختبر سرعة الشات</div>
-            </button>
-            <button onclick="selectGameMode('proverb')" id="mode-btn-proverb" class="mode-card group relative overflow-hidden rounded-2xl p-3.5 text-right border border-brand-border bg-brand-card hover:bg-brand-cardHover transition-all cursor-pointer">
-                <div class="flex items-center justify-between mb-1"><span class="text-2xl">📜</span><span class="text-[10px] font-bold bg-brand-bg text-amber-300 border border-brand-border px-2 py-0.5 rounded-full">ثقافة</span></div>
-                <div class="font-black text-sm sm:text-base text-white">أكمل المثل والجملة</div>
-                <div class="text-[11px] text-brand-muted mt-0.5">أمثال خليجية وعربية ومعلومات</div>
-            </button>
-            <button onclick="selectGameMode('who')" id="mode-btn-who" class="mode-card col-span-2 sm:col-span-1 group relative overflow-hidden rounded-2xl p-3.5 text-right border border-brand-border bg-brand-card hover:bg-brand-cardHover transition-all cursor-pointer">
-                <div class="flex items-center justify-between mb-1"><span class="text-2xl">🕵️‍♂️</span><span class="text-[10px] font-bold bg-brand-bg text-pink-400 border border-brand-border px-2 py-0.5 rounded-full">تلميحات</span></div>
-                <div class="font-black text-sm sm:text-base text-white">خمن من أنا؟</div>
-                <div class="text-[11px] text-brand-muted mt-0.5">3 تلميحات متدرجة والنقاط تقل!</div>
-            </button>
-        </section>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <section class="lg:col-span-8 flex flex-col gap-4">
-                <div id="arena-card" class="bg-brand-card border-2 border-brand-border rounded-3xl p-5 sm:p-8 shadow-2xl relative overflow-hidden min-h-[430px] flex flex-col justify-between transition-all">
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-brand-border/80">
-                        <div class="flex items-center gap-2">
-                            <span id="q-category-badge" class="px-3 py-1 rounded-xl bg-brand-purple/20 border border-brand-purple/40 text-brand-purpleLight text-xs font-extrabold">🎭 خمن الإيموجي</span>
-                            <span id="q-points-badge" class="px-3 py-1 rounded-xl bg-brand-kick/15 border border-brand-kick/30 text-brand-kick text-xs font-black font-mono">+100 نقطة</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="flex items-center gap-1.5 bg-brand-bg border border-brand-border px-3 py-1.5 rounded-xl">
-                                <span class="text-xs text-brand-muted">الوقت:</span>
-                                <span id="timer-text" class="text-base font-black font-mono text-white">30</span>
-                                <span class="text-xs text-brand-muted">ث</span>
-                            </div>
-                            <button onclick="openCustomQuestionModal()" class="px-3 py-1.5 rounded-xl bg-brand-bg hover:bg-brand-cardHover border border-brand-border text-xs font-bold text-brand-purpleLight hover:text-white transition cursor-pointer">+ سؤال مخصص</button>
-                        </div>
-                    </div>
-
-                    <div class="w-full h-2 bg-brand-bg rounded-full overflow-hidden my-3">
-                        <div id="timer-bar" class="h-full bg-gradient-to-l from-brand-kick via-brand-purple to-brand-purpleDark transition-all duration-300" style="width: 100%;"></div>
-                    </div>
-
-                    <div id="question-stage" class="my-auto py-4 text-center flex flex-col items-center justify-center gap-4">
-                        <div id="q-subtitle" class="text-xs sm:text-sm font-bold text-brand-purpleLight bg-brand-purple/10 px-4 py-1 rounded-full">اكتب الإجابة الصحيحة في شات البث مباشرة!</div>
-                        <div id="q-main-display" class="text-3xl sm:text-5xl font-black text-white leading-snug tracking-wide max-w-2xl mx-auto">اضغط "بدء الجولة" لبدء التحدي!</div>
-                        <div id="hints-container" class="w-full max-w-xl flex flex-col gap-2 mt-2"></div>
-                    </div>
-
-                    <div id="round-result-banner" class="hidden mt-3 p-4 rounded-2xl bg-brand-bg border-2 border-brand-kick text-center animate-pop">
-                        <div id="result-title" class="text-xs font-extrabold text-brand-kick mb-1">🎉 إجابة صحيحة وأسرع بطل في الشات!</div>
-                        <div id="result-winner-name" class="text-2xl sm:text-3xl font-black text-white font-mono">Username</div>
-                        <div id="result-answer-text" class="text-sm font-bold text-brand-purpleLight mt-1">الإجابة الصحيحة: ...</div>
-                    </div>
-
-                    <div class="pt-4 mt-4 border-t border-brand-border/80 flex flex-wrap items-center justify-center gap-3">
-                        <button id="btn-start-round" onclick="startNewRound()" class="flex-1 min-w-[160px] py-3.5 px-6 rounded-2xl bg-brand-kick hover:bg-brand-kickHover text-black font-black text-base shadow-kick-glow transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <span>بدء الجولة / التالي</span>
-                        </button>
-                        <button id="btn-reveal-hint" onclick="revealNextHint()" disabled class="py-3.5 px-5 rounded-2xl bg-brand-purple/20 hover:bg-brand-purple/30 disabled:opacity-40 disabled:cursor-not-allowed border border-brand-purple/50 text-brand-purpleLight font-extrabold text-sm transition flex items-center gap-2 cursor-pointer">
-                            <span>💡 كشف تلميح</span>
-                        </button>
-                        <button id="btn-reveal-answer" onclick="endRoundWithoutWinner()" disabled class="py-3.5 px-5 rounded-2xl bg-brand-bg hover:bg-brand-cardHover disabled:opacity-40 disabled:cursor-not-allowed border border-brand-border text-brand-muted hover:text-white font-bold text-sm transition cursor-pointer">
-                            👁️ إظهار الحل
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-brand-card border border-brand-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="flex items-center gap-2 text-xs font-bold text-brand-purpleLight shrink-0">
-                        <span class="w-2 h-2 rounded-full bg-brand-kick animate-ping"></span>
-                        <span>محاكي الشات:</span>
-                    </div>
-                    <form onsubmit="handleSimulatedSubmit(event)" class="flex flex-1 w-full gap-2">
-                        <input type="text" id="sim-user" value="Saud_KSA" placeholder="اسم المتابع" class="w-28 sm:w-36 bg-brand-bg border border-brand-border rounded-xl px-3 py-2 text-xs font-bold text-brand-kick focus:outline-none">
-                        <input type="text" id="sim-msg" placeholder="اكتب تخمينك هنا..." class="flex-1 bg-brand-bg border border-brand-border focus:border-brand-purple rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
-                        <button type="submit" class="bg-brand-purple hover:bg-brand-purpleDark text-white font-extrabold text-xs px-4 py-2 rounded-xl transition cursor-pointer">إرسال</button>
-                    </form>
-                    <button onclick="simulateCorrectGuess()" class="w-full sm:w-auto bg-brand-kick/15 hover:bg-brand-kick/25 text-brand-kick border border-brand-kick/30 font-extrabold text-xs px-3 py-2 rounded-xl transition shrink-0 cursor-pointer">⚡ محاكاة فوز</button>
-                </div>
-            </section>
-
-            <aside class="lg:col-span-4 flex flex-col gap-4">
-                <div class="bg-brand-card border border-brand-border rounded-3xl p-4 shadow-xl">
-                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-brand-border">
-                        <h2 class="font-black text-base flex items-center gap-2"><span class="text-xl">🏆</span><span>متصدرو البث</span></h2>
-                        <button onclick="resetLeaderboard()" class="text-[11px] font-bold text-red-400 hover:text-red-300 bg-red-500/10 px-2.5 py-1 rounded-lg transition cursor-pointer">تصفير النقاط</button>
-                    </div>
-                    <div id="leaderboard-list" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
-                </div>
-
-                <div class="bg-brand-card border border-brand-border rounded-3xl p-4 shadow-xl flex flex-col h-[310px]">
-                    <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-brand-border">
-                        <h3 class="font-black text-sm flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-kick"></span><span>رسائل الشات المباشرة</span></h3>
-                        <span id="chat-msg-counter" class="text-[11px] font-mono text-brand-muted">0 رسالة</span>
-                    </div>
-                    <div id="chat-feed" class="flex-1 overflow-y-auto space-y-1.5 text-xs pr-1">
-                        <div class="bg-brand-bg/70 text-brand-muted p-2.5 rounded-xl leading-relaxed">
-                            جاري الاتصال المباشر بشات <strong class="text-brand-kick">d7_ll</strong>...
-                        </div>
-                    </div>
-                </div>
-            </aside>
+        <div class="q-body">
+          <div class="q-sub" id="q-sub">أول واحد يكتب الإجابة الصحيحة بالشات يفوز</div>
+          <div class="q-main" id="q-main">اختر نوع التحدي واضغط «ابدأ» 🚀</div>
+          <div class="hints" id="q-hints"></div>
         </div>
-    </main>
-
-    <footer class="border-t border-brand-border/70 bg-brand-card/50 py-3 px-4 text-center text-xs text-brand-muted">
-        <span>8bjc games</span> — منصة تحدي الشات التفاعلية لبثوث Kick
-    </footer>
-
-    <div id="custom-q-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-brand-card border border-brand-kick rounded-3xl max-w-md w-full p-6 shadow-2xl animate-pop">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-brand-border">
-                <h3 class="text-lg font-black text-white">➕ إضافة سؤال مخصص للبث</h3>
-                <button onclick="closeModal('custom-q-modal')" class="text-brand-muted hover:text-white text-xl font-bold cursor-pointer">✕</button>
-            </div>
-            <form onsubmit="saveCustomQuestion(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-bold text-brand-muted mb-1">السؤال أو اللغز أو الإيموجي:</label>
-                    <input type="text" id="custom-q-prompt" required placeholder="مثال: ما هي عاصمة سلطنة عمان؟" class="w-full bg-brand-bg border border-brand-border focus:border-brand-kick rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-brand-muted mb-1">الإجابات المقبولة (افصل بينها بفاصلة):</label>
-                    <input type="text" id="custom-q-answers" required placeholder="مثال: مسقط, مدينة مسقط" class="w-full bg-brand-bg border border-brand-border focus:border-brand-kick rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-brand-muted mb-1">تلميح (اختياري):</label>
-                    <input type="text" id="custom-q-hint" placeholder="مثال: تبدأ بحرف الميم" class="w-full bg-brand-bg border border-brand-border focus:border-brand-kick rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-brand-kick hover:bg-brand-kickHover text-black font-black text-sm transition cursor-pointer">تشغيل السؤال الآن!</button>
-            </form>
+        <div class="result hidden" id="q-result"></div>
+        <div class="controls">
+          <button class="btn btn-kick big" onclick="quizStart()">▶ ابدأ / التالي</button>
+          <button class="btn btn-ghost" id="q-hint-btn" onclick="quizHint()" disabled>💡 تلميح</button>
+          <button class="btn btn-ghost" id="q-reveal-btn" onclick="quizEnd(null)" disabled>👁️ الحل</button>
+          <button class="btn btn-ghost" onclick="openModal()">➕ سؤال مخصص</button>
         </div>
+        <div class="settings-row">
+          <label>⏱️ وقت السؤال
+            <select class="input" id="q-dur"><option value="15">15 ث</option><option value="20">20 ث</option><option value="30" selected>30 ث</option><option value="45">45 ث</option><option value="60">60 ث</option></select>
+          </label>
+          <label class="switch"><input type="checkbox" id="q-auto"><span></span> السؤال الجاي تلقائياً</label>
+        </div>
+      </div>
     </div>
 
-    <script>
-        const QUESTION_BANK = [
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (أفلام)', prompt: '🦁👑🌅', answers: ['الاسد الملك', 'الأسد الملك', 'سيمبا', 'lion king'], hints: ['فيلم ديزني شهير بطله شبل صغير', 'اسمه سيمبا وعمه سكار'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (أفلام)', prompt: '🚢🧊💔🎻', answers: ['تايتنك', 'تيتانيك', 'titanic'], hints: ['سفينة عملاقة غرقت في المحيط الأطلسي', 'بطولة ليوناردو دي كابريو'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (ألعاب)', prompt: '⛏️💎🧱🟩', answers: ['ماين كرافت', 'ماينكرافت', 'minecraft'], hints: ['لعبة بناء ومكعبات شهيرة جداً', 'تبحث فيها عن الدايموند وتحذر من الكريبر'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (رياضة)', prompt: '⚽🐐🇦🇷🏆', answers: ['ميسي', 'ليونيل ميسي', 'messi'], hints: ['لاعب كرة قدم أرجنتيني أسطوري', 'حقق كأس العالم 2022 في قطر'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (دول)', prompt: '🏜️🐪☕🌴', answers: ['السعودية', 'المملكة العربية السعودية', 'السعوديه'], hints: ['أكبر دولة في شبه الجزيرة العربية', 'عاصمتها الرياض'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (أفلام)', prompt: '🕷️🕸️🏙️🧑🏻', answers: ['سبايدرمان', 'الرجل العنكبوت', 'spiderman', 'spider man'], hints: ['بطل خارق يطلق الشباك من يديه', 'اسمه الحقيقي بيتر باركر'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (ألعاب)', prompt: '🚗⚽🚀🏟️', answers: ['روكيت ليق', 'روكت ليق', 'rocket league'], hints: ['لعبة كرة قدم بالسيارات النفاثة', 'تطير بالسيارة لتسجل هدفاً'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (مسلسلات)', prompt: '🦑🟢🔴💰', answers: ['لعبة الحبار', 'سكويد قيم', 'squid game'], hints: ['مسلسل كوري شهير على نتفليكس', 'ضوء أخضر ضوء أحمر'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (أفلام)', prompt: '🦇🌃🃏🚗', answers: ['باتمان', 'الرجل الوطواط', 'batman'], hints: ['حامي مدينة جوثام', 'عدوه اللدود الجوكر'], points: 100 },
-            { mode: 'emoji', category: '🎭 خمن الإيموجي (ألعاب)', prompt: '🔫🪂🏝️🐔', answers: ['ببجي', 'pubg'], hints: ['لعبة باتل رويال شهيرة', 'الفائز يحصل على عشاء الدجاج'], points: 100 },
-            { mode: 'riddle', category: '🧠 ألغاز وفوازير', prompt: 'شيء يمشي بلا أرجل ويبكي بلا عيون، فما هو؟', answers: ['السحاب', 'الغيم', 'السحابة', 'الغيمة', 'السحب'], hints: ['يوجد في السماء', 'ينزل منه المطر'], points: 120 },
-            { mode: 'riddle', category: '🧠 ألغاز وفوازير', prompt: 'ما هو الشيء الذي كلما أخذت منه كبر، وكلما أضفت إليه صغر؟', answers: ['الحفرة', 'الحفره'], hints: ['تكون في الأرض أو الرمل', 'نحفرها بالمعول'], points: 120 },
-            { mode: 'riddle', category: '🧠 ألغاز وفوازير', prompt: 'ما هو الشيء الذي يكتب ولا يقرأ؟', answers: ['القلم', 'قلم'], hints: ['أداة مدرسية أساسية', 'نمسكه باليد للكتابة'], points: 120 },
-            { mode: 'riddle', category: '🧠 ألغاز وفوازير', prompt: 'له أسنان كثيرة ولكنه لا يعض أبداً، فما هو؟', answers: ['المشط', 'مشط'], hints: ['نستخدمه أمام المرآة', 'يُستخدم لتسريح الشعر'], points: 120 },
-            { mode: 'riddle', category: '🧠 ألغاز وفوازير', prompt: 'ما هو الشيء الذي يدخل مبلولاً ويخرج ناشفاً؟', answers: ['الخبز', 'الخبز في الفرن', 'العجين'], hints: ['يُؤكل يومياً على السفرة', 'يدخل الفرن عجيناً'], points: 120 },
-            { mode: 'proverb', category: '📜 أكمل المثل الشعبي', prompt: 'اللي ما يعرف الصقر ...', answers: ['يشويه'], hints: ['كلمة واحدة تدل على الطبخ على النار', 'يبدأ بحرف الياء'], points: 100 },
-            { mode: 'proverb', category: '📜 أكمل المثل الشعبي', prompt: 'الباب اللي يجيك منه ريح ...', answers: ['سده واستريح', 'سده و استريح'], hints: ['كلمتان: أغلقه وارتَح', 'تبدأ بـ سده'], points: 100 },
-            { mode: 'proverb', category: '📜 أكمل المثل الشعبي', prompt: 'عصفور باليد خير من ...', answers: ['عشرة على الشجرة', 'عشره على الشجره', 'عشرة فوق الشجرة'], hints: ['رقم 10 ومكان الطيور', 'عشرة على ...'], points: 100 },
-            { mode: 'proverb', category: '📜 أكمل المثل الشعبي', prompt: 'مد رجولك على قد ...', answers: ['لحافك', 'الحافك'], hints: ['الغطاء الذي تتغطى به وقت النوم', 'كلمة واحدة'], points: 100 },
-            { mode: 'proverb', category: '📜 أكمل المثل الشعبي', prompt: 'إذا كان الكلام من فضة فالسكوت من ...', answers: ['ذهب', 'الذهب'], hints: ['معدن ثمين أصفر اللون', 'أغلى من الفضة'], points: 100 },
-            { mode: 'who', category: '🕵️‍♂️ خمن من أنا؟', prompt: 'التلميح الأول: وُلدت في جزيرة ماديرا عام 1985...', answers: ['كريستيانو', 'رونالدو', 'كريستيانو رونالدو', 'الدون', 'cristiano', 'ronaldo'], hints: ['التلميح الثاني: الهداف التاريخي لدوري أبطال أوروبا وريال مدريد', 'التلميح الثالث: ألعب حالياً في نادي النصر السعودي واحتفالي الشهير SIUUU'], points: 150 },
-            { mode: 'who', category: '🕵️‍♂️ خمن من أنا؟', prompt: 'التلميح الأول: أنا يوتيوبر وستريمر سعودي مشهور في فورتنايت والألعاب...', answers: ['شونق', 'شونق بونق', 'احمد شونق', 'shongxbong', 'shong'], hints: ['التلميح الثاني: أحد مؤسسي وأعضاء كلان باور (POWR)', 'التلميح الثالث: اسمي الحقيقي أحمد القحطاني ولدي ملايين المتابعين على يوتيوب وكيك'], points: 150 }
-        ];
-
-        let selectedMode = 'all';
-        let currentQuestion = null;
-        let isRoundActive = false;
-        let roundDuration = 30;
-        let timeLeft = 30;
-        let timerInterval = null;
-        let revealedHintsCount = 0;
-        let currentPointsValue = 100;
-        let usedQuestionIndices = new Set();
-        let leaderboard = JSON.parse(localStorage.getItem('kick_chat_leaderboard') || '{}');
-
-        let totalChatMessages = 0;
-        let isSoundEnabled = true;
-        let audioCtx = null;
-
-        function ensureAudioContext() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                audioCtx = new AudioContext();
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-        }
-
-        function playTone(freq, type, duration, vol = 0.15, delay = 0) {
-            if (!isSoundEnabled) return;
-            try {
-                ensureAudioContext();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                const start = audioCtx.currentTime + delay;
-                osc.frequency.setValueAtTime(freq, start);
-                gain.gain.setValueAtTime(vol, start);
-                gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(start);
-                osc.stop(start + duration + 0.02);
-            } catch (e) {}
-        }
-
-        function playSoundWin() {
-            playTone(523.25, 'triangle', 0.25, 0.2, 0);
-            playTone(659.25, 'triangle', 0.25, 0.2, 0.08);
-            playTone(783.99, 'triangle', 0.25, 0.2, 0.16);
-            playTone(1046.5, 'sine', 0.5, 0.25, 0.24);
-        }
-
-        function playSoundHint() {
-            playTone(440, 'sine', 0.15, 0.12, 0);
-            playTone(587.33, 'sine', 0.2, 0.12, 0.08);
-        }
-
-        function playSoundTick(urgent = false) {
-            playTone(urgent ? 880 : 520, 'sine', 0.06, urgent ? 0.12 : 0.05, 0);
-        }
-
-        function playSoundTimeout() {
-            playTone(300, 'sawtooth', 0.25, 0.12, 0);
-            playTone(220, 'sawtooth', 0.4, 0.12, 0.18);
-        }
-
-        function toggleSound() {
-            isSoundEnabled = !isSoundEnabled;
-            document.getElementById('icon-sound-on').classList.toggle('hidden', !isSoundEnabled);
-            document.getElementById('icon-sound-off').classList.toggle('hidden', isSoundEnabled);
-            showToast(isSoundEnabled ? 'تم تفعيل الصوت 🔊' : 'تم كتم الصوت 🔇', 'info');
-        }
-
-        function normalizeArabicText(text) {
-            if (!text) return '';
-            return text.toString().toLowerCase().trim()
-                .replace(/[\u064B-\u065F\u0670]/g, '')
-                .replace(/ـ+/g, '')
-                .replace(/[أإآٱ]/g, 'ا')
-                .replace(/ة/g, 'ه')
-                .replace(/ى/g, 'ي')
-                .replace(/[^\w\s\u0600-\u06FF]/g, ' ')
-                .replace(/\s+/g, ' ').trim();
-        }
-
-        function stripAlPrefix(word) {
-            return word.startsWith('ال') && word.length > 3 ? word.slice(2) : word;
-        }
-
-        function checkAnswerMatch(userMessage, acceptedAnswers) {
-            const normUser = normalizeArabicText(userMessage);
-            if (!normUser) return false;
-            const normUserNoAl = stripAlPrefix(normUser);
-
-            for (const ans of acceptedAnswers) {
-                const normAns = normalizeArabicText(ans);
-                if (!normAns) continue;
-                const normAnsNoAl = stripAlPrefix(normAns);
-                if (normUser === normAns || normUserNoAl === normAnsNoAl) return true;
-                if (normAnsNoAl.length >= 3) {
-                    const userWords = normUser.split(' ').map(stripAlPrefix);
-                    if (normAnsNoAl.split(' ').length === 1 && userWords.includes(normAnsNoAl)) return true;
-                    if (normUser.includes(normAns) || normUser.includes(normAnsNoAl)) return true;
-                }
-            }
-            return false;
-        }
-
-        function selectGameMode(mode) {
-            selectedMode = mode;
-            document.querySelectorAll('.mode-card').forEach(btn => {
-                btn.classList.remove('border-2', 'border-brand-purple', 'shadow-purple-glow');
-                btn.classList.add('border', 'border-brand-border');
-            });
-            const activeBtn = document.getElementById(`mode-btn-${mode}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('border', 'border-brand-border');
-                activeBtn.classList.add('border-2', 'border-brand-purple', 'shadow-purple-glow');
-            }
-            startNewRound();
-        }
-
-        function getNextQuestion() {
-            const pool = QUESTION_BANK.map((q, idx) => ({ ...q, originalIdx: idx }))
-                .filter(q => selectedMode === 'all' || q.mode === selectedMode);
-            let available = pool.filter(q => !usedQuestionIndices.has(q.originalIdx));
-            if (available.length === 0) {
-                usedQuestionIndices.clear();
-                available = pool;
-            }
-            const chosen = available[Math.floor(Math.random() * available.length)];
-            usedQuestionIndices.add(chosen.originalIdx);
-            return chosen;
-        }
-
-        function startNewRound(customQ = null) {
-            clearInterval(timerInterval);
-            currentQuestion = customQ || getNextQuestion();
-            isRoundActive = true;
-            revealedHintsCount = 0;
-            currentPointsValue = currentQuestion.points || 100;
-            timeLeft = roundDuration;
-
-            const arena = document.getElementById('arena-card');
-            arena.classList.remove('winner-card-glow');
-            document.getElementById('round-result-banner').classList.add('hidden');
-            document.getElementById('hints-container').innerHTML = '';
-
-            document.getElementById('q-category-badge').textContent = currentQuestion.category;
-            updatePointsBadge();
-
-            const mainDisplay = document.getElementById('q-main-display');
-            mainDisplay.textContent = currentQuestion.prompt;
-
-            if (currentQuestion.mode === 'emoji') {
-                mainDisplay.className = 'text-6xl sm:text-7xl py-3 animate-float select-none';
-                document.getElementById('q-subtitle').textContent = 'خمن ما ترمز إليه هذه الإيموجيز واكتب الحل في الشات!';
-            } else if (currentQuestion.mode === 'who') {
-                mainDisplay.className = 'text-xl sm:text-3xl font-black text-white leading-relaxed max-w-2xl mx-auto';
-                document.getElementById('q-subtitle').textContent = 'كلما خمنت أسرع قبل كشف التلميحات التالية زادت نقاطك!';
-            } else {
-                mainDisplay.className = 'text-2xl sm:text-4xl font-black text-white leading-snug max-w-2xl mx-auto';
-                document.getElementById('q-subtitle').textContent = 'أول شخص يكتب الإجابة الصحيحة في الشات يفوز بالنقاط!';
-            }
-
-            const hasHints = currentQuestion.hints && currentQuestion.hints.length > 0;
-            document.getElementById('btn-reveal-hint').disabled = !hasHints;
-            document.getElementById('btn-reveal-answer').disabled = false;
-
-            updateTimerUI();
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                updateTimerUI();
-                if (currentQuestion.mode === 'who' && (timeLeft === 20 || timeLeft === 10)) revealNextHint(true);
-                if (timeLeft <= 5 && timeLeft > 0) playSoundTick(true);
-                if (timeLeft <= 0) endRoundWithoutWinner();
-            }, 1000);
-        }
-
-        function revealNextHint() {
-            if (!isRoundActive || !currentQuestion || !currentQuestion.hints) return;
-            if (revealedHintsCount >= currentQuestion.hints.length) return;
-            const hintText = currentQuestion.hints[revealedHintsCount];
-            revealedHintsCount++;
-            currentPointsValue = Math.max(40, Math.round(currentPointsValue * 0.75));
-            updatePointsBadge();
-            playSoundHint();
-
-            const container = document.getElementById('hints-container');
-            const hintEl = document.createElement('div');
-            hintEl.className = 'bg-brand-purple/15 border border-brand-purple/40 text-purple-200 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl animate-pop';
-            hintEl.innerHTML = `<span class="text-brand-kick ml-1">💡 تلميح ${revealedHintsCount}:</span> ${escapeHTML(hintText)}`;
-            container.appendChild(hintEl);
-            if (revealedHintsCount >= currentQuestion.hints.length) document.getElementById('btn-reveal-hint').disabled = true;
-        }
-
-        function handleRoundWin(username, winningMessage) {
-            if (!isRoundActive) return;
-            isRoundActive = false;
-            clearInterval(timerInterval);
-            playSoundWin();
-
-            if (!leaderboard[username]) leaderboard[username] = { points: 0, wins: 0 };
-            leaderboard[username].points += currentPointsValue;
-            leaderboard[username].wins += 1;
-            saveAndRenderLeaderboard();
-
-            document.getElementById('arena-card').classList.add('winner-card-glow');
-            const banner = document.getElementById('round-result-banner');
-            banner.classList.remove('hidden', 'border-amber-400');
-            banner.classList.add('border-brand-kick');
-
-            document.getElementById('result-title').textContent = `🎉 كفو! أسرع إجابة صحيحة (+${currentPointsValue} نقطة)`;
-            document.getElementById('result-title').className = 'text-xs font-extrabold text-brand-kick mb-1';
-            document.getElementById('result-winner-name').textContent = username;
-            document.getElementById('result-answer-text').textContent = `الإجابة: ${currentQuestion.answers[0]} (كتب: "${winningMessage}")`;
-
-            document.getElementById('btn-reveal-hint').disabled = true;
-            document.getElementById('btn-reveal-answer').disabled = true;
-        }
-
-        function endRoundWithoutWinner() {
-            if (!isRoundActive) return;
-            isRoundActive = false;
-            clearInterval(timerInterval);
-            playSoundTimeout();
-
-            const banner = document.getElementById('round-result-banner');
-            banner.classList.remove('hidden', 'border-brand-kick');
-            banner.classList.add('border-amber-400');
-
-            document.getElementById('result-title').textContent = '⏰ انتهى الوقت! لم يتمكن أحد من الحل';
-            document.getElementById('result-title').className = 'text-xs font-extrabold text-amber-300 mb-1';
-            document.getElementById('result-winner-name').textContent = currentQuestion.answers[0];
-            document.getElementById('result-answer-text').textContent = 'هذه كانت الإجابة الصحيحة — استعدوا للسؤال القادم!';
-
-            document.getElementById('btn-reveal-hint').disabled = true;
-            document.getElementById('btn-reveal-answer').disabled = true;
-        }
-
-        function updateTimerUI() {
-            document.getElementById('timer-text').textContent = timeLeft;
-            const pct = Math.max(0, (timeLeft / roundDuration) * 100);
-            const bar = document.getElementById('timer-bar');
-            bar.style.width = `${pct}%`;
-            bar.className = timeLeft <= 7
-                ? 'h-full bg-red-500 transition-all duration-300'
-                : 'h-full bg-gradient-to-l from-brand-kick via-brand-purple to-brand-purpleDark transition-all duration-300';
-        }
-
-        function updatePointsBadge() {
-            document.getElementById('q-points-badge').textContent = `+${currentPointsValue} نقطة`;
-        }
-
-        function processChatMessage(username, message) {
-            totalChatMessages++;
-            document.getElementById('chat-msg-counter').textContent = `${totalChatMessages} رسالة`;
-
-            let isWinnerMsg = false;
-            if (isRoundActive && currentQuestion) {
-                if (checkAnswerMatch(message, currentQuestion.answers)) {
-                    isWinnerMsg = true;
-                    handleRoundWin(username, message);
-                }
-            }
-            appendChatRow(username, message, isWinnerMsg);
-        }
-
-        function appendChatRow(username, message, isWinner = false) {
-            const feed = document.getElementById('chat-feed');
-            const row = document.createElement('div');
-            row.className = isWinner
-                ? 'bg-brand-kick/20 border border-brand-kick px-3 py-2 rounded-xl text-white font-bold animate-pop'
-                : 'px-2.5 py-1 rounded-lg hover:bg-brand-bg/50 text-gray-200';
-            row.innerHTML = `
-                <span class="font-extrabold ${isWinner ? 'text-brand-kick' : 'text-brand-purpleLight'} font-mono">${escapeHTML(username)}:</span>
-                <span class="break-words">${escapeHTML(message)}</span>
-                ${isWinner ? '<span class="mr-1 text-[10px] bg-brand-kick text-black px-1.5 py-0.5 rounded font-black">فائز!</span>' : ''}
-            `;
-            feed.appendChild(row);
-            feed.scrollTop = feed.scrollHeight;
-            while (feed.children.length > 70) feed.removeChild(feed.firstChild);
-        }
-
-        /* ===== ربط شات Kick المباشر عبر Pusher WebSocket (المفتاح الجديد) ===== */
-        const KICK_PUSHER_URL = 'wss://ws-us2.pusher.com/app/34bf7a0ff419a2a775b9?protocol=7&client=js&version=8.4.0&flash=false';
-        let kickSocket = null;
-        let kickReconnectTimer = null;
-        let kickManualStop = false;
-
-        async function getChatroomId(slug) {
-            const box = document.getElementById('chatroom-input');
-            const typed = box.value.trim();
-            if (/^\d+$/.test(typed)) {
-                localStorage.setItem('kick_chatroom_' + slug, typed);
-                return typed;
-            }
-            const cached = localStorage.getItem('kick_chatroom_' + slug);
-            if (cached) { box.value = cached; return cached; }
-
-            const target = `https://kick.com/api/v2/channels/${encodeURIComponent(slug)}`;
-            const urls = [
-                target,
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-                `https://corsproxy.io/?url=${encodeURIComponent(target)}`
-            ];
-            for (const u of urls) {
-                try {
-                    const ctrl = new AbortController();
-                    const t = setTimeout(() => ctrl.abort(), 5000);
-                    const res = await fetch(u, { cache: 'no-store', signal: ctrl.signal });
-                    clearTimeout(t);
-                    if (!res.ok) continue;
-                    const json = await res.json();
-                    const id = json?.chatroom?.id;
-                    if (id) {
-                        localStorage.setItem('kick_chatroom_' + slug, String(id));
-                        box.value = String(id);
-                        return String(id);
-                    }
-                } catch (e) {}
-            }
-
-            appendChatRow('النظام',
-                `ما قدرت أجيب رقم الغرفة تلقائياً. افتح الرابط: kick.com/api/v2/channels/${slug} ` +
-                `وابحث عن "chatroom":{"id": وانسخ الرقم اللي بعدها، حطه في خانة "رقم الغرفة" فوق واضغط ربط الشات.`,
-                false);
-            return null;
-        }
-
-        function connectKickSocket(slug, chatroomId) {
-            if (kickManualStop) return;
-            kickSocket = new WebSocket(KICK_PUSHER_URL);
-
-            kickSocket.onopen = () => {
-                kickSocket.send(JSON.stringify({
-                    event: 'pusher:subscribe',
-                    data: { auth: '', channel: `chatrooms.${chatroomId}.v2` }
-                }));
-            };
-
-            kickSocket.onmessage = (ev) => {
-                let msg;
-                try { msg = JSON.parse(ev.data); } catch { return; }
-
-                if (msg.event === 'pusher:ping') {
-                    kickSocket.send(JSON.stringify({ event: 'pusher:pong', data: {} }));
-                    return;
-                }
-                if (msg.event === 'pusher:error') {
-                    let info = msg.data;
-                    try { if (typeof info === 'string') info = JSON.parse(info); } catch {}
-                    const errText = info?.message || 'خطأ غير معروف';
-                    updateConnectionUI('disconnected', 'خطأ في الاتصال');
-                    appendChatRow('النظام', `خطأ من سيرفر الشات: ${errText}`, false);
-                    return;
-                }
-                if (msg.event === 'pusher_internal:subscription_succeeded') {
-                    updateConnectionUI('connected', `متصل: ${slug}`);
-                    document.getElementById('btn-connect').classList.add('hidden');
-                    document.getElementById('btn-disconnect').classList.remove('hidden');
-                    appendChatRow('النظام', `تم ربط شات ${slug} بنجاح ✅`, false);
-                    return;
-                }
-                if (msg.event === 'App\\Events\\ChatMessageEvent') {
-                    let d;
-                    try { d = typeof msg.data === 'string' ? JSON.parse(msg.data) : msg.data; } catch { return; }
-                    const sender = d?.sender?.username;
-                    const text = d?.content;
-                    if (!sender || text == null) return;
-                    const clean = String(text).replace(/\[emote:\d+:[^\]]*\]/g, '').trim();
-                    processChatMessage(sender, clean || String(text));
-                }
-            };
-
-            kickSocket.onclose = () => {
-                if (kickManualStop) return;
-                updateConnectionUI('connecting', `إعادة الاتصال بـ ${slug}...`);
-                kickReconnectTimer = setTimeout(() => connectKickSocket(slug, chatroomId), 4000);
-            };
-
-            kickSocket.onerror = () => {};
-        }
-
-        async function startChatPolling() {
-            stopChatPolling(true);
-            const raw = document.getElementById('kick-input').value.trim() || 'd7_ll';
-            const slug = raw.replace(/^(https?:\/\/)?(www\.)?kick\.com\//i, '').replace(/\/$/, '').toLowerCase();
-            document.getElementById('kick-input').value = slug;
-
-            kickManualStop = false;
-            updateConnectionUI('connecting', `جاري الربط مع ${slug}...`);
-
-            const chatroomId = await getChatroomId(slug);
-            if (!chatroomId) {
-                updateConnectionUI('disconnected', 'حط رقم الغرفة');
-                showToast('حط رقم غرفة الشات في الخانة واضغط ربط الشات.', 'warning');
-                return;
-            }
-            connectKickSocket(slug, chatroomId);
-        }
-
-        function stopChatPolling(silent = false) {
-            kickManualStop = true;
-            if (kickReconnectTimer) { clearTimeout(kickReconnectTimer); kickReconnectTimer = null; }
-            if (kickSocket) { try { kickSocket.close(); } catch (e) {} kickSocket = null; }
-            updateConnectionUI('disconnected', 'تم إيقاف المزامنة');
-            document.getElementById('btn-connect').classList.remove('hidden');
-            document.getElementById('btn-disconnect').classList.add('hidden');
-            if (!silent) showToast('تم إيقاف قراءة الشات.', 'info');
-        }
-
-        function updateConnectionUI(state, text) {
-            const dot = document.getElementById('status-dot');
-            const label = document.getElementById('status-text');
-            label.textContent = text;
-            dot.className = 'w-2.5 h-2.5 rounded-full';
-
-            if (state === 'connected') {
-                dot.classList.add('bg-brand-kick');
-                label.className = 'text-brand-kick';
-            } else if (state === 'connecting') {
-                dot.classList.add('bg-brand-purpleLight');
-                label.className = 'text-brand-purpleLight';
-            } else {
-                dot.classList.add('bg-amber-400');
-                label.className = 'text-amber-300';
-            }
-        }
-
-        function saveAndRenderLeaderboard() {
-            localStorage.setItem('kick_chat_leaderboard', JSON.stringify(leaderboard));
-            renderLeaderboard();
-        }
-
-        function renderLeaderboard() {
-            const listEl = document.getElementById('leaderboard-list');
-            const entries = Object.entries(leaderboard)
-                .map(([name, stats]) => ({ name, ...stats }))
-                .sort((a, b) => b.points - a.points);
-
-            if (entries.length === 0) {
-                listEl.innerHTML = `<div class="text-center text-xs text-brand-muted py-6">لا توجد نقاط مسجلة بعد — ابدأ أول جولة!</div>`;
-                return;
-            }
-
-            const medals = ['👑', '🥈', '🥉'];
-            listEl.innerHTML = entries.slice(0, 15).map((player, idx) => `
-                <div class="flex items-center justify-between px-3 py-2 rounded-xl border ${idx === 0 ? 'bg-brand-purple/15 border-brand-purple' : 'bg-brand-bg border-brand-border/70'}">
-                    <div class="flex items-center gap-2.5 truncate">
-                        <span class="text-sm font-black w-5 text-center">${medals[idx] || (idx + 1)}</span>
-                        <div class="truncate">
-                            <div class="text-xs font-extrabold text-white font-mono truncate">${escapeHTML(player.name)}</div>
-                            <div class="text-[10px] text-brand-muted">${player.wins} إجابات صحيحة</div>
-                        </div>
-                    </div>
-                    <div class="text-xs font-black font-mono text-brand-kick bg-brand-kick/10 px-2.5 py-1 rounded-lg">${player.points} pt</div>
-                </div>
-            `).join('');
-        }
-
-        function resetLeaderboard() {
-            leaderboard = {};
-            saveAndRenderLeaderboard();
-            showToast('تم تصفير لوحة المتصدرين بنجاح.', 'info');
-        }
-
-        function handleSimulatedSubmit(e) {
-            e.preventDefault();
-            const user = document.getElementById('sim-user').value.trim() || 'Viewer_KSA';
-            const msgEl = document.getElementById('sim-msg');
-            const msg = msgEl.value.trim();
-            if (!msg) return;
-            processChatMessage(user, msg);
-            msgEl.value = '';
-        }
-
-        function simulateCorrectGuess() {
-            if (!isRoundActive || !currentQuestion) {
-                showToast('ابدأ جولة أولاً لتجربة الفوز!', 'warning');
-                return;
-            }
-            const sampleFans = ['Faisal_KSA', 'Noura_GG', 'Turki_99', 'Maha_Live', 'Bandar_X', 'Reem_Play'];
-            const randomFan = sampleFans[Math.floor(Math.random() * sampleFans.length)];
-            processChatMessage(randomFan, currentQuestion.answers[0]);
-        }
-
-        function openCustomQuestionModal() {
-            const m = document.getElementById('custom-q-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const m = document.getElementById(id);
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function saveCustomQuestion(e) {
-            e.preventDefault();
-            const prompt = document.getElementById('custom-q-prompt').value.trim();
-            const rawAnswers = document.getElementById('custom-q-answers').value.split(',').map(s => s.trim()).filter(Boolean);
-            const hint = document.getElementById('custom-q-hint').value.trim();
-            if (!prompt || rawAnswers.length === 0) return;
-
-            closeModal('custom-q-modal');
-            document.getElementById('custom-q-prompt').value = '';
-            document.getElementById('custom-q-answers').value = '';
-            document.getElementById('custom-q-hint').value = '';
-
-            startNewRound({
-                mode: 'custom',
-                category: '⭐ سؤال مخصص من الستريمر',
-                prompt,
-                answers: rawAnswers,
-                hints: hint ? [hint] : [],
-                points: 150
-            });
-            showToast('تم تشغيل سؤالك المخصص في الجولة الآن!', 'success');
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const borderColors = {
-                success: 'border-brand-kick text-white',
-                warning: 'border-amber-400 text-amber-200',
-                info: 'border-brand-purple text-purple-100'
-            };
-            toast.className = `pointer-events-auto bg-brand-card border-r-4 ${borderColors[type] || borderColors.info} px-4 py-3 rounded-xl shadow-2xl text-xs font-bold transition-all duration-300 transform translate-y-2 opacity-0`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3800);
-        }
-
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        }
-
-        window.onload = () => {
-            renderLeaderboard();
-            startNewRound();
-            startChatPolling();
-        };
-    </script>
-</body>
-</html>
+    <!-- ========== روليت الطرد ========== -->
+    <div id="tab-roulette" class="tab-pane hidden">
+      <div class="glass stage">
+        <div class="stage-head">
+          <div class="badges"><span class="badge">🎡 روليت الطرد</span><span class="badge gold" id="rl-chance-badge">نسبة الطرد 60%</span></div>
+          <div class="stat-line"><span id="rl-count">👥 0 لاعب</span><span id="rl-alive">🟢 0 باقين</span></div>
+        </div>
+        <div class="rl-grid">
+          <div><div class="wheel-wrap"><div class="pointer"></div><canvas id="rl-canvas" width="600" height="600"></canvas></div></div>
+          <div class="rl-side">
+            <div class="callout" id="rl-callout"></div>
+            <button class="btn btn-gold big" id="rl-spin-btn" onclick="rlSpin()">🎡 دوّر العجلة</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-kick" id="rl-join-btn" onclick="rlToggleJoin()">🟢 فتح التسجيل</button>
+              <button class="btn btn-ghost" onclick="rlRevive()">♻️ نفس اللاعبين</button>
+              <button class="btn btn-danger" onclick="rlReset()">🗑️ تصفير</button>
+            </div>
+            <div class="field">كلمة الدخول<input class="input" id="rl-keyword" value="دخول"></div>
+            <div class="field">نسبة نجاح الطرد: <b id="rl-chance-val" style="color:var(--gold2)">60%</b><input type="range" id="rl-chance" min="10" max="100" step="5" value="60"></div>
+            <label class="switch"><input type="checkbox" id="rl-backfire"><span></span> إذا فشل الطرد يرتد على اللي اختار</label>
+          </div>
+        </div>
+        <div style="margin-top:20px">
+          <div class="panel-head" style="margin-bottom:8px"><h3>اللاعبين</h3><small style="color:var(--muted);font-size:11px">وقت الاختيار تقدر تضغط اسم وتختاره بداله</small></div>
+          <div class="players" id="rl-players"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== خمن الرقم ========== -->
+    <div id="tab-number" class="tab-pane hidden">
+      <div class="glass stage">
+        <div class="stage-head">
+          <div class="badges"><span class="badge">🔢 خمن الرقم</span><span class="badge gold" id="ng-pts">+150 نقطة</span></div>
+          <div class="stat-line"><span id="ng-count">🎯 0 محاولة</span></div>
+        </div>
+        <div class="q-body">
+          <div class="q-sub" id="ng-sub">اضغط «رقم جديد» وخل الشات يخمن</div>
+          <div class="ng-big" id="ng-big">؟</div>
+          <div id="ng-range-text" style="font-size:22px;font-weight:900;min-height:34px"></div>
+          <div class="range-track"><div class="range-fill" id="ng-fill"></div></div>
+          <div id="ng-last" style="font-size:18px;font-weight:800;min-height:30px"></div>
+          <div class="guess-list" id="ng-guesses"></div>
+        </div>
+        <div class="result hidden" id="ng-result"></div>
+        <div class="controls">
+          <button class="btn btn-kick big" onclick="ngStart()">▶ رقم جديد</button>
+          <button class="btn btn-ghost" onclick="ngReveal()">👁️ كشف الرقم</button>
+          <select class="input" id="ng-max">
