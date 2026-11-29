@@ -150,6 +150,53 @@ input[type=range]{accent-color:var(--pri);width:100%}
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:9px}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}}
 @media(max-width:780px){.rl-grid{grid-template-columns:1fr}.wy-grid{grid-template-columns:1fr}#kick-input{width:150px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stage{padding:16px}}
+
+/* ===== قسم المحققون – Detective Games ===== */
+.dt-sec{margin-top:26px}
+.dt-banner{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(139,61,255,.35);background:radial-gradient(500px 200px at 90% 0,rgba(139,61,255,.3),transparent),linear-gradient(135deg,#1a1028,#0c0916);padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.dt-banner::after{content:'';position:absolute;left:-10%;right:-10%;bottom:8px;height:10px;transform:rotate(-1.5deg);background:repeating-linear-gradient(45deg,rgba(139,61,255,.6) 0 16px,transparent 16px 32px);opacity:.4}
+.dt-be{font-size:52px;filter:drop-shadow(0 0 18px rgba(139,61,255,.6))}
+.dt-bt{flex:1;min-width:0}
+.dt-bt h2{font-family:'Reem Kufi',Cairo;font-size:clamp(22px,4vw,32px);color:#ead9ff;text-shadow:0 3px 0 #4c1d95,0 0 20px rgba(139,61,255,.6);line-height:1.3}
+.dt-bt h2 small{font:800 13px Cairo;color:var(--muted);letter-spacing:1px;text-shadow:none}
+.dt-bt p{color:var(--muted);font-size:13px;font-weight:700}
+.dt-banner>span{border:1px solid var(--line);border-radius:12px;padding:4px 12px;color:var(--muted);font-weight:800}
+.det-card{border-color:rgba(139,61,255,.22)}
+.det-card .art::before{content:'سري';position:absolute;top:12px;left:10px;transform:rotate(-14deg);border:2px solid rgba(239,68,68,.75);color:#fca5a5;font:900 11px Cairo;padding:0 8px;border-radius:6px;background:rgba(12,9,22,.45);z-index:1}
+.det-card .art::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.dt-stage{background:radial-gradient(700px 300px at 50% -10%,rgba(139,61,255,.16),transparent),rgba(22,16,36,.75)}
+.dt-case{flex:1;display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.dt-case .hints{margin:0 auto}
+.dt-title{font-family:'Reem Kufi',Cairo;font-size:clamp(22px,3vw,32px);color:#ead9ff;text-align:center;text-shadow:0 0 18px rgba(139,61,255,.5)}
+.dt-story{background:rgba(255,255,255,.03);border:1px solid var(--line);border-right:3px solid var(--pri);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.9;font-weight:600;max-width:760px;width:100%;margin:0 auto}
+.dt-art{position:relative;width:100%;max-width:720px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid rgba(139,61,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5);background:#0c0916;animation:pop .45s cubic-bezier(.16,1,.3,1)}
+.dt-art svg,.dt-art img{display:block;width:100%;height:auto}
+.dt-art::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.dt-mark{animation:dtPulse 1.1s infinite}@keyframes dtPulse{50%{opacity:.3}}
+.dt-ask{font-size:13px;font-weight:800;color:var(--gold2);background:rgba(139,61,255,.1);border:1px solid rgba(139,61,255,.3);padding:6px 14px;border-radius:999px;align-self:center;text-align:center}
+.dt-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.dt-opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.3s}
+.dt-fill{position:absolute;top:0;bottom:0;right:0;width:0;background:linear-gradient(270deg,rgba(139,61,255,.32),rgba(139,61,255,.04));transition:width .6s}
+.dt-opt>*:not(.dt-fill){position:relative;z-index:1}
+.dt-num{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--pri);color:#fff;font:900 16px Cairo}
+.dt-oe{font-size:28px;flex:0 0 auto}
+.dt-fp{flex:0 0 60px;width:60px;height:66px;background:#0c0916;border-radius:10px;border:1px solid var(--line)}
+.dt-ot{flex:1;min-width:0}.dt-ot b{display:block;font-size:15px;font-weight:900}.dt-ot small{display:block;font-size:12px;color:var(--muted);line-height:1.6}
+.dt-cnt{font:900 12px Cairo;color:var(--gold2);white-space:nowrap}
+.dt-opt.ok{border-color:var(--kick);box-shadow:0 0 24px rgba(83,252,24,.25)}
+.dt-opt.ok .dt-num{background:var(--kick);color:#071003}
+.dt-opt.ok .dt-fill{background:linear-gradient(270deg,rgba(83,252,24,.3),rgba(83,252,24,.04))}
+.dt-opt.no{opacity:.45}
+.dt-order{text-align:center;font-weight:800;font-size:15px;padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px dashed rgba(139,61,255,.45);line-height:1.9;max-width:760px;width:100%;margin:0 auto}
+.dt-order b{color:var(--gold2)}
+.dt-live{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:26px}
+.dt-live span{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(139,61,255,.12);border:1px solid rgba(139,61,255,.3);animation:pop .3s}
+.dt-explain{margin-top:10px;font-size:14px;line-height:1.9;font-weight:600}
+.dt-winners{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.dt-intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px 10px}
+.dt-ie{font-size:72px;filter:drop-shadow(0 0 24px rgba(139,61,255,.6));animation:pop .5s}
+.dt-intro p{color:var(--muted);font-weight:700;max-width:520px;line-height:1.8}
+@media(max-width:560px){.dt-opts{grid-template-columns:1fr}.dt-banner{padding:16px;gap:10px}.dt-be{font-size:40px}.dt-story{font-size:14px}}
 </style>
 </head>
 <body>
@@ -167,6 +214,7 @@ input[type=range]{accent-color:var(--pri);width:100%}
 </div>
 
 <div class="wrap">
+  <!-- ===== صفحة الألعاب ===== -->
   <div id="home">
     <div class="searchbox">
       <input class="input" id="search" placeholder="🔍 ابحث عن لعبة...">
@@ -174,9 +222,19 @@ input[type=range]{accent-color:var(--pri);width:100%}
     </div>
     <div id="sec-new"><div class="sec-head"><h2>جديد</h2><span id="cnt-new">0</span></div><div class="grid" id="grid-new"></div></div>
     <div id="sec-all"><div class="sec-head"><h2>العب الآن</h2><span id="cnt-all">0</span></div><div class="grid" id="grid-all"></div></div>
+    <!-- ===== قسم المحققون ===== -->
+    <div id="sec-det" class="dt-sec">
+      <div class="dt-banner">
+        <div class="dt-be">🕵️</div>
+        <div class="dt-bt"><h2>المحققون <small>DETECTIVE GAMES</small></h2><p>قضايا وألغاز بصرية، والشات هو المحقق</p></div>
+        <span id="cnt-det">0</span>
+      </div>
+      <div class="grid" id="grid-det"></div>
+    </div>
     <div class="empty hidden" id="no-res">ما لقينا لعبة بهالاسم 👀</div>
   </div>
 
+  <!-- ===== صفحة اللعبة ===== -->
   <div id="gview" class="hidden">
     <div class="ghead"><button class="btn btn-ghost" onclick="closeGame()">→ رجوع</button><h2 id="g-title"></h2></div>
     <div class="layout">
@@ -272,6 +330,30 @@ input[type=range]{accent-color:var(--pri);width:100%}
               <button class="btn btn-pri big" onclick="wyrStart()">▶ سؤال جديد</button>
               <button class="btn btn-ghost" onclick="wyrStop()">⏹️ إنهاء التصويت</button>
               <select class="input" id="wy-dur"><option value="20">20 ث</option><option value="30" selected>30 ث</option><option value="45">45 ث</option><option value="60">60 ث</option></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== ألعاب المحققون ===== -->
+        <div id="tab-detective" class="tab-pane hidden">
+          <div class="glass stage dt-stage" id="d-stage">
+            <div class="stage-head">
+              <div class="badges"><span class="badge" id="d-mode">🕵️</span><span class="badge" id="d-case">📁 القضية #0</span></div>
+              <div class="stat-line"><span id="d-votes">🗳️ 0 إجابة</span><span id="d-pts">⭐ —</span></div>
+              <div class="ring" id="d-ring"><svg width="64" height="64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><b>30</b></div>
+            </div>
+            <div class="dt-case" id="d-case-body"></div>
+            <div class="result hidden" id="d-result"></div>
+            <div class="controls">
+              <button class="btn btn-pri big" onclick="dNext()">▶ ابدأ / القضية التالية</button>
+              <button class="btn btn-ghost" id="d-hint-btn" onclick="dHint()" disabled>💡 تلميح</button>
+              <button class="btn btn-ghost" id="d-reveal-btn" onclick="dEnd()" disabled>👁️ الحل</button>
+            </div>
+            <div class="settings-row">
+              <label>⏱️ الوقت
+                <select class="input" id="d-dur"><option value="20">20 ث</option><option value="30">30 ث</option><option value="45" selected>45 ث</option><option value="60">60 ث</option><option value="90">90 ث</option></select>
+              </label>
+              <label class="switch"><input type="checkbox" id="d-auto"><span></span> القضية الجاية تلقائياً</label>
             </div>
           </div>
         </div>
@@ -432,6 +514,8 @@ history:L(`
 من آخر ملوك المسلمين في غرناطة؟|أبو عبدالله الصغير|ابو عبد الله|عبدالله الصغير
 في أي عام تأسست الأمم المتحدة؟|1945
 في أي عام تأسس مجلس التعاون الخليجي؟|1981
+في أي عام تولى السلطان قابوس الحكم؟|1970
+في أي عام تولى السلطان هيثم بن طارق الحكم؟|2020
 في أي عام سقطت غرناطة؟|1492
 ما المدينة التي هاجر إليها النبي ﷺ؟|المدينة|يثرب|المدينة المنورة
 من بنى مدينة بغداد؟|أبو جعفر المنصور|المنصور
@@ -484,54 +568,45 @@ saudi:L(`
 ما اسم مطار الرياض الدولي؟|مطار الملك خالد|الملك خالد
 `),
 gulf:L(`
-كم عدد دول مجلس التعاون الخليجي؟|6|ست
-في أي عام تأسس مجلس التعاون الخليجي؟|1981
-في أي مدينة مقر الأمانة العامة لمجلس التعاون؟|الرياض
-ما عاصمة الكويت؟|الكويت|مدينة الكويت
-ما عاصمة قطر؟|الدوحة
-ما عاصمة البحرين؟|المنامة
-ما عاصمة الإمارات؟|أبوظبي|ابو ظبي
 ما عاصمة سلطنة عمان؟|مسقط
+ما عملة سلطنة عمان؟|الريال العماني|ريال
+ما أعلى جبل في سلطنة عمان؟|جبل شمس|شمس
+ما المدينة العمانية المشهورة بموسم الخريف؟|صلالة
+ما اسم موسم الأمطار في ظفار؟|الخريف
+ما المحافظة العمانية التي مركزها صلالة؟|ظفار
+ما المدينة العمانية الشهيرة بقلعتها وسوقها التاريخي في الداخلية؟|نزوى
+ما الحلوى التقليدية الشهيرة في عمان؟|الحلوى العمانية|الحلوى|حلوى
+ما السلاح التقليدي الموجود في شعار عمان؟|الخنجر|خنجر|الخنجر العماني
+ما اسم قنوات الري التقليدية في عمان؟|الأفلاج|الفلج|فلج
+ما المدينة العمانية المعروفة قديماً بصناعة السفن؟|صور
+ما اسم القصر الرسمي في مسقط القديمة؟|قصر العلم|العلم
+ما اسم غطاء الرأس العماني المطرز؟|الكمة|كمه
+ما المحافظة العمانية المطلة على مضيق هرمز؟|مسندم
+ما البحر الذي تطل عليه عمان جنوباً؟|بحر العرب
+ما المضيق المهم الذي يطل على عمان؟|هرمز|مضيق هرمز
 ما عملة الكويت؟|الدينار|دينار|الدينار الكويتي
 ما عملة البحرين؟|الدينار|دينار|الدينار البحريني
 ما عملة قطر؟|الريال|ريال|الريال القطري
 ما عملة الإمارات؟|الدرهم|درهم
-ما عملة سلطنة عمان؟|الريال|ريال|الريال العماني
 ما أطول برج في العالم؟|برج خليفة
-في أي إمارة يقع برج العرب؟|دبي
-في أي إمارة يقع جامع الشيخ زايد الكبير؟|أبوظبي|ابو ظبي
-كم عدد إمارات دولة الإمارات؟|7|سبع
-ما أكبر إمارة في الإمارات مساحة؟|أبوظبي|ابو ظبي
-ما اسم الجزيرة الاصطناعية على شكل نخلة في دبي؟|نخلة جميرا|النخلة
 ما اسم الأبراج الشهيرة في الكويت؟|أبراج الكويت
-ما اسم السوق الشعبي الأشهر في الكويت؟|سوق المباركية|المباركية
-ما اسم الجزيرة الكويتية الأكبر؟|بوبيان
-ما الدولة الخليجية المكونة من أرخبيل جزر؟|البحرين
-ما اسم الجسر الذي يربط البحرين بالسعودية؟|جسر الملك فهد|الملك فهد
-في أي دولة تقام جائزة الفورمولا 1 على حلبة الصخير؟|البحرين
-ما اسم السوق التراثي الأشهر في الدوحة؟|سوق واقف|واقف
-ما الدولة التي استضافت كأس العالم 2022؟|قطر
-ما اسم شبكة القنوات الإخبارية الشهيرة ومقرها الدوحة؟|الجزيرة
-ما اسم شركة الطيران الوطنية القطرية؟|القطرية|الخطوط القطرية
-ما اسم شركة الطيران التي مقرها دبي؟|طيران الإمارات|الإمارات
-ما اسم الجبل الأعلى في الإمارات بإمارة رأس الخيمة؟|جبل جيس|جيس
-ما أعلى جبل في سلطنة عمان؟|جبل شمس|شمس
-ما المدينة الخليجية الشهيرة بموسم الخريف الممطر صيفاً؟|صلالة
-ما المضيق الذي يربط الخليج العربي ببحر العرب؟|هرمز|مضيق هرمز
+في أي إمارة يقع جامع الشيخ زايد الكبير؟|أبوظبي|ابو ظبي
+في أي إمارة يقع برج العرب؟|دبي
+كم عدد إمارات دولة الإمارات؟|7|سبع
+كم عدد دول مجلس التعاون الخليجي؟|6|ست
+ما الدولة الخليجية المكونة من جزر؟|البحرين
 ما الحرفة البحرية القديمة لاستخراج اللؤلؤ؟|الغوص|الغوص على اللؤلؤ
 ما الطائر الذي تشتهر رياضته في الخليج؟|الصقر|الصقور
 ما الرياضة التراثية التي تقام بالإبل؟|سباق الهجن|الهجن
-ما اسم القارب الخشبي التقليدي في الخليج؟|الداو|البوم|السنبوك|المحمل
+ما الثوب الرجالي التقليدي في عمان؟|الدشداشة|الدشداشه
 ما الثوب الرجالي التقليدي في الإمارات؟|الكندورة|الكندوره
-ما الثوب الرجالي التقليدي في الكويت؟|الدشداشة|الدشداشه
-ما الأكلة الكويتية الشهيرة من الأرز واللحم أو الدجاج؟|مجبوس|المجبوس|مكبوس
-ما النادي القطري الأكثر تتويجاً بالدوري؟|السد
-ما النادي الإماراتي الملقب بالزعيم؟|العين
-ما المنتخب الذي فاز بكأس آسيا 2019 و2023؟|قطر
-ما اسم البطولة الكروية التي تجمع منتخبات الخليج؟|كأس الخليج|خليجي
-ما المنتخب الأكثر فوزاً بكأس الخليج؟|الكويت
-ما اسم المعرض الدولي الذي استضافته دبي عام 2021؟|إكسبو|اكسبو 2020|اكسبو
-ما اسم المسبار الإماراتي الذي وصل إلى المريخ؟|الأمل|مسبار الأمل
+ما عاصمة قطر؟|الدوحة
+ما عاصمة البحرين؟|المنامة
+ما عاصمة الإمارات؟|أبوظبي|ابو ظبي
+ما الدولة التي استضافت كأس العالم 2022؟|قطر
+ما اسم الجزيرة الاصطناعية الشهيرة على شكل نخلة في دبي؟|نخلة جميرا|النخلة
+ما اسم السوق التاريخي الشهير في مسقط بمطرح؟|سوق مطرح|مطرح
+ما الولاية العمانية الشهيرة بالجبل الأخضر؟|الجبل الأخضر|نزوى|الداخلية
 `),
 football:L(`
 كم مدة مباراة كرة القدم الأصلية بالدقائق؟|90
@@ -672,19 +747,19 @@ geo:L(`
 ما أعمق محيط في العالم؟|الهادي|الهادئ
 في أي دولة تقع أبراج بتروناس؟|ماليزيا
 في أي دولة تقع جزيرة بالي؟|إندونيسيا
+في أي دولة مدينة صلالة؟|عمان|سلطنة عمان
 في أي دولة تقع أكبر مساحة من غابات الأمازون؟|البرازيل
 ما أعلى شلال في العالم؟|إنجل|شلالات انجل|سالتو انجل
 في أي دولة تقع مدينة البندقية العائمة؟|إيطاليا
+في أي دولة تقع جزر المالديف؟|المالديف
 في أي دولة تقع مدينة ريو دي جانيرو؟|البرازيل
+في أي دولة تقع جبال الألب الأشهر للتزلج مع فرنسا وإيطاليا؟|سويسرا|النمسا
 ما المدينة الملقبة بالمدينة التي لا تنام؟|نيويورك
 في أي دولة يقع برج القاهرة؟|مصر
+في أي دولة تقع قلعة نزوى؟|عمان|سلطنة عمان
 في أي دولة تقع مدينة أنطاليا السياحية؟|تركيا
 في أي دولة تقع جزيرة سانتوريني؟|اليونان
 في أي دولة تقع مدينة كيوتو؟|اليابان
-في أي دولة تقع مدينة طرابزون السياحية؟|تركيا
-في أي دولة تقع جزيرة بوكيت؟|تايلاند
-في أي دولة تقع مدينة شرم الشيخ؟|مصر
-في أي دولة تقع مدينة إنترلاكن الجبلية؟|سويسرا
 `),
 islamic:L(`
 كم عدد أركان الإسلام؟|5|خمس
@@ -1044,7 +1119,7 @@ const TAGS={q:'🎯 الأسئلة',speed:'⚡ السرعة',luck:'🍀 الحظ
 const GAMES=[
 {id:'general',type:'quiz',cat:'general',t:'معلومات عامة',e:'💡',g:'#3a1670,#160b2c',tags:['q'],d:'أسئلة متنوعة تختبر سرعة بديهتك ومعلوماتك، وأول واحد يجاوب صح بالشات ياخذ النقاط.'},
 {id:'islamic',type:'quiz',cat:'islamic',t:'إسلاميات',e:'📖',g:'#0f4d3a,#0a1f19',tags:['q'],d:'أسئلة دينية عن القرآن والسيرة والأنبياء، تحدي للمعرفة والسرعة.',isNew:1},
-{id:'gulf',type:'quiz',cat:'gulf',t:'الخليج',e:'⛵',g:'#0e4a6e,#0a1a2c',tags:['q'],d:'أسئلة عن دول الخليج: عملات، مدن، معالم، تراث وأندية.',isNew:1},
+{id:'gulf',type:'quiz',cat:'gulf',t:'الخليج وعمان',e:'⛵',g:'#0e4a6e,#0a1a2c',tags:['q'],d:'أسئلة عن عمان ودول الخليج: عملات، مدن، تراث وأماكن.',isNew:1},
 {id:'saudi',type:'quiz',cat:'saudi',t:'السعودية',e:'🌴',g:'#14532d,#0b1f14',tags:['q'],d:'تحدي سعودي يختبر معرفتك بالمملكة وتاريخها وأنديتها ومدنها.'},
 {id:'football',type:'quiz',cat:'football',t:'كرة قدم',e:'⚽',g:'#4c1d95,#1a0b33',tags:['q'],d:'منافسة كروية سريعة عن اللاعبين والأندية والبطولات والتاريخ.',isNew:1},
 {id:'history',type:'quiz',cat:'history',t:'تاريخ',e:'📜',g:'#5b3a1a,#1f140a',tags:['q'],d:'أسئلة تاريخية عن الأحداث والمعارك والشخصيات الشهيرة.'},
@@ -1102,6 +1177,7 @@ const sfx={win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.18,'tr
 function toggleSound(){soundOn=!soundOn;store.set('cc_sound',soundOn);$('btn-sound').textContent=soundOn?'🔊':'🔇'}
 function toast(t,type='',ms=4200){const d=document.createElement('div');d.className='toast '+type;d.textContent=t;$('toasts').appendChild(d);setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),300)},ms)}
 function confetti(){const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#b083ff','#53fc18','#8b5cf6','#ec4899','#fff'];const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*5,c:cols[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));let n=0;(function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);x.restore()});if(++n<220)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function feed(){}
 
 /* ===== الترتيب ===== */
 let scores=store.get('cc_scores',{});
@@ -1314,7 +1390,7 @@ function ngGuess(user,n){NG.count++;
 function ngReveal(){if(!NG.secret)return;NG.active=false;$('ng-big').textContent=NG.secret;const r=$('ng-result');r.className='result fail';r.innerHTML=`<div class="r-title">👁️ الرقم كان</div><div class="r-name">${NG.secret}</div><div class="r-sub">محد عرفه</div>`;ngRender();sfx.fail()}
 
 /* ===== وش تفضل ===== */
-const WYR=[['تقدر تطير','تقدر تختفي'],['تسافر للماضي','تسافر للمستقبل'],['سنة بدون جوال','سنة بدون سيارة'],['تاكل رز طول عمرك','تاكل برقر طول عمرك'],['صيف طول السنة','شتاء طول السنة'],['تكون مشهور','تكون غني ومحد يعرفك'],['تقرأ الأفكار','تشوف المستقبل'],['تعيش جنب البحر','تعيش بالجبل'],['تنام 4 ساعات بس','تنام 12 ساعة غصب'],['بيت كبير بمدينة زحمة','بيت صغير بمكان هادي'],['قطوة','كلب'],['شاي','قهوة'],['تشتغل من البيت','تشتغل بمكتب'],['أقوى لاعب قيمنق','أقوى لاعب كورة'],['تتكلم كل لغات العالم','تبرمج أي شي تبيه'],['تعيش بدون نت','تعيش بدون مكيف'],['تاكل حار طول عمرك','تاكل حلو طول عمرك'],['تصير ستريمر مشهور','تصير لاعب محترف'],['تسافر كل سنة لدولة جديدة','تبني بيت أحلامك'],['تكون أذكى واحد','تكون أضحك واحد'],['ببجي','فورتنايت'],['تشوف المباراة بالملعب','تشوفها بالبيت مع الشباب'],['تتكلم مع الحيوانات','تتنفس تحت الماء'],['ما تحتاج تنام','ما تحتاج تاكل'],['سيارة رياضية','سيارة فخمة'],['تعيش في اليابان','تعيش في أمريكا'],['كبسة','مندي'],['مجبوس','برياني'],['تصحى بدري','تسهر للفجر'],['سفر بالطيارة','رحلة بر'],['تفوز بمليون','صديقك يفوز بمليونين'],['قوة خارقة','ذكاء خارق'],['تعرف كل اللغات','تعزف كل الآلات'],['آيفون','سامسونج'],['بلايستيشن','إكس بوكس'],['بحر','بر'],['مطر','شمس'],['آيس كريم','كيك'],['أفلام رعب','أفلام كوميدي'],['تقرأ كتاب','تشوف فلم'],['شغل تحبه براتب قليل','شغل تكرهه براتب عالي'],['مول بدبي','سوق واقف بالدوحة'],['تكون قائد الفريق','تكون أقوى لاعب بالفريق']];
+const WYR=[['تقدر تطير','تقدر تختفي'],['تسافر للماضي','تسافر للمستقبل'],['سنة بدون جوال','سنة بدون سيارة'],['تاكل رز طول عمرك','تاكل برقر طول عمرك'],['صيف طول السنة','شتاء طول السنة'],['تكون مشهور','تكون غني ومحد يعرفك'],['تقرأ الأفكار','تشوف المستقبل'],['تعيش جنب البحر','تعيش بالجبل'],['تنام 4 ساعات بس','تنام 12 ساعة غصب'],['بيت كبير بمدينة زحمة','بيت صغير بمكان هادي'],['قطوة','كلب'],['شاي','قهوة'],['تشتغل من البيت','تشتغل بمكتب'],['أقوى لاعب قيمنق','أقوى لاعب كورة'],['تتكلم كل لغات العالم','تبرمج أي شي تبيه'],['تعيش بدون نت','تعيش بدون مكيف'],['تاكل حار طول عمرك','تاكل حلو طول عمرك'],['تصير ستريمر مشهور','تصير لاعب محترف'],['تسافر كل سنة لدولة جديدة','تبني بيت أحلامك'],['تكون أذكى واحد','تكون أضحك واحد'],['ببجي','فورتنايت'],['تشوف المباراة بالملعب','تشوفها بالبيت مع الشباب'],['تتكلم مع الحيوانات','تتنفس تحت الماء'],['ما تحتاج تنام','ما تحتاج تاكل'],['سيارة رياضية','سيارة فخمة'],['تعيش في اليابان','تعيش في أمريكا'],['كبسة','مندي'],['مجبوس','برياني'],['تصحى بدري','تسهر للفجر'],['سفر بالطيارة','رحلة بر'],['تفوز بمليون','صديقك يفوز بمليونين'],['قوة خارقة','ذكاء خارق'],['تعرف كل اللغات','تعزف كل الآلات'],['آيفون','سامسونج'],['بلايستيشن','إكس بوكس'],['بحر','بر'],['مطر','شمس'],['آيس كريم','كيك'],['أفلام رعب','أفلام كوميدي'],['تقرأ كتاب','تشوف فلم'],['شغل تحبه براتب قليل','شغل تكرهه براتب عالي'],['خريف صلالة','شتاء الجبل الأخضر'],['تكون قائد الفريق','تكون أقوى لاعب بالفريق']];
 const WY={q:null,active:false,votes:{},left:0,timer:null,used:[]};
 function wyrStart(){clearInterval(WY.timer);if(WY.used.length>=WYR.length)WY.used=[];let i;do{i=Math.random()*WYR.length|0}while(WY.used.includes(i));WY.used.push(i);
   WY.q=WYR[i];WY.votes={};WY.active=true;WY.left=+$('wy-dur').value;$('wy-a').textContent=WY.q[0];$('wy-b').textContent=WY.q[1];
@@ -1342,6 +1418,283 @@ function wyrStop(){clearInterval(WY.timer);if(!WY.active)return;WY.active=false;
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
   if(document.fonts)document.fonts.ready.then(rlDraw);
   if(urlSlug)startChatPolling();
+})();
+</script>
+
+<script>
+/* =====================================================
+   🕵️ قسم المحققون – Detective Games
+   إضافة مستقلة — ما تعدّل أي كود سابق (ولا ربط كيك)
+   ===================================================== */
+
+/* ---------- 🔧 بنك القضايا (عدّل وأضف براحتك) ----------
+ scene = الرسمة:
+   bg    : room | office | kitchen | train | night | street | beach | park
+   items : [إيموجي, x, y, الحجم, الشفافية, الدوران]   ← مساحة الرسم 400×250
+   raw   : كود SVG إضافي (اختياري)
+   mark  : [x, y, نصف القطر] ← الدائرة اللي تطلع عند كشف الحل
+ img     : رابط صورة حقيقية (اختياري) — إذا حطيته يطلع بدل الرسمة
+ opts    : [إيموجي, الاسم, وصف]   —   ans : رقم الإجابة الصحيحة (يبدأ من 1)
+ pts     : النقاط   —   hint : التلميح   —   explain : شرح الحل
+-------------------------------------------------------- */
+const DESK='<rect x="110" y="140" width="140" height="10" rx="3" fill="#3a2a5c"/><rect x="118" y="150" width="8" height="34" fill="#2c2147"/><rect x="234" y="150" width="8" height="34" fill="#2c2147"/>';
+const TABLE='<rect x="120" y="160" width="180" height="10" rx="4" fill="#3a2a5c"/><rect x="135" y="170" width="8" height="40" fill="#2c2147"/><rect x="277" y="170" width="8" height="40" fill="#2c2147"/>';
+
+const DETECTIVE={
+murder:[
+{title:'جريمة المكتب الممطرة',pts:150,
+ story:'الساعة 11 بالليل انلقى التاجر مقتول في مكتبه. على الأرض آثار أقدام طينية ونظارة مكسورة، والمطر ما وقف طول الليل.',
+ scene:{bg:'office',raw:DESK,items:[['🖼️',60,60,40],['🌧️',310,62,34],['🖥️',150,124,30],['📄',185,134,16],['☕',220,131,20],['🗄️',40,145,46],['🪴',372,148,38],['💼',70,218,28],['👣',150,222,20,.85,-80],['👣',205,212,20,.85,-80],['👓',300,214,24,1,-25]],mark:[300,214,22]},
+ opts:[['👩‍💼','السكرتيرة منى','ما تلبس نظارة، وما طلعت من المبنى'],['👨‍🍳','الطباخ سعيد','يلبس نظارة، بس كان بالمطبخ وحذاه نظيف'],['💂','الحارس فهد','كان يحرس الحديقة تحت المطر، ويقول نظارته ضايعة'],['🧑‍🔧','الفني ماجد','وصل بعد الحادثة بساعة']],
+ ans:3,hint:'ركّز على الطين والنظارة 👓',explain:'الطين جاي من الحديقة الممطرة، والنظارة المكسورة هي نظارته اللي "ضاعت". الحارس فهد هو الوحيد اللي يجمع الدليلين.'},
+{title:'لغز الحفلة المظلمة',pts:150,
+ story:'في حفلة عيد ميلاد طفت الأنوار دقيقتين، ولما رجعت انلقى المليونير ميت جنب الباب، وعلى مقبض الباب آثار شوكولاتة.',
+ scene:{bg:'room',raw:TABLE,items:[['🎈',40,60,40],['🎈',85,42,32],['🎉',330,45,34],['🎵',150,40,22],['🎂',210,140,44],['🕯️',160,146,22],['🥤',260,148,22],['🚪',355,150,72],['🍫',338,158,13]],mark:[338,158,16]},
+ opts:[['🤵','النادل ناصر','يقدّم العصير ولابس قفازات بيضاء نظيفة'],['🧕','الضيفة ريم','كانت تاكل كيك الشوكولاتة بيدها'],['🎤','المغني طلال','كان على المسرح والكل يسمع صوته'],['📸','المصور بدر','ما لمس الكيك، كان مشغول بالتصوير']],
+ ans:2,hint:'شوف وش اللي على مقبض الباب 🚪',explain:'آثار الشوكولاتة على المقبض جاية من يد كانت تاكل الكيك، وهذي ريم. والمغني صوته كان مسموع على المسرح طول الوقت.'},
+{title:'جريمة قطار الليل',pts:150,
+ story:'انلقى راكب مقتول في المقصورة 4. جنبه تذكرة ممزقة لمقعد رقم 7، ومظلة مبللة.',
+ scene:{bg:'train',items:[['🌧️',70,60,28],['🧳',60,185,36],['📰',200,205,22,1,12],['☂️',300,188,40,1,-15],['💧',282,226,14],['💧',308,232,12],['🎫',125,215,24,1,22]],mark:[125,215,20]},
+ opts:[['🧳','المسافر عادل','مقعده رقم 7، وركب آخر واحد تحت المطر'],['👵','السيدة هند','مقعدها رقم 2، وما طلعت من مقصورتها'],['👮','الكمساري يوسف','معه كل التذاكر بس ملابسه ناشفة'],['🧑‍🎓','الطالب زياد','مقعده رقم 9، ونايم من أول الرحلة']],
+ ans:1,hint:'رقم المقعد على التذكرة 🎫',explain:'التذكرة لمقعد 7 والمظلة المبللة يدلّون على شخص ركب تحت المطر ومقعده 7، وهذا عادل.'}
+],
+hidden:[
+{title:'وين المفتاح الضايع؟',clue:'المفتاح 🔑',pts:120,hint:'المفتاح صغير وباهت… قريب من الأرض',explain:'المفتاح كان مرمي على الأرض قدام التلفزيون.',
+ scene:{bg:'room',items:[['🪟',70,70,46],['🖼️',200,55,40],['🕰️',330,50,30],['🛋️',110,170,70],['🪴',30,150,40],['📺',290,135,40],['📚',360,145,28],['🧸',160,160,22],['📱',95,158,14],['🪑',370,200,40],['👟',240,222,22],['🧦',60,228,16,1,30],['🧩',185,234,16],['🪙',40,205,12],['📎',320,234,12],['🔑',262,180,13,.5,35]],mark:[262,180,14]}},
+{title:'وين الخاتم المسروق؟',clue:'الخاتم 💍',pts:120,hint:'ارفع عينك فوق شوي 👀',explain:'اللص خبّا الخاتم على الرف العلوي بين المرطبانات.',
+ scene:{bg:'kitchen',items:[['🫙',50,40,22],['🥫',170,42,20],['🍯',300,40,20],['☕',350,42,18],['💍',118,43,11,.5],['🍳',80,125,30],['🥘',150,124,30],['🫖',230,122,28],['🧂',275,128,18],['🍅',305,131,16],['🥕',335,130,18,1,30],['🍽️',372,126,24],['🥄',45,131,16,1,40],['🧺',60,210,34],['🍞',140,205,22],['🪣',220,215,28],['🐈',320,212,30]],mark:[118,43,12]}},
+{title:'وين الرسالة السرية؟',clue:'الرسالة ✉️',pts:120,hint:'دوّر بين شبابيك العمارات 🏢',explain:'الرسالة كانت ملصوقة على شباك العمارة اللي على اليمين.',
+ scene:{bg:'street',items:[['🌙',160,28,22],['🕊️',110,25,16],['📡',230,22,18],['🌳',250,165,50],['🚦',378,150,34],['🗑️',30,192,32],['🐈‍⬛',70,218,22],['🚗',130,207,48],['🛴',190,195,22],['🚕',305,214,46],['📦',25,234,14],['✉️',360,100,11,.5]],mark:[360,100,12]}}
+],
+liar:[
+{title:'ليلة المطر',pts:120,
+ facts:[['🌧️','المطر نزل بقوة من 9 إلى 11 بالليل'],['🕙','السرقة صارت الساعة 10']],
+ opts:[['🧔','سالم','كنت أتمشى بالحديقة الساعة 10 والجو صافي والنجوم واضحة'],['👩','نورة','كنت أشوف فيلم بالبيت مع أهلي'],['👨','حمد','رجعت من الدوام الساعة 10 وأنا مبلول'],['👴','أبو علي','نمت بدري الساعة 8']],
+ ans:1,hint:'كيف كان الجو الساعة 10؟ 🌧️',explain:'الساعة 10 كانت تمطر بقوة، فمستحيل يكون الجو صافي والنجوم واضحة. سالم يكذب.'},
+{title:'انقطاع الكهرباء',pts:120,
+ facts:[['🔌','الكهرباء انقطعت عن الحي كامل من 7 إلى 9 مساءً'],['💎','المجوهرات اختفت الساعة 8']],
+ opts:[['👩‍🦰','مريم','كنت أقرأ كتاب على ضوء الشمعة'],['👨‍💼','فيصل','كنت أتفرج المباراة بالتلفزيون الساعة 8'],['🧑','عمر','طلعت الشارع أشوف ليش الكهرباء طافية'],['👩‍🦱','سارة','كنت نايمة من التعب']],
+ ans:2,hint:'وش يحتاج كهرباء؟ 📺',explain:'الكهرباء كانت مقطوعة الساعة 8، فمستحيل التلفزيون يشتغل. فيصل يكذب.'},
+{title:'المصعد المعطل',pts:120,
+ facts:[['🛗','المصعد معطل من الصبح لين الليل'],['🏢','الشقة المسروقة في الطابق العاشر']],
+ opts:[['👩‍🦳','لطيفة','طلعت الدرج للطابق العاشر وتعبت'],['🧑‍🦲','ناصر','ما طلعت من شقتي بالطابق الأول'],['🛵','راشد','طلعت بالمصعد للعاشر أوصل طلبية'],['👨‍🏫','جاسم','كنت بالدوام طول اليوم']],
+ ans:3,hint:'المصعد كان شغال؟ 🛗',explain:'المصعد كان معطل طول اليوم، فمستحيل راشد يطلع فيه.'},
+{title:'كلب الحراسة',pts:120,
+ facts:[['🐕','كلب الحراسة ينبح على أي شخص غريب'],['🤫','ليلة السرقة محد سمع الكلب ينبح أبداً']],
+ opts:[['💂','الحارس','الليلة كانت هادية مرة وما صار شي'],['👨‍🌾','البستاني','الكلب يعرفني ودايماً يلعب معي'],['👩‍🍳','الطباخة أمل','نمت بدري وما سمعت شي'],['🧔‍♂️','الجار منصور','صحيت على صوت الكلب ينبح بقوة الساعة 2']],
+ ans:4,hint:'مين سمع شي محد غيره سمعه؟ 👂',explain:'الكلب ما نبح تلك الليلة، فكلام منصور كذب، ويمكن يحاول يوهمنا إن اللص غريب.'}
+],
+spot:[
+{title:'وش الغلط في الشاطئ؟',pts:100,
+ scene:{bg:'beach',items:[['☀️',60,40,40],['🕊️',250,40,18],['🏄',210,136,28],['🌊',100,140,24],['🌴',345,115,74],['⛱️',150,170,50],['⛄',290,190,42],['🦀',230,225,22],['🐚',90,228,18]],mark:[290,190,30]},
+ opts:[['☀️','الشمس'],['⛄','رجل الثلج'],['🦀','السلطعون'],['🌴','النخلة']],ans:2,hint:'الجو حار مرة ☀️',explain:'رجل الثلج ما يصمد دقيقة على شاطئ صيفي حار.'},
+{title:'وش الغلط في المكتب؟',pts:100,
+ scene:{bg:'office',raw:DESK+'<rect x="40" y="30" width="72" height="80" rx="6" fill="#f5f3fb"/><rect x="40" y="30" width="72" height="22" rx="6" fill="#ef4444"/><text x="76" y="46" font-size="13" font-family="Cairo" font-weight="800" fill="#fff" text-anchor="middle">فبراير</text><text x="76" y="90" font-size="34" font-family="Cairo" font-weight="900" fill="#15111f" text-anchor="middle">30</text>',
+  items:[['🕰️',185,60,32],['💻',165,128,26],['☕',225,132,18],['🪴',372,148,38],['🪑',180,200,40],['📚',320,215,24]],mark:[76,70,50]},
+ opts:[['🕰️','الساعة'],['🪴','النبتة'],['🪟','النافذة'],['🗓️','التقويم']],ans:4,hint:'كم يوم في فبراير؟ 📅',explain:'شهر فبراير ما فيه يوم 30 أبداً.'},
+{title:'وش الغلط في الشارع؟',pts:100,
+ scene:{bg:'street',raw:'<rect x="338" y="110" width="6" height="75" fill="#2c2147"/><rect x="326" y="36" width="30" height="80" rx="7" fill="#0b0812" stroke="#3a2a5c" stroke-width="2"/><circle cx="341" cy="50" r="7" fill="#ef4444"/><circle cx="341" cy="67" r="7" fill="#fbbf24"/><circle cx="341" cy="84" r="7" fill="#53fc18"/><circle cx="341" cy="101" r="7" fill="#3b82f6"/>',
+  items:[['🌙',60,35,30],['🌳',110,160,46],['🗑️',40,195,30],['🐈‍⬛',160,218,24],['🚗',240,207,50]],mark:[341,76,44]},
+ opts:[['🚦','إشارة المرور'],['🌙','القمر'],['🐈‍⬛','القطة'],['🚗','السيارة']],ans:1,hint:'عدّ الألوان 🔴🟡🟢',explain:'إشارة المرور فيها 3 ألوان بس، وما فيها لون أزرق.'},
+{title:'وش الغلط في الحديقة؟',pts:100,
+ scene:{bg:'park',items:[['☁️',220,40,34],['☁️',330,30,24],['🐦',300,60,18],['🐦',335,75,14],['🌳',120,110,110],['🐟',150,82,22,1,-20],['🦋',250,130,20],['🌼',55,205,18],['🌷',85,222,18],['⚽',280,218,26],['🐕',345,200,34]],mark:[150,82,20]},
+ opts:[['🐦','الطيور'],['🦋','الفراشة'],['🐟','السمكة'],['⚽','الكرة']],ans:3,hint:'شوف فوق الشجرة 🌳',explain:'السمك ما يعيش فوق الشجر.'}
+],
+order:[
+{title:'سرقة المتجر',pts:150,steps:[['🚗','وصل اللص بسيارة سوداء'],['🔓','كسر قفل الباب الخلفي'],['💰','سرق الفلوس من الخزنة'],['🚓','الشرطة قبضت عليه']]},
+{title:'يوم المحقق',pts:150,steps:[['☕','المحقق يشرب قهوة الصباح'],['📞','اتصال: سرقة بالمتحف!'],['🔍','فحص البصمات بالمكان'],['🔒','القبض على المتهم']]},
+{title:'اللوحة المفقودة',pts:150,steps:[['🌙','الكهرباء انقطعت بالليل'],['🔦','الحارس شغّل الكشاف'],['🖼️','اكتشف إن اللوحة اختفت'],['🚨','اتصل بالشرطة']]},
+{title:'حفلة العشاء',pts:150,steps:[['🍰','الضيوف اجتمعوا حول الكيكة'],['💡','الأنوار طفت فجأة'],['😱','صرخة بالظلام'],['🕵️','المحقق جمع الضيوف']]}
+]
+};
+/* لعبة البصمة تتولّد تلقائياً (بصمات جديدة كل مرة) — عدّل الأسماء والأماكن هنا */
+const DET_PEOPLE=[['🧔','سالم'],['👩','نورة'],['👨‍🦱','بدر'],['🧕','ريم'],['👴','أبو خالد'],['👨‍💼','فيصل'],['👩‍🍳','أمل'],['🧑‍🔧','ماجد'],['👱','يوسف'],['👩‍💻','سارة'],['🧑‍🎨','طلال'],['👮','حمد']];
+const DET_PLACES=['على مقبض الباب','على كأس العصير','على زجاج النافذة','على باب الخزنة','على شاشة الجوال','على المزهرية','على السكين','على الدرج'];
+
+/* ---------- الألعاب ---------- */
+const DGAMES=[
+{id:'d-murder',mode:'murder',t:'من القاتل؟',e:'🔪',g:'#3b0a1e,#12060f',d:'قصة جريمة وأدلة وأربعة مشتبهين، والشات يكتب رقم القاتل أو اسمه.'},
+{id:'d-hidden',mode:'hidden',t:'الدليل المخفي',e:'🔍',g:'#1e1b4b,#0c0916',d:'صورة مليانة أغراض وفيها دليل مخبّا، وأول من يحدد منطقته يفوز.'},
+{id:'d-liar',mode:'liar',t:'من الكاذب؟',e:'🤥',g:'#4a1d5c,#140818',d:'أدلة مؤكدة وإفادات مشتبهين، اكتشف مين كلامه يناقض الأدلة.'},
+{id:'d-spot',mode:'spot',t:'اكتشف الخطأ',e:'🖼️',g:'#3f1d6b,#120a24',d:'صورة فيها شي غلط ومستحيل، اكتشفه قبل الكل.'},
+{id:'d-print',mode:'print',t:'صاحب البصمة',e:'🖐️',g:'#0f3b3a,#081615',d:'بصمة من مسرح الجريمة وأربع بصمات مشتبهين، طابقها بعينك.'},
+{id:'d-order',mode:'order',t:'رتّب الجريمة',e:'🧩',g:'#4c1d95,#12081f',d:'أربع صور من الجريمة مخربطة، رتّبها واكتب الترتيب بالشات.'}
+];
+const DHOW={murder:'✍️ اكتب رقم المشتبه به أو اسمه',hidden:'✍️ اكتب رقم المنطقة اللي فيها الدليل (1-4)',liar:'✍️ اكتب رقم الكاذب أو اسمه',spot:'✍️ اكتب رقم الخطأ',print:'✍️ اكتب رقم صاحب البصمة أو اسمه',order:'✍️ اكتب ترتيب الصور بأربع أرقام (من أول حدث لآخر حدث)'};
+const FP_TYPES={whorl:'دوّامة 🌀',loop:'عروة ➰',arch:'قوس 🌈'};
+
+/* ---------- الرسومات ---------- */
+const DSTARS=Array.from({length:30},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*29)%120}" r="${i%3?0.8:1.4}" fill="#fff" opacity=".6"/>`).join('');
+const DSKY=(a,b)=>`<defs><linearGradient id="dtsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const DVIG='<defs><radialGradient id="dtvg" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".65"/></radialGradient></defs><rect width="400" height="250" fill="url(#dtvg)"/>';
+const DBG={
+ room:()=>`<rect width="400" height="250" fill="#211836"/><rect y="170" width="400" height="80" fill="#151024"/><rect y="166" width="400" height="5" fill="#33265a"/>`,
+ office:()=>DBG.room()+`<rect x="262" y="26" width="96" height="86" rx="4" fill="#0e0a1c" stroke="#3a2a5c" stroke-width="4"/>`+[0,1,2,3,4,5].map(i=>`<rect x="264" y="${30+i*14}" width="92" height="3" fill="#3a2a5c" opacity=".7"/>`).join(''),
+ kitchen:()=>`<rect width="400" height="250" fill="#1d1630"/>`+[50,100,150,200,250,300,350].map(x=>`<line x1="${x}" y1="62" x2="${x}" y2="140" stroke="#2a2045"/>`).join('')+[85,110].map(y=>`<line x1="0" y1="${y}" x2="400" y2="${y}" stroke="#2a2045"/>`).join('')+`<rect x="10" y="56" width="380" height="6" rx="2" fill="#3a2a5c"/><rect y="140" width="400" height="12" fill="#3a2a5c"/><rect y="152" width="400" height="98" fill="#171127"/>`+[0,100,200,300].map(x=>`<rect x="${x+8}" y="160" width="84" height="80" rx="6" fill="none" stroke="#2a2045" stroke-width="2"/>`).join(''),
+ train:()=>`<rect width="400" height="250" fill="#1b1430"/>`+[20,150,280].map(x=>`<rect x="${x}" y="28" width="100" height="70" rx="14" fill="#0b0820" stroke="#3a2a5c" stroke-width="4"/><line x1="${x+12}" y1="55" x2="${x+70}" y2="55" stroke="#b083ff" stroke-opacity=".3" stroke-width="2"/><line x1="${x+30}" y1="72" x2="${x+88}" y2="72" stroke="#b083ff" stroke-opacity=".2" stroke-width="2"/>`).join('')+`<rect y="110" width="400" height="8" fill="#33265a"/><rect y="165" width="400" height="85" fill="#120d1f"/>`,
+ night:()=>DSKY('#0b0820','#2a1a4f')+`<rect width="400" height="250" fill="url(#dtsk)"/>`+DSTARS+`<rect y="185" width="400" height="65" fill="#0f0b19"/>`,
+ street:()=>DSKY('#0b0820','#2a1a4f')+`<rect width="400" height="250" fill="url(#dtsk)"/>`+DSTARS+[[0,70,60],[62,40,70],[135,85,55],[192,30,80],[275,60,60],[338,45,62]].map(([x,y,w],b)=>{let r=`<rect x="${x}" y="${y}" width="${w}" height="${185-y}" fill="#140f24" stroke="#241a3d"/>`;for(let yy=y+10;yy<175;yy+=18)for(let xx=x+8;xx<x+w-10;xx+=14){const on=(xx+yy+b)%3===0;r+=`<rect x="${xx}" y="${yy}" width="8" height="10" fill="${on?'#e2ccff':'#221838'}" opacity="${on?.45:1}"/>`}return r}).join('')+`<rect y="180" width="400" height="70" fill="#0d0a17"/><line x1="0" y1="240" x2="400" y2="240" stroke="#c9a2ff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="20 16"/>`,
+ beach:()=>DSKY('#7c5cd6','#e2ccff')+`<rect width="400" height="130" fill="url(#dtsk)"/><rect y="118" width="400" height="48" fill="#3b4fd8"/><path d="M0 165 Q100 150 200 162 T400 158 V250 H0Z" fill="#d9bf8f"/>`,
+ park:()=>DSKY('#8b6fe0','#e2ccff')+`<rect width="400" height="160" fill="url(#dtsk)"/><path d="M0 150 Q200 132 400 150 V250 H0Z" fill="#2f6b3a"/><path d="M0 190 Q200 175 400 192 V250 H0Z" fill="#285c32"/>`
+};
+function dScene(sc,reveal,zones){
+  sc=sc||{};let s=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">`+(DBG[sc.bg]||DBG.room)()+(sc.raw||'');
+  (sc.items||[]).forEach(([e,x,y,z,o,r])=>{s+=`<text x="${x}" y="${y}" font-size="${z||28}" text-anchor="middle" dominant-baseline="central"${o!=null&&o!==1?` opacity="${o}"`:''}${r?` transform="rotate(${r} ${x} ${y})"`:''}>${e}</text>`});
+  (sc.text||[]).forEach(([t,x,y,z,c])=>{s+=`<text x="${x}" y="${y}" font-family="Cairo" font-weight="800" font-size="${z||14}" fill="${c||'#f5f3fb'}" text-anchor="middle" direction="rtl">${esc(t)}</text>`});
+  s+=DVIG;
+  if(zones)s+=`<g stroke="#b083ff" stroke-opacity=".5" stroke-dasharray="6 6" stroke-width="1.5"><line x1="200" y1="0" x2="200" y2="250"/><line x1="0" y1="125" x2="400" y2="125"/></g>`+[[380,22,1],[20,22,2],[380,228,3],[20,228,4]].map(([x,y,n])=>`<circle cx="${x}" cy="${y}" r="13" fill="#8b3dff" fill-opacity=".9"/><text x="${x}" y="${y+1}" font-family="Cairo" font-size="15" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">${n}</text>`).join('');
+  else s+=`<circle class="dt-mark" cx="16" cy="16" r="4" fill="#ef4444"/><text x="25" y="20" direction="ltr" text-anchor="start" font-family="Cairo" font-size="11" font-weight="800" fill="#fca5a5">REC</text><text x="388" y="20" direction="ltr" text-anchor="end" font-family="Cairo" font-size="11" font-weight="800" fill="#b083ff" opacity=".8">CASE ${String(D.n).padStart(3,'0')}</text>`;
+  if(reveal&&sc.mark){const [x,y,r]=sc.mark;s+=`<circle cx="${x}" cy="${y}" r="${r+6}" fill="#53fc18" fill-opacity=".12"/><circle class="dt-mark" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#53fc18" stroke-width="3.5" stroke-dasharray="7 4"/>`}
+  return s+'</svg>';
+}
+function dWrap(t,m){const w=String(t).split(/\s+/),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>m&&l){out.push(l);l=x}else l=(l+' '+x).trim()});if(l)out.push(l);return out}
+function dBoard(facts){
+  const n=facts.length,w=n>2?115:150,gap=20,x0=(400-(n*w+(n-1)*gap))/2,pins=[];
+  let s=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="#1a1226"/>`+Array.from({length:40},(_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*37)%250}" r="1.2" fill="#3a2a5c"/>`).join('')+`<text x="200" y="27" text-anchor="middle" direction="rtl" font-family="Reem Kufi,Cairo" font-size="17" font-weight="700" fill="#e2ccff">لوحة الأدلة 🗂️</text>`;
+  facts.forEach((f,i)=>{const x=x0+i*(w+gap),y=42,cx=x+w/2,rot=i%2?3:-3;pins.push([cx,y+6]);
+    s+=`<g transform="rotate(${rot} ${cx} ${y+90})"><rect x="${x}" y="${y}" width="${w}" height="188" rx="6" fill="#ede7f9"/><rect x="${x+8}" y="${y+14}" width="${w-16}" height="95" fill="#2a1f45"/><text x="${cx}" y="${y+62}" font-size="50" text-anchor="middle" dominant-baseline="central">${f[0]}</text>`+dWrap(f[1],n>2?14:19).slice(0,4).map((l,j)=>`<text x="${cx}" y="${y+128+j*17}" text-anchor="middle" direction="rtl" font-family="Cairo" font-size="12.5" font-weight="800" fill="#15111f">${esc(l)}</text>`).join('')+`</g>`});
+  if(pins.length>1)s+=`<polyline points="${pins.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ef4444" stroke-width="2"/>`;
+  s+=pins.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>`).join('');
+  return s+DVIG+'</svg>';
+}
+function dOrderArt(q,reveal){
+  const P=[[205,5],[5,5],[205,130],[5,130]],C=['#2a1f45','#241a3d','#2d2148','#221838'];
+  let s=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="#0c0916"/>`;
+  q.perm.forEach((k,i)=>{const [x,y]=P[i],st=q.steps[k];
+    s+=`<rect x="${x}" y="${y}" width="190" height="115" rx="12" fill="${C[i]}" stroke="${reveal?'#53fc18':'#3a2a5c'}" stroke-width="2"/><text x="${x+95}" y="${y+50}" font-size="42" text-anchor="middle" dominant-baseline="central">${st[0]}</text><text x="${x+95}" y="${y+100}" font-size="13" font-family="Cairo" font-weight="800" fill="#f5f3fb" text-anchor="middle" direction="rtl">${esc(st[1])}</text><circle cx="${x+172}" cy="${y+18}" r="13" fill="#8b3dff"/><text x="${x+172}" y="${y+19}" font-size="15" font-family="Cairo" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">${i+1}</text>`;
+    if(reveal)s+=`<rect x="${x+8}" y="${y+8}" width="66" height="22" rx="11" fill="#53fc18"/><text x="${x+41}" y="${y+20}" font-size="12" font-family="Cairo" font-weight="900" fill="#071003" text-anchor="middle" dominant-baseline="central" direction="rtl">الحدث ${k+1}</text>`;
+  });
+  return s+'</svg>';
+}
+/* بصمات تتولد من رقم (seed) — كل بصمة فريدة */
+function dRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fpInner(f,uid,col){
+  const r=dRng(f.seed),N=11+Math.floor(r()*5),rot=(r()-.5)*36,cx=50+(r()-.5)*12,cy=50+(r()-.5)*10;let p='';
+  for(let i=1;i<=N;i++){const ph=r()*6.28,amp=.4+r()*1.4,fr=2+r()*4,pts=[];
+    for(let j=0;j<=48;j++){const a=j/48;let x,y;
+      if(f.type==='whorl'){const th=a*6.283,R=i*3.4;x=cx+Math.cos(th)*R*.82;y=cy+Math.sin(th)*R}
+      else if(f.type==='loop'){const R=i*3.3;if(a<.3){x=cx-R;y=cy+50-(a/.3)*50}else if(a<.7){const th=Math.PI+((a-.3)/.4)*Math.PI;x=cx+Math.cos(th)*R;y=cy+Math.sin(th)*R}else{x=cx+R;y=cy+((a-.7)/.3)*50}}
+      else{x=a*100;y=cy+38-i*6.2-Math.sin(a*Math.PI)*(6+i*1.6)}
+      const w=Math.sin(a*fr*6.283+ph)*amp;pts.push((x+w).toFixed(1)+','+(y+w*.6).toFixed(1))}
+    p+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="${(18+r()*50).toFixed(1)} ${(1.5+r()*3).toFixed(1)}" stroke-dashoffset="${(r()*40).toFixed(1)}"/>`}
+  return `<defs><clipPath id="fpc${uid}"><ellipse cx="50" cy="52" rx="36" ry="45"/></clipPath></defs><g clip-path="url(#fpc${uid})"><g transform="rotate(${rot.toFixed(1)} 50 52)">${p}</g></g><ellipse cx="50" cy="52" rx="36" ry="45" fill="none" stroke="${col}" stroke-opacity=".25"/>`;
+}
+function dPrintArt(f,code,place){
+  let s=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="#120d1f"/>`;
+  for(let i=0;i<=400;i+=25)s+=`<line x1="${i}" y1="0" x2="${i}" y2="250" stroke="#1d1530"/>`;
+  for(let i=0;i<=250;i+=25)s+=`<line x1="0" y1="${i}" x2="400" y2="${i}" stroke="#1d1530"/>`;
+  for(let i=0;i<=10;i++)s+=`<line x1="30" y1="${30+i*19}" x2="${i%5?42:52}" y2="${30+i*19}" stroke="#b083ff" stroke-opacity=".6" stroke-width="2"/>`;
+  s+=`<rect x="85" y="14" width="190" height="222" rx="16" fill="#0c0916" stroke="#3a2a5c" stroke-width="2"/><svg x="90" y="22" width="180" height="206" viewBox="0 0 100 100">${fpInner(f,'main','#c9a2ff')}</svg>`;
+  s+=`<text x="392" y="44" direction="rtl" text-anchor="start" font-family="Cairo" font-size="13" font-weight="900" fill="#b083ff">دليل جنائي</text><text x="392" y="64" direction="rtl" text-anchor="start" font-family="Cairo" font-size="11" font-weight="700" fill="#9d97b0">${esc(place)}</text><text x="392" y="84" direction="ltr" text-anchor="end" font-family="Cairo" font-size="11" font-weight="800" fill="#9d97b0">#${code}</text><text x="340" y="200" font-size="44" text-anchor="middle" dominant-baseline="central">🔍</text>`;
+  return s+DVIG+'</svg>';
+}
+
+/* ---------- منطق اللعب ---------- */
+const D={mode:null,q:null,active:false,left:0,dur:45,timer:null,autoT:null,answers:{},order:[],used:{},hint:false,n:0};
+function dShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function dCount(m){return m==='print'?'∞':(DETECTIVE[m]||[]).length}
+function dPts(){return D.q?(D.hint?Math.round(D.q.pts*.7):D.q.pts):0}
+function dStop(){clearInterval(D.timer);clearTimeout(D.autoT);D.active=false}
+function dRing(){const r=$('d-ring');r.querySelector('.fg').style.strokeDashoffset=163.4*(1-D.left/D.dur);r.querySelector('b').textContent=D.left;r.classList.toggle('urgent',D.left<=5&&D.active)}
+function dPrintQ(){
+  const tk=Object.keys(FP_TYPES),ppl=dShuf(DET_PEOPLE.slice()).slice(0,4),ans=rnd(1,4),sd=()=>rnd(1,2e9),base={type:tk[rnd(0,2)],seed:sd()};
+  const opts=ppl.map((p,i)=>[p[0],p[1],'',i===ans-1?base:i===ans%4?{type:base.type,seed:sd()}:{type:tk[rnd(0,2)],seed:sd()}]);
+  const place=DET_PLACES[rnd(0,DET_PLACES.length-1)];
+  return{kind:'choice',title:`بصمة ${place}`,story:'رفعنا هالبصمة من مسرح الجريمة. قارنها ببصمات المشتبهين: النمط، الزاوية، وأماكن انقطاع الخطوط.',art:dPrintArt(base,'A-'+rnd(1000,9999),place),opts,ans,show:ppl[ans-1][1],hint:`نوع البصمة: ${FP_TYPES[base.type]}`,explain:`البصمة تطابق ${ppl[ans-1][1]} تماماً: نفس النمط والزاوية وانقطاع الخطوط.`,pts:100};
+}
+function dBuild(mode){
+  if(mode==='print')return dPrintQ();
+  const list=DETECTIVE[mode]||[];if(!list.length)return null;
+  D.used[mode]=D.used[mode]||[];if(D.used[mode].length>=list.length)D.used[mode]=[];
+  let i;do{i=Math.random()*list.length|0}while(D.used[mode].includes(i));D.used[mode].push(i);
+  const s=list[i],q={kind:'choice',title:s.title,story:s.story||'',pts:s.pts||100,hint:s.hint||'',explain:s.explain||'',scene:s.scene,img:s.img};
+  if(mode==='order'){let p;do{p=dShuf([0,1,2,3])}while(p.join('')==='0123');
+    Object.assign(q,{kind:'order',steps:s.steps,perm:p,ans:[0,1,2,3].map(k=>p.indexOf(k)+1).join('')});
+    q.show=q.ans;q.hint=q.hint||`أول حدث هو الصورة رقم ${q.ans[0]}`;q.explain=q.explain||s.steps.map(x=>x[0]+' '+x[1]).join(' ← ');return q}
+  if(mode==='hidden'){const [x,y]=s.scene.mark;q.ans=(y>=125?2:0)+(x>=200?0:1)+1;q.zones=true;
+    q.opts=[['↗️','المنطقة 1','فوق يمين'],['↖️','المنطقة 2','فوق يسار'],['↘️','المنطقة 3','تحت يمين'],['↙️','المنطقة 4','تحت يسار']];
+    q.story=q.story||`دوّر على ${s.clue} في الصورة، واكتب رقم المنطقة اللي هو فيها.`}
+  else{q.opts=s.opts;q.ans=s.ans;if(mode==='liar')q.facts=s.facts}
+  q.show=q.opts[q.ans-1][1];return q;
+}
+function dArt(q,reveal){
+  if(q.img)return `<img src="${esc(q.img)}" alt="">`;
+  if(q.kind==='order')return dOrderArt(q,reveal);
+  if(q.art)return q.art;
+  if(q.facts)return dBoard(q.facts);
+  return dScene(q.scene,reveal,q.zones);
+}
+function dOptHTML(o,i){
+  return `<div class="dt-opt" id="dto-${i+1}"><div class="dt-fill"></div><span class="dt-num">${i+1}</span>${o[3]?`<svg class="dt-fp" viewBox="0 0 100 100">${fpInner(o[3],'o'+i,'#b083ff')}</svg>`:`<span class="dt-oe">${o[0]}</span>`}<div class="dt-ot"><b>${o[3]?o[0]+' ':''}${esc(o[1])}</b>${o[2]?`<small>${esc(o[2])}</small>`:''}</div><span class="dt-cnt"></span></div>`;
+}
+function dEnter(g){
+  D.mode=g.mode;D.n=0;D.q=null;D.active=false;D.dur=+$('d-dur').value;D.left=D.dur;
+  $('d-mode').textContent=g.e+' '+g.t;$('d-case').textContent='📁 القضية #0';$('d-votes').textContent='🗳️ 0 إجابة';$('d-pts').textContent='⭐ —';
+  $('d-result').classList.add('hidden');$('d-stage').classList.remove('win');$('d-hint-btn').disabled=true;$('d-reveal-btn').disabled=true;dRing();
+  $('d-case-body').innerHTML=`<div class="dt-intro"><div class="dt-ie">${g.e}</div><div class="dt-title">${esc(g.t)}</div><p>${esc(g.d)}</p><div class="dt-ask">${DHOW[g.mode]} · محاولة وحدة لكل شخص</div><p>اضغط «ابدأ» لفتح أول قضية 🗂️</p></div>`;
+}
+function dNext(){
+  clearTimeout(D.autoT);clearInterval(D.timer);
+  const q=dBuild(D.mode);if(!q){toast('ما فيه قضايا بهالقسم — أضف من DETECTIVE','warning');return}
+  D.q=q;D.active=true;D.answers={};D.order=[];D.hint=false;D.n++;D.dur=+$('d-dur').value;D.left=D.dur;
+  $('d-case').textContent=`📁 القضية #${D.n}`;$('d-pts').textContent=`⭐ ${dPts()}`;$('d-votes').textContent='🗳️ 0 إجابة';
+  $('d-result').classList.add('hidden');$('d-stage').classList.remove('win');
+  let b=`<div class="dt-title">${esc(q.title)}</div>`+(q.story?`<div class="dt-story">${esc(q.story)}</div>`:'')+`<div class="dt-art" id="d-art">${dArt(q,false)}</div><div class="hints" id="d-hints"></div>`;
+  if(q.kind==='order'){let ex;do{ex=dShuf([1,2,3,4]).join('')}while(ex===q.ans);b+=`<div class="dt-order" id="d-order-box">📝 رتّبوا الصور من أول حدث لآخر حدث، واكتبوا الأرقام بالشات مثل <b dir="ltr">${ex}</b></div>`}
+  else b+=`<div class="dt-ask">${DHOW[D.mode]} · محاولة وحدة لكل شخص</div><div class="dt-opts">${q.opts.map(dOptHTML).join('')}</div>`;
+  b+=`<div class="dt-live" id="d-live"></div>`;
+  $('d-case-body').innerHTML=b;
+  $('d-hint-btn').disabled=!q.hint;$('d-reveal-btn').disabled=false;dRing();sfx.click();
+  D.timer=setInterval(()=>{D.left--;dRing();if(D.left<=5&&D.left>0)sfx.tick();if(D.left<=0)dEnd()},1000);
+}
+function dHint(){
+  if(!D.active||D.hint||!D.q.hint)return;D.hint=true;
+  const d=document.createElement('div');d.className='hint';d.innerHTML=`<b>💡 تلميح:</b>${esc(D.q.hint)}`;$('d-hints').appendChild(d);
+  $('d-hint-btn').disabled=true;$('d-pts').textContent=`⭐ ${dPts()}`;
+}
+function dChat(user,text){
+  if(!D.active||!D.q)return;const k=String(user).toLowerCase();if(D.answers[k])return;
+  const q=D.q,t=norm(text);if(!t)return;let v=null;
+  if(q.kind==='order'){if(/^[1-4]{4}$/.test(t)&&new Set(t).size===4)v=t}
+  else if(/^\d+$/.test(t)){const n=+t;if(n>=1&&n<=q.opts.length)v=n}
+  else if(!q.zones){const m=[];q.opts.forEach((o,i)=>{const ws=String(o[1]).split(/\s+/).map(norm).filter(w=>w.length>=3);if(t===norm(o[1])||ws.includes(t))m.push(i+1)});if(m.length===1)v=m[0]}
+  if(v==null)return;
+  D.answers[k]={user,v,ok:v===q.ans};D.order.push(k);
+  $('d-votes').textContent=`🗳️ ${D.order.length} إجابة`;
+  $('d-live').innerHTML=D.order.slice(-14).map(x=>`<span>🕵️ ${esc(D.answers[x].user)}</span>`).join('');
+}
+function dEnd(){
+  if(!D.q||!D.active)return;D.active=false;clearInterval(D.timer);
+  $('d-hint-btn').disabled=true;$('d-reveal-btn').disabled=true;$('d-ring').classList.remove('urgent');
+  const q=D.q,all=D.order.map(k=>D.answers[k]),ok=all.filter(a=>a.ok),full=dPts(),half=Math.max(10,Math.round(full/2));
+  ok.forEach((a,i)=>addPoints(a.user,i===0?full:half));
+  if(!q.img&&!q.art&&!q.facts)$('d-art').innerHTML=dArt(q,true);
+  if(q.kind==='choice')q.opts.forEach((o,i)=>{const e=$('dto-'+(i+1));if(!e)return;const n=all.filter(a=>a.v===i+1).length;e.classList.add(i+1===q.ans?'ok':'no');e.querySelector('.dt-fill').style.width=(all.length?n/all.length*100:0)+'%';e.querySelector('.dt-cnt').textContent=n+' 🗳️'});
+  else $('d-order-box').innerHTML=`✅ الترتيب الصحيح: <b dir="ltr">${q.ans}</b>`;
+  const r=$('d-result'),auto=$('d-auto').checked?' · القضية الجاية بعد 8 ث':'',exp=q.explain?`<div class="dt-explain">🔎 ${esc(q.explain)}</div>`:'';
+  if(ok.length){
+    r.className='result';r.innerHTML=`<div class="r-title">🕵️ أول محقق حل القضية</div><div class="r-name">${esc(ok[0].user)}</div><div class="r-sub">الإجابة: ${esc(q.show)} · +${full} للأول و +${half} لكل من جاوب صح · ${ok.length} من ${all.length} صح${auto}</div>${exp}<div class="dt-winners">${ok.slice(0,12).map((a,i)=>`<span class="pl">${i===0?'🥇 ':''}${esc(a.user)}</span>`).join('')}</div>`;
+    $('d-stage').classList.add('win');sfx.win();confetti();
+  }else{
+    r.className='result fail';r.innerHTML=`<div class="r-title">${D.left<=0?'⏰ انتهى الوقت':'👁️ الحل'}</div><div class="r-name">${esc(q.show)}</div><div class="r-sub">محد حل القضية${all.length?` · ${all.length} حاولوا`:''}${auto}</div>${exp}`;sfx.fail();
+  }
+  if($('d-auto').checked)D.autoT=setTimeout(()=>{if(curTab==='detective')dNext()},8000);
+}
+
+/* ---------- ربط القسم بالموقع (بدون تعديل الكود القديم) ---------- */
+DGAMES.forEach(g=>GAMES.push(Object.assign({type:'detective',tags:['det'],isNew:1},g)));
+TAGS.det='🕵️ تحقيق';
+FILTERS.push({id:'det',n:'🕵️ المحققون'});
+(function(){
+  const _card=cardHTML;cardHTML=function(g){const h=_card(g);if(g.type!=='detective')return h;return h.replace('<div class="card">','<div class="card det-card">').replace('👥 2-100',`🗂️ ${dCount(g.mode)} قضية`)};
+  const _home=renderHome;renderHome=function(){_home();const gd=$('grid-det');if(!gd)return;gd.innerHTML='';
+    document.querySelectorAll('#grid-new .det-card,#grid-all .det-card').forEach(c=>gd.appendChild(c));
+    [['grid-new','cnt-new','sec-new'],['grid-all','cnt-all','sec-all'],['grid-det','cnt-det','sec-det']].forEach(([g,c,s])=>{const n=$(g).children.length;$(c).textContent=n;$(s).classList.toggle('hidden',!n)})};
+  const _open=openGame;openGame=function(id){dStop();_open(id);if(curGame&&curGame.type==='detective')dEnter(curGame)};
+  const _close=closeGame;closeGame=function(){dStop();_close()};
+  const _route=routeChat;routeChat=function(user,text){if(curTab==='detective'){dChat(user,text);return}_route(user,text)};
+  $('search').addEventListener('input',renderHome);
+  renderFilters();renderHome();
 })();
 </script>
 </body>
