@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تحدي الشات | 8bjc games</title>
+<title>تحدي الشات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
@@ -169,7 +169,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
 <header class="top">
   <div class="brand">
     <div class="logo">⚡</div>
-    <div><h1>تحدي <span>الشات</span></h1><p>ألعاب تفاعلية لبثوث Kick — 8bjc games</p></div>
+    <div><h1>تحدي <span>الشات</span></h1><p>ألعاب تفاعلية لبثوث Kick</p></div>
   </div>
   <div class="conn">
     <div class="status off" id="status"><i></i><b id="status-text">غير متصل</b></div>
@@ -190,7 +190,6 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
 
 <main class="layout">
   <section>
-    <!-- ========== التحديات ========== -->
     <div id="tab-quiz" class="tab-pane">
       <div class="cats" id="cats"></div>
       <div class="glass stage" id="quiz-stage">
@@ -219,7 +218,6 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
       </div>
     </div>
 
-    <!-- ========== روليت الطرد ========== -->
     <div id="tab-roulette" class="tab-pane hidden">
       <div class="glass stage">
         <div class="stage-head">
@@ -248,7 +246,6 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
       </div>
     </div>
 
-    <!-- ========== خمن الرقم ========== -->
     <div id="tab-number" class="tab-pane hidden">
       <div class="glass stage">
         <div class="stage-head">
@@ -274,7 +271,6 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
       </div>
     </div>
 
-    <!-- ========== وش تفضل ========== -->
     <div id="tab-wyr" class="tab-pane hidden">
       <div class="glass stage">
         <div class="stage-head">
@@ -332,7 +328,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
   </div>
 </div>
 
-<footer>⚡ تحدي الشات — 8bjc games</footer>
+<footer>⚡ تحدي الشات</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -365,35 +361,80 @@ function renderLB(){const arr=Object.values(scores).sort((a,b)=>b.pts-a.pts).sli
 function resetLB(){if(!confirm('تصفير الترتيب؟'))return;scores={};store.set('cc_scores',scores);renderLB()}
 function feed(user,text,cls=''){const el=$('feed');const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40;const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=`<span class="u">${esc(user)}:</span>${esc(text)}`+(cls=='win'?'<span class="tag">فاز</span>':'');el.appendChild(d);while(el.children.length>150)el.firstChild.remove();if(atBottom)el.scrollTop=el.scrollHeight}
 
-/* ===== ربط شات Kick ===== */
-let ws=null,wantConn=false,room=null,connT=null,curTab='quiz';
+/* ===== ربط شات Kick (أي قناة) ===== */
+const PUSHER_KEYS=['34bf7a0ff419a2a775b9','32cbd69e4b950bf97679'];
+const PROXIES=[u=>u,u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+let ws=null,wantConn=false,room=null,chanId=null,curSlug='',connT=null,curTab='quiz',keyIdx=0,pKey=PUSHER_KEYS[0],pCluster='us2',retry=0;
 function setStatus(st,t){$('status').className='status '+st;$('status-text').textContent=t}
-function parseSlug(v){v=v.trim();const m=v.match(/kick\.com\/([^/?#\s]+)/i);if(m)v=m[1];return v.replace(/^@/,'').toLowerCase()}
-async function getRoom(slug){for(const u of[`https://kick.com/api/v2/channels/${slug}`,`https://kick.com/api/v1/channels/${slug}`]){try{const r=await fetch(u,{headers:{Accept:'application/json'}});if(!r.ok)continue;const j=await r.json();if(j&&j.chatroom&&j.chatroom.id)return j.chatroom.id}catch(e){}}return null}
+function parseSlug(v){v=String(v||'').trim();const m=v.match(/kick\.com\/([^/?#\s]+)/i);if(m)v=m[1];return v.replace(/^@/,'').toLowerCase()}
+function savedRoom(slug){return (store.get('cc_rooms',{})[slug])||''}
+async function getChannel(slug){
+  const urls=[`https://kick.com/api/v2/channels/${slug}`,`https://kick.com/api/v1/channels/${slug}`];
+  for(const w of PROXIES)for(const u of urls){
+    try{const r=await fetch(w(u),{headers:{Accept:'application/json'}});if(!r.ok)continue;
+      const j=await r.json();if(j&&j.chatroom&&j.chatroom.id)return{room:j.chatroom.id,id:j.id}}catch(e){}
+  }
+  return null;
+}
+async function resolveKey(){
+  if(!chanId)return null;
+  const u=`https://web.kick.com/api/v1/realtime/channels/${chanId}/chat/connection`;
+  const body=JSON.stringify({client:{id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),type:'web'},capabilities:{accepted_providers:[{provider:'pusher'}]}});
+  for(const w of PROXIES.slice(0,2)){
+    try{const r=await fetch(w(u),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body});
+      if(!r.ok)continue;const j=await r.json();
+      const c=((j.data&&j.data.connections)||[]).find(x=>x.provider==='pusher'&&x.credentials&&x.credentials.app_key);
+      if(c)return{key:c.credentials.app_key,cluster:c.credentials.cluster||'us2'}}catch(e){}
+  }
+  return null;
+}
 async function startChatPolling(){
   const slug=parseSlug($('kick-input').value);let id=$('chatroom-input').value.replace(/\D/g,'');
   if(!slug&&!id){toast('اكتب اسم القناة أول','warning');return}
-  store.set('cc_slug',slug);setStatus('wait','جاري الربط...');$('btn-connect').disabled=true;
-  if(!id&&slug){id=await getRoom(slug);if(id)$('chatroom-input').value=id}
+  if(wantConn)stopChatPolling();
+  curSlug=slug;store.set('cc_slug',slug);setStatus('wait','جاري الربط...');$('btn-connect').disabled=true;chanId=null;
+  if(slug){
+    const c=await getChannel(slug);
+    if(c){chanId=c.id;id=String(c.room);$('chatroom-input').value=id}
+    else if(!id&&savedRoom(slug)){id=String(savedRoom(slug));$('chatroom-input').value=id}
+  }
   if(!id){setStatus('off','ما انجاب رقم الغرفة');$('btn-connect').disabled=false;
-    const msg=`كيك منع الجلب التلقائي. افتح بالمتصفح: kick.com/api/v2/channels/${slug} وابحث عن "chatroom":{"id": وانسخ الرقم في خانة «رقم الغرفة» واضغط ربط مرة ثانية`;
+    const msg=`ما قدرت أجيب رقم غرفة ${slug}. افتح بالمتصفح: kick.com/api/v2/channels/${slug} وابحث عن "chatroom":{"id": وانسخ الرقم في خانة «رقم الغرفة» واضغط ربط`;
     toast(msg,'warning',14000);feed('النظام',msg,'sys');return}
-  store.set('cc_room',id);room=id;wantConn=true;connectWS();
+  if(slug){const r=store.get('cc_rooms',{});r[slug]=id;store.set('cc_rooms',r)}
+  room=id;wantConn=true;retry=0;keyIdx=0;
+  const k=await resolveKey();
+  if(k){pKey=k.key;pCluster=k.cluster;if(!PUSHER_KEYS.includes(pKey))PUSHER_KEYS.unshift(pKey);keyIdx=PUSHER_KEYS.indexOf(pKey)}
+  else{pKey=PUSHER_KEYS[0];pCluster='us2'}
+  feed('النظام',`جاري الربط بقناة ${slug||'—'} (غرفة ${id})`,'sys');
+  connectWS();
 }
 function connectWS(){
-  try{ws&&ws.close()}catch(e){}
-  ws=new WebSocket('wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0-rc2&flash=false');
-  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
-    if(m.event==='pusher:connection_established')ws.send(JSON.stringify({event:'pusher:subscribe',data:{auth:'',channel:`chatrooms.${room}.v2`}}));
-    else if(m.event==='pusher_internal:subscription_succeeded'){setStatus('on','متصل');$('btn-connect').classList.add('hidden');$('btn-connect').disabled=false;$('btn-disconnect').classList.remove('hidden');feed('النظام','تم الربط بالشات ✅','sys');toast('تم الربط بالشات ✅','success')}
-    else if(m.event==='pusher:ping')ws.send(JSON.stringify({event:'pusher:pong',data:{}}));
-    else if(m.event==='pusher:error')toast('خطأ من الشات — تأكد من رقم الغرفة','warning');
+  try{if(ws){ws.onclose=null;ws.close()}}catch(e){}
+  const sock=new WebSocket(`wss://ws-${pCluster}.pusher.com/app/${pKey}?protocol=7&client=js&version=8.4.0-rc2&flash=false`);ws=sock;
+  sock.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
+    if(m.event==='pusher:connection_established'){retry=0;sock.send(JSON.stringify({event:'pusher:subscribe',data:{auth:'',channel:`chatrooms.${room}.v2`}}))}
+    else if(m.event==='pusher_internal:subscription_succeeded'){clearTimeout(connT);setStatus('on','متصل'+(curSlug?' · '+curSlug:''));$('btn-connect').classList.add('hidden');$('btn-connect').disabled=false;$('btn-disconnect').classList.remove('hidden');feed('النظام','تم الربط بالشات ✅ — إذا ما وصلت رسايل تأكد إن الرقم هو chatroom.id مو id القناة','sys');toast('تم الربط بالشات ✅','success')}
+    else if(m.event==='pusher:ping')sock.send(JSON.stringify({event:'pusher:pong',data:{}}));
+    else if(m.event==='pusher:error'){
+      let d=m.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d={}}}d=d||{};
+      if(d.code===4001||d.code===4003||d.code===4005){
+        keyIdx++;
+        if(keyIdx<PUSHER_KEYS.length){pKey=PUSHER_KEYS[keyIdx];pCluster='us2';feed('النظام','المفتاح مرفوض — أجرب مفتاح ثاني...','sys');connectWS();return}
+        stopChatPolling();const msg='كيك رفض كل مفاتيح الاتصال — يمكن غيّر نظام الشات. حدّث الصفحة وجرب بعد شوي';toast(msg,'warning',12000);feed('النظام',msg,'sys');
+      }else toast(`خطأ من الشات (${d.code||'؟'}) ${d.message||''}`,'warning');
+    }
     else if(m.event==='App\\Events\\ChatMessageEvent'){try{const d=typeof m.data==='string'?JSON.parse(m.data):m.data;onChat((d.sender&&d.sender.username)||'؟',d.content||'')}catch(_){}}
   };
-  ws.onclose=()=>{if(wantConn){setStatus('wait','إعادة الاتصال...');setTimeout(()=>wantConn&&connectWS(),3000)}};
+  sock.onclose=ev=>{
+    if(ws!==sock||!wantConn)return;
+    if(ev.code>=4000&&ev.code<4100){stopChatPolling();toast(`انقطع الاتصال (${ev.code}) ${ev.reason||''}`,'warning',8000);return}
+    retry++;const delay=Math.min(30000,2000*retry);setStatus('wait','إعادة الاتصال...');
+    setTimeout(()=>{if(wantConn&&ws===sock)connectWS()},delay);
+  };
   clearTimeout(connT);connT=setTimeout(()=>{if(wantConn&&!$('status').classList.contains('on')){toast('ما وصل رد من الشات — تأكد من رقم الغرفة','warning',7000);$('btn-connect').disabled=false}},10000);
 }
-function stopChatPolling(){wantConn=false;try{ws&&ws.close()}catch(e){}ws=null;setStatus('off','غير متصل');$('btn-connect').classList.remove('hidden');$('btn-connect').disabled=false;$('btn-disconnect').classList.add('hidden')}
+function stopChatPolling(){wantConn=false;clearTimeout(connT);try{if(ws){ws.onclose=null;ws.close()}}catch(e){}ws=null;setStatus('off','غير متصل');$('btn-connect').classList.remove('hidden');$('btn-connect').disabled=false;$('btn-disconnect').classList.add('hidden')}
 function onChat(user,raw){const text=String(raw).replace(/\[emote:\d+:[^\]]*\]/g,'').trim();if(!text)return;feed(user,text,routeChat(user,text))}
 function routeChat(user,text){
   const t=norm(text);
@@ -555,7 +596,11 @@ function wyrStop(){clearInterval(WY.timer);if(!WY.active)return;WY.active=false;
 
 /* ===== تشغيل ===== */
 (function init(){
-  $('kick-input').value=store.get('cc_slug','')||'';$('chatroom-input').value=store.get('cc_room','')||'';
+  const qp=new URLSearchParams(location.search);
+  const urlSlug=parseSlug(qp.get('channel')||qp.get('c')||'');
+  $('kick-input').value=urlSlug||store.get('cc_slug','')||'';
+  $('chatroom-input').value=savedRoom(parseSlug($('kick-input').value));
+  $('kick-input').addEventListener('input',()=>{$('chatroom-input').value=savedRoom(parseSlug($('kick-input').value))});
   $('btn-sound').textContent=soundOn?'🔊':'🔇';
   renderCats();renderLB();rlRender();rlDraw();ngRender();
   callout('<div style="font-weight:800">افتح التسجيل وخل الشات يكتب كلمة الدخول</div>');
@@ -564,6 +609,7 @@ function wyrStop(){clearInterval(WY.timer);if(!WY.active)return;WY.active=false;
   $('test-msg').addEventListener('keydown',e=>{if(e.key!=='Enter')return;let v=e.target.value.trim();if(!v)return;let u='تجربة';const m=v.match(/^([^:：]{1,25})[:：]\s*(.+)$/);if(m){u=m[1].trim();v=m[2]}onChat(u,v);e.target.value=''});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
   if(document.fonts)document.fonts.ready.then(rlDraw);
+  if(urlSlug)startChatPolling();
 })();
 </script>
 </body>
