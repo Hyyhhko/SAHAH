@@ -2692,5 +2692,500 @@ renderFilters();renderHome();
 })();
 </script>
 <!-- ===================== نهاية إضافة «ساحة» ===================== -->
-</body>
+<!-- ===================== CLUE MASTER — الصقها قبل </body> بعد إضافة «ساحة» ===================== -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+.cm{--cr:#ff3b4e;--cb:#2f8bff;--cn:#cbbd97;--cml:rgba(255,255,255,.09);color:#eef1ff;font-family:Cairo,sans-serif}
+.cm .hidden{display:none!important}
+.cm-logo{font:900 26px Orbitron,Cairo,sans-serif;letter-spacing:3px;direction:ltr;white-space:nowrap;line-height:1.1}
+.cm-logo .r{color:var(--cr);text-shadow:0 0 18px rgba(255,59,78,.55)}
+.cm-logo .b{color:var(--cb);text-shadow:0 0 18px rgba(47,139,255,.55);margin-inline-start:.35em}
+.cm-tag{font:700 9px Orbitron,Cairo,sans-serif;letter-spacing:4px;color:#7d86ad;direction:ltr;margin-top:3px}
+.cm-desk{font:900 12px Orbitron,Cairo;letter-spacing:3px;padding:5px 12px;border-radius:8px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fcd34d;direction:ltr}
+.cm-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--cml);font-size:12px;font-weight:800;white-space:nowrap}
+.cm-pill a{text-decoration:none}
+.cm-pill.ph-playing{border-color:rgba(83,252,24,.5);color:#86efac}.cm-pill.ph-ready{border-color:rgba(251,191,36,.5);color:#fcd34d}
+.cm-pill.ph-waiting,.cm-pill.ph-connected{color:#c4b5fd}.cm-pill.ph-finished{color:#fca5a5}
+.cm-sm{padding:6px 12px!important;font-size:12px!important}
+.cm b.r,.cm span.r{color:var(--cr)}.cm b.b,.cm span.b{color:var(--cb)}
+.cm-stage{position:relative;border-radius:22px;padding:16px;overflow:hidden;border:1px solid var(--cml);background:radial-gradient(600px 260px at 0 0,rgba(255,59,78,.17),transparent),radial-gradient(600px 260px at 100% 100%,rgba(47,139,255,.19),transparent),linear-gradient(180deg,#0b0e1c,#070910)}
+.cm-stage::before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
+.cm-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+.cm-hr{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cm-score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:10px;margin:14px 0 10px;position:relative}
+.cm-team{border-radius:16px;padding:8px;text-align:center;border:1px solid;display:flex;flex-direction:column;justify-content:center;transition:.3s}
+.cm-team b{font:900 clamp(26px,3.4vw,46px) Orbitron,Cairo;line-height:1.1;color:#fff!important}
+.cm-team small{font-size:12px;font-weight:800;opacity:.85}
+.cm-team.r{background:linear-gradient(160deg,rgba(255,59,78,.28),rgba(255,59,78,.05));border-color:rgba(255,59,78,.45)}
+.cm-team.b{background:linear-gradient(160deg,rgba(47,139,255,.28),rgba(47,139,255,.05));border-color:rgba(47,139,255,.45)}
+.cm-team.r.on{box-shadow:0 0 34px rgba(255,59,78,.55);border-color:var(--cr);animation:cmPulse 1.6s infinite}
+.cm-team.b.on{box-shadow:0 0 34px rgba(47,139,255,.55);border-color:var(--cb);animation:cmPulse 1.6s infinite}
+@keyframes cmPulse{50%{transform:scale(1.03)}}
+.cm-center{border-radius:16px;padding:10px;text-align:center;background:rgba(255,255,255,.035);border:1px solid var(--cml);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px}
+.cm-turn{font-size:13px;font-weight:800;color:#aab2d6}
+.cm-cl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.cm-cl-l{font:800 11px Orbitron,Cairo;letter-spacing:2px;color:#7d86ad}
+.cm-cl-w{font-size:clamp(24px,3vw,42px);font-weight:900;line-height:1.2}
+.cm-cl-w.t-r{color:#ff8a96}.cm-cl-w.t-b{color:#8cc2ff}
+.cm-cl-n{font:900 clamp(20px,2.4vw,30px) Orbitron,Cairo;min-width:46px;height:46px;padding:0 8px;border-radius:12px;display:grid;place-items:center;background:#fbbf24;color:#111}
+.cm-sub{font-size:12px;font-weight:700;color:#aab2d6}
+.cm-wait{font-size:16px;font-weight:800;color:#c7cdf0;animation:cmBlink 1.6s infinite}@keyframes cmBlink{50%{opacity:.5}}
+.cm-banner{margin-bottom:10px;border-radius:16px;padding:14px;text-align:center;border:1px solid var(--cml);background:rgba(255,255,255,.04);position:relative}
+.cm-banner:empty{display:none}
+.cm-banner.w-r{background:linear-gradient(135deg,rgba(255,59,78,.45),rgba(255,59,78,.08));border-color:var(--cr)}
+.cm-banner.w-b{background:linear-gradient(135deg,rgba(47,139,255,.45),rgba(47,139,255,.08));border-color:var(--cb)}
+.cm-banner h2{font:900 clamp(28px,4vw,54px) Orbitron,Cairo;line-height:1.2}
+.cm-banner p{font-weight:700;font-size:14px}.cm-banner .ok{color:#86efac}.cm-banner .bad{color:#fca5a5}
+.cm-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;position:relative}
+.cm-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;perspective:900px}
+.cm-card{position:relative;aspect-ratio:1.55;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:14px 4px 6px;text-align:center;background:linear-gradient(180deg,#1d2338,#11152a);border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:background .4s,box-shadow .3s,opacity .3s}
+.cm-card b{font-weight:900;font-size:clamp(11px,1.45vw,21px);line-height:1.2;word-break:break-word}
+.cm-card .n{position:absolute;top:4px;inset-inline-start:7px;font:800 10px Orbitron,Cairo;color:#69729a}
+.cm-card .vb{position:absolute;bottom:4px;inset-inline-end:5px;font:900 11px Cairo;font-style:normal;background:#fbbf24;color:#111;border-radius:999px;padding:0 7px}
+.cm-card .vb:empty{display:none}
+.cm-card.lead{box-shadow:0 0 0 2px #fbbf24,0 0 22px rgba(251,191,36,.4)}
+.cm-card.asking{animation:cmAsk .8s infinite}@keyframes cmAsk{50%{box-shadow:0 0 0 3px #fff,0 0 28px rgba(255,255,255,.5)}}
+.cm-card.c-r{background:linear-gradient(160deg,#ff6372,#a90f27);border-color:#ff9aa4}
+.cm-card.c-b{background:linear-gradient(160deg,#55a8ff,#1242b0);border-color:#9ccaff}
+.cm-card.c-n{background:linear-gradient(160deg,#ddd1ad,#968761);border-color:#efe6c9;color:#2a2414}
+.cm-card.c-n .n{color:#5a4f33}
+.cm-card.c-a{background:radial-gradient(circle,#2a2a2a,#000);border-color:#666}
+.cm-card.c-a::after,.cm-card.k-a::after{content:'💀';position:absolute;top:3px;inset-inline-end:6px;font-size:14px}
+.cm-card.rev .n{color:rgba(255,255,255,.75)}
+.cm-card.flip{animation:cmFlip .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes cmFlip{0%{transform:rotateY(0)}45%{transform:rotateY(90deg) scale(.92)}100%{transform:rotateY(0)}}
+.cm-card.k-r{background:linear-gradient(160deg,rgba(255,59,78,.5),rgba(255,59,78,.14));border-color:rgba(255,59,78,.85)}
+.cm-card.k-b{background:linear-gradient(160deg,rgba(47,139,255,.5),rgba(47,139,255,.14));border-color:rgba(47,139,255,.85)}
+.cm-card.k-n{background:linear-gradient(160deg,rgba(203,189,151,.3),rgba(203,189,151,.08));border-color:rgba(203,189,151,.55)}
+.cm-card.k-a{background:repeating-linear-gradient(45deg,#000 0 8px,#1a1a1a 8px 16px);border-color:#fbbf24}
+.cm-card.ghost{opacity:.55}
+.v-spy .cm-card.rev{opacity:.38;filter:saturate(.6)}
+.v-spy .cm-card.rev::before{content:'✓';position:absolute;inset-inline-start:7px;bottom:3px;font-weight:900}
+.cm-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cm-box{border-radius:16px;padding:12px;background:rgba(255,255,255,.035);border:1px solid var(--cml)}
+.cm-box h4{font-size:13px;font-weight:900;margin-bottom:8px;color:#aab2d6}
+.cm-vote{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cm-ring{position:relative;width:74px;height:74px}
+.cm-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cm-ring circle{fill:none;stroke-width:5}.cm-ring .bg{stroke:rgba(255,255,255,.08)}
+.cm-ring .fg{stroke:#fbbf24;stroke-linecap:round;stroke-dasharray:169.6;stroke-dashoffset:169.6;transition:stroke-dashoffset .25s linear}
+.cm-ring.urgent .fg{stroke:var(--cr)}.cm-ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 22px Orbitron,Cairo}
+.cm-stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:12px;font-weight:800}
+.cm-stats span{background:rgba(255,255,255,.05);border:1px solid var(--cml);border-radius:999px;padding:3px 10px}
+.cm-bars{width:100%;display:flex;flex-direction:column;gap:5px}
+.cm-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:6px;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.04);font-size:12px;font-weight:800}
+.cm-bar i{position:absolute;top:0;bottom:0;inset-inline-start:0;background:linear-gradient(90deg,rgba(251,191,36,.35),rgba(251,191,36,.08));transition:width .4s}
+.cm-bar span,.cm-bar b{position:relative}
+.cm-note,.cm-notes{font-size:11.5px;font-weight:700;color:#8c95bb;text-align:center}
+.cm-log{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;max-height:220px;overflow:auto}
+.cm-log div{padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.03)}
+.cm .c-r{color:#ff8a96}.cm .c-b{color:#8cc2ff}.cm .c-n{color:var(--cn)}.cm .c-a{color:#fff}
+.cm-log b.c-r,.cm-log b.c-b,.cm-log b.c-n,.cm-log b.c-a,.cm-hd .c-r,.cm-hd .c-b,.cm-hd .c-n,.cm-hd .c-a{background:none}
+.v-host .cm-body{grid-template-columns:1fr}
+.v-host .cm-side{display:grid;grid-template-columns:1fr 1fr}
+.v-live .cm-card b{font-size:clamp(13px,1.9vw,34px)}
+.v-live .cm-body{grid-template-columns:minmax(0,1fr) clamp(220px,20vw,360px)}
+.cm-panel{border-radius:20px;padding:14px;margin-bottom:12px;background:rgba(22,16,36,.75);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.cm-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cm-ph .cm-logo{font-size:20px;margin-inline-end:auto}
+.cm-room{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cm-code{font:900 22px Orbitron,Cairo;letter-spacing:2px;direction:ltr;padding:4px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.2)}
+.cm-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cm-btns .btn{padding:9px 14px;font-size:13px}
+.cm-set{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;font-weight:800;color:var(--muted)}
+.cm-set label{display:flex;align-items:center;gap:6px}
+.cm-ta{width:100%;min-height:80px;border-radius:14px!important;resize:vertical;font:600 13px Cairo!important}
+.cm-intro{text-align:center;padding:36px 16px;color:#aab2d6;font-weight:700;line-height:1.9;position:relative}
+.cm-intro div{font-size:60px}
+body.cm-solo-mode{background:#04050a}
+body.cm-solo-mode>*:not(#cm-solo):not(#confetti):not(#toasts){display:none!important}
+#cm-solo{min-height:100vh;padding:14px;max-width:1800px;margin:0 auto}
+.cm-join{max-width:420px;margin:8vh auto;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.cm-join .input{width:100%;border-radius:14px;text-align:center}
+.cm-secret{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);color:#fcd34d;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;text-align:center}
+.cm-spybar{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;background:rgba(14,16,30,.95)}
+.cm-sprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.cm-hform{display:flex;gap:8px;flex-wrap:wrap}.cm-hform .input{border-radius:12px}#sp-word{flex:1;min-width:140px}
+.cm-leg{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:900}
+.cm-leg span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--cml)}
+.cm-hl summary{cursor:pointer;font-size:13px;font-weight:800;color:#aab2d6}
+.cm-histbox{max-width:680px!important;max-height:82vh;overflow:auto}
+.cm-hi{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.cm-hi summary{cursor:pointer;font-weight:800;font-size:13px}
+.cm-hd{display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:12px;font-weight:700;line-height:1.8}
+@media(max-width:820px){.cm-body,.v-live .cm-body{grid-template-columns:1fr}.cm-side{display:grid;grid-template-columns:1fr 1fr}.cm-score{grid-template-columns:1fr 1fr}.cm-center{grid-column:1/-1;order:-1}.cm-grid{gap:5px}.cm-card{border-radius:9px;padding:12px 2px 4px}}
+@media(max-width:520px){.cm-side,.v-host .cm-side{grid-template-columns:1fr}.cm-logo{font-size:20px}.cm-stage{padding:10px}}
+</style>
+
+<script>
+(function(){
+'use strict';
+const q=id=>document.getElementById(id);
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const MQTT_SRC='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+const LS_HOST='cm_host_v1',LS_HIST='cm_history_v1',LS_PREF='cm_prefs_v1';
+const LOGO='<span class="r">CLUE</span><span class="b">MASTER</span>';
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const te=new TextEncoder(),td=new TextDecoder();
+const hasCrypto=!!(window.crypto&&crypto.subtle);
+const crand=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+const rstr=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>ALPH[x%32]).join('');
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=crand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const other=t=>t==='r'?'b':'r';
+const fmtPin=p=>p.slice(0,5)+'-'+p.slice(5);
+function b64(u){let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)}
+function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function sha(s){const h=await crypto.subtle.digest('SHA-256',te.encode(s));return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')}
+async function deriveKey(secret,code){const base=await crypto.subtle.importKey('raw',te.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:te.encode('cluemaster:'+code),iterations:150000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj))));const o=new Uint8Array(12+ct.length);o.set(iv);o.set(ct,12);return b64(o)}
+async function dec(key,str){try{const u=unb64(str);return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},key,u.subarray(12))))}catch(e){return null}}
+async function topicOf(code,secret){return 'cluemaster/v1/'+code+'/'+(await sha('t:'+secret)).slice(0,20)}
+const commitStr=(g,w,k,s)=>JSON.stringify({g,w:w.join('|'),k,s});
+
+/* ---------- مرحّل مشفّر (MQTT عبر وسيطين للاحتياط) ---------- */
+function loadMqtt(){return window.mqtt?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=MQTT_SRC;s.onload=res;s.onerror=()=>rej(new Error('mqtt'));document.head.appendChild(s)})}
+class Bus{
+  constructor(onSt){this.c=[];this.subs=new Set();this.seen=new Set();this.handlers={};this.onSt=onSt;this.n=0}
+  async start(){await loadMqtt();for(const url of BROKERS){let cl;try{cl=mqtt.connect(url,{clientId:'cm_'+rstr(12),clean:true,keepalive:30,reconnectPeriod:3000,connectTimeout:10000,protocolVersion:4})}catch(e){continue}
+    cl._ok=false;cl.on('connect',()=>{cl._ok=true;this.subs.forEach(t=>cl.subscribe(t,{qos:1}));this.st()});
+    ['close','offline','end'].forEach(ev=>cl.on(ev,()=>{cl._ok=false;this.st()}));cl.on('error',()=>{});
+    cl.on('message',(t,p)=>this.recv(t,p));this.c.push(cl)}}
+  st(){this.n=this.c.filter(c=>c._ok).length;if(this.onSt)this.onSt(this.n)}
+  sub(t){this.subs.add(t);this.c.forEach(c=>{if(c._ok)c.subscribe(t,{qos:1})})}
+  pub(t,s,r){this.c.forEach(c=>{if(c._ok)c.publish(t,s,{qos:1,retain:!!r})})}
+  recv(t,p){const s=typeof p==='string'?p:td.decode(p);if(!s)return;const id=t+s.slice(0,16);if(this.seen.has(id))return;this.seen.add(id);
+    if(this.seen.size>800)this.seen=new Set([...this.seen].slice(400));const h=this.handlers[t];if(h)h(s)}
+}
+
+/* ---------- اللغات ---------- */
+let LANG=store.get('cm_lang','ar');
+const T={ar:{st_waiting:'بانتظار الـ Spymaster',st_connected:'الـ Spymaster متصل',st_ready:'جاهز للبدء',st_playing:'المباراة جارية',st_finished:'انتهت المباراة',st_paused:'متوقفة مؤقتاً',red:'الأحمر',blue:'الأزرق',left:'متبقي',turn:'الدور:',clue:'التلميح',w_hint:'بانتظار تلميح الـ Spymaster…',w_vote:'صوّتوا: اكتبوا الكلمة أو رقمها في الشات',w_first:'أول كلمة صحيحة في الشات تُعتمد',w_res:'جاري كشف الكلمة…',votes:'صوت',parts:'مشارك',guesses:'المحاولات',pass:'تمرير',passHint:'اكتب «تمرير» لإنهاء الدور',log:'آخر الأحداث',winner:'الفائز',r_assassin:'الفريق الآخر كشف كلمة القاتل 💀',r_all:'كشفوا كل كلماتهم 🏆',r_ended:'أنهى الستريمر المباراة',ok:'✓ تم التحقق: الخريطة السرية ما تغيّرت أثناء المباراة',bad:'⚠️ الخريطة النهائية لا تطابق البصمة المسجلة',teamJoin:'اكتب !red أو !blue للانضمام لفريق',e_created:'تم إنشاء الغرفة',e_spy:'انضم الـ Spymaster: {n}',e_ready:'تم قفل الخريطة السرية',e_start:'بدأت المباراة — يبدأ {t}',e_hint:'{t}: «{w}» {n}',e_pick:'{t} اختار «{w}» ← {c}',e_turn:'الدور انتقل إلى {t}',e_tie:'تعادل — تمديد 10 ثوانٍ',e_timeout:'انتهى الوقت بدون أصوات',e_pass:'{t} مرّر الدور',e_pause:'إيقاف مؤقت',e_resume:'استئناف',e_win:'فاز {t}!',e_end:'انتهت المباراة',c_r:'أحمر',c_b:'أزرق',c_n:'محايدة',c_a:'القاتل',create:'إنشاء غرفة',start:'ابدأ المباراة',pause:'إيقاف مؤقت',resume:'استئناف',end:'إنهاء',restart:'مباراة جديدة',copyInv:'نسخ رابط الدعوة',copyCode:'نسخ كود الغرفة',copyPin:'نسخ الـ PIN',copyObs:'نسخ رابط OBS',newInv:'دعوة جديدة',history:'سجل المباريات',mode:'وضع اللعب',mVote:'تصويت الجمهور',mFirst:'أول إجابة',timer:'مؤقت التصويت',tie:'التعادل',tRandom:'عشوائي',tFirst:'الأسبق للصدارة',tExtend:'تمديد 10ث ثم عشوائي',teams:'نمط الفريقين (!red / !blue)',wlang:'الكلمات',wAr:'عربي',wEn:'English',wCustom:'كلماتي',custom:'اكتب كلماتك (افصل بفاصلة أو سطر — 25 على الأقل)',needWords:'لازم 25 كلمة مختلفة على الأقل',spy:'Spymaster',relay:'المزامنة',needKick:'شات Kick غير مربوط — اربطه من الشريط العلوي',kickOff:'شات Kick غير مربوط',copied:'تم النسخ ✅',confirmEnd:'إنهاء المباراة الحالية؟',confirmNew:'إنشاء غرفة جديدة؟ الغرفة الحالية بتنتهي',confirmInv:'إلغاء الدعوة الحالية وإنشاء دعوة جديدة؟ الـ Spymaster الحالي بيطلع',confirmRestart:'بدء مباراة جديدة بنفس الغرفة؟',noHist:'ما فيه مباريات مسجلة',picks:'الكلمات المختارة',intro:'أنشئ غرفة، أرسل رابط الدعوة للـ Spymaster، أضف رابط OBS كـ Browser Source، وخل الشات يلعب.',join:'دخول',name:'اسمك',code:'كود الغرفة',pinL:'رمز الدعوة PIN',taken:'مقعد الـ Spymaster مأخوذ بجهاز آخر. اطلب من الستريمر دعوة جديدة.',connecting:'جاري الاتصال بالغرفة…',noRoom:'ما وصلت بيانات الغرفة — تأكد من الكود والـ PIN وأن صفحة الستريمر مفتوحة',sendHint:'إرسال التلميح',hintWord:'كلمة التلميح',hintBad:'التلميح كلمة وحدة (أو كلمتين) وما يكون من كلمات اللوحة',sent:'تم الإرسال — بانتظار الستريمر…',giveHint:'أعطِ تلميحاً لفريق {t}',notYour:'الشات يخمّن الآن — انتظر',generating:'جاري توليد الخريطة السرية…',secretNote:'🔒 شاشة سرية — لا تعرضها في البث أبداً',hintsLog:'سجل التلميحات',lang:'EN',badLink:'الرابط أو البيانات غير صحيحة',noCrypto:'لازم تفتح الصفحة عبر HTTPS',noRelay:'تعذر تحميل مكتبة المزامنة',askWait:'بانتظار رد شاشة الـ Spymaster'},
+en:{st_waiting:'Waiting for Spymaster',st_connected:'Spymaster Connected',st_ready:'Ready to Start',st_playing:'Game in Progress',st_finished:'Game Finished',st_paused:'Paused',red:'RED',blue:'BLUE',left:'left',turn:'Turn:',clue:'CLUE',w_hint:'Waiting for the Spymaster’s clue…',w_vote:'Vote: type the word or its number in chat',w_first:'First valid word in chat is locked in',w_res:'Revealing…',votes:'votes',parts:'players',guesses:'Guesses',pass:'Pass',passHint:'Type "pass" to end the turn',log:'Latest events',winner:'WINNER',r_assassin:'The other team hit the assassin 💀',r_all:'Found all their words 🏆',r_ended:'Ended by the streamer',ok:'✓ Verified: the key map never changed during the game',bad:'⚠️ Final key does not match the recorded fingerprint',teamJoin:'Type !red or !blue to join a team',e_created:'Room created',e_spy:'Spymaster joined: {n}',e_ready:'Secret key map locked',e_start:'Game started — {t} goes first',e_hint:'{t}: “{w}” {n}',e_pick:'{t} picked “{w}” → {c}',e_turn:'Turn passes to {t}',e_tie:'Tie — +10s',e_timeout:'Time up, no votes',e_pass:'{t} passed',e_pause:'Paused',e_resume:'Resumed',e_win:'{t} wins!',e_end:'Game ended',c_r:'Red',c_b:'Blue',c_n:'Neutral',c_a:'Assassin',create:'Create Game',start:'Start Game',pause:'Pause',resume:'Resume',end:'End Game',restart:'Restart',copyInv:'Copy Invite Link',copyCode:'Copy Room Code',copyPin:'Copy PIN',copyObs:'Copy OBS Link',newInv:'New Invite',history:'Game History',mode:'Mode',mVote:'Community Vote',mFirst:'First Guess',timer:'Timer',tie:'Tie',tRandom:'Random',tFirst:'First to lead',tExtend:'+10s then random',teams:'Two teams (!red / !blue)',wlang:'Words',wAr:'Arabic',wEn:'English',wCustom:'Custom',custom:'Your words (comma or new line, at least 25)',needWords:'Need at least 25 unique words',spy:'Spymaster',relay:'Sync',needKick:'Kick chat is not connected — connect it from the top bar',kickOff:'Kick chat not connected',copied:'Copied ✅',confirmEnd:'End the current game?',confirmNew:'Create a new room? The current one will close.',confirmInv:'Cancel the current invite and make a new one?',confirmRestart:'Start a new game in the same room?',noHist:'No games yet',picks:'Picked words',intro:'Create a room, send the invite to your Spymaster, add the OBS link as a Browser Source, and let chat play.',join:'Join',name:'Your name',code:'Room code',pinL:'Invite PIN',taken:'The Spymaster seat is taken by another device. Ask the streamer for a new invite.',connecting:'Connecting to room…',noRoom:'No room data yet — check the code, PIN and that the streamer page is open',sendHint:'Send clue',hintWord:'Clue word',hintBad:'One (or two) words, not on the board',sent:'Sent — waiting…',giveHint:'Give a clue for {t}',notYour:'Chat is guessing — wait',generating:'Generating secret key…',secretNote:'🔒 Secret screen — never show it on stream',hintsLog:'Clue history',lang:'عربي',badLink:'Invalid link or data',noCrypto:'This page must be opened over HTTPS',noRelay:'Could not load the sync library',askWait:'Waiting for the Spy Desk'}};
+function tr(k,p,lg){let s=(T[lg||LANG]||T.ar)[k];if(s==null)s=T.ar[k]||k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s}
+
+/* ---------- بنوك الكلمات ---------- */
+const AR_WORDS='أسد,حوت,قمر,شمس,بحر,جبل,نهر,مطر,رعد,نار,ذهب,فضة,سيف,درع,تاج,ملك,برج,باب,قفل,كتاب,قلم,ورقة,حبر,قناع,شبح,تنين,ساحر,قرصان,جندي,طبيب,طيار,بحار,نجار,خباز,صياد,سوق,بنك,متحف,سجن,قصر,كهف,منجم,ميناء,محطة,نفق,طريق,خيط,إبرة,زر,حبل,سلم,شبكة,عجلة,محرك,بطارية,راديو,كاميرا,روبوت,ليزر,قنبلة,سهم,قوس,خنجر,بوق,طبل,جرس,عسل,ملح,سكر,خبز,بيضة,حليب,ريشة,عين,قلب,يد,ظل,حلم,نجم,رمل,موجة,عاصفة,ثعبان,عقرب,ذئب,بومة,غراب,جمل,فيل,قرد,دب'.split(',');
+const EN_WORDS='apple,anchor,angel,arrow,bank,bark,battery,beach,bear,bell,berry,bomb,bottle,bridge,brush,bug,button,cake,camera,candle,castle,cat,chain,chair,cheese,circle,clock,cloud,code,comet,compass,crown,crystal,dance,desert,diamond,doctor,dragon,dream,drill,drum,eagle,earth,egg,engine,eye,fan,feather,field,fire,fish,flag,flute,forest,fork,ghost,giant,glass,glove,gold,grass,guitar,hammer,heart,helmet,honey,horn,horse,hotel,ice,island,jet,key,king,kite,knife,ladder,lamp,laser,lemon,light,lion,lock,magic,map,mask,match,mirror,moon,mouse,nail,needle,net,night,ninja,note,ocean,oil,orange,palm,paper,park,pen,piano,pilot,pipe,pirate,plane,planet,plate,pool,port,queen,radio,rain,ring,robot,rock,rocket,root,rose,ruler,salt,satellite,school,screen,shadow,shark,ship,shoe,silver,snake,snow,soldier,space,spider,spring,square,star,storm,sugar,sun,sword,table,tail,telescope,tiger,tooth,torch,tower,train,tree,truck,umbrella,unicorn,volcano,wall,watch,water,wave,whale,wheel,window,wind,witch,wolf,worm'.split(',');
+const PASSW=['pass','skip','تمرير','باس','مرر'].map(norm);
+const TEAMJ={};TEAMJ[norm('red')]='r';TEAMJ[norm('أحمر')]='r';TEAMJ[norm('blue')]='b';TEAMJ[norm('أزرق')]='b';
+function pickWords(lg,custom){let src;if(lg==='custom')src=String(custom||'').split(/[,،\n]+/);else if(lg==='en')src=EN_WORDS;else src=(typeof WORDS!=='undefined'?WORDS:[]).concat(AR_WORDS);
+  const seen=new Set(),out=[];for(const w0 of shuf(src.slice())){const w=String(w0).trim(),n=norm(w);
+    if(!n||n.length<2||/^\d+$/.test(n)||w.length>18||w.split(/\s+/).length>2||seen.has(n)||PASSW.includes(n))continue;seen.add(n);out.push(w);if(out.length===25)break}
+  return out.length===25?out:null}
+function validHint(w,words,colors){const n=norm(w);if(!n||n.length<2||/^\d+$/.test(n)||w.length>24||w.trim().split(/\s+/).length>2)return false;
+  for(let i=0;i<words.length;i++){if(colors[i])continue;const x=norm(words[i]);if(x===n||(x.length>=3&&n.includes(x))||(n.length>=3&&x.includes(n)))return false}return true}
+function remOf(S,c){if(!S.first)return null;return (c===S.first?9:8)-S.colors.filter(x=>x===c).length}
+function countsOk(key,first){const c={r:0,b:0,n:0,a:0};for(const ch of key)c[ch]++;return c[first]===9&&c[other(first)]===8&&c.n===7&&c.a===1}
+
+/* ---------- العرض المشترك (LIVE / HOST / SPY DESK) ---------- */
+function setH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
+function evText(e,L){const t=(k,p)=>tr(k,p,L),tn=x=>`<b class="${x}">${t(x==='r'?'red':'blue')}</b>`;
+  switch(e.k){case 'created':return '🆕 '+t('e_created');case 'spy':return '🕵️ '+t('e_spy',{n:esc(e.n)});case 'ready':return '🔐 '+t('e_ready');
+  case 'start':return '▶️ '+t('e_start',{t:tn(e.t)});case 'hint':return '💡 '+t('e_hint',{t:tn(e.t),w:esc(e.w),n:e.n===0?'∞':e.n});
+  case 'pick':return (e.c==='a'?'💀 ':'🃏 ')+t('e_pick',{t:tn(e.t),w:esc(e.w),c:`<b class="c-${e.c}">${t('c_'+e.c)}</b>`});
+  case 'turn':return '🔁 '+t('e_turn',{t:tn(e.t)});case 'tie':return '⚖️ '+t('e_tie');case 'timeout':return '⏰ '+t('e_timeout');case 'pass':return '⏭️ '+t('e_pass',{t:tn(e.t)});
+  case 'pause':return '⏸ '+t('e_pause');case 'resume':return '▶️ '+t('e_resume');case 'win':return '🏆 '+t('e_win',{t:tn(e.t)});case 'end':return '⏹ '+t('e_end');default:return ''}}
+function skeleton(view,S,L){const t=k=>tr(k,null,L);
+  return `<div class="cm-stage v-${view}" dir="${L==='ar'?'rtl':'ltr'}">
+  <div class="cm-head"><div><div class="cm-logo">${LOGO}</div><div class="cm-tag">THINK. CONNECT. DECODE.</div></div><div class="cm-hr"><span class="cm-pill cm-st"></span><span class="cm-pill" dir="ltr">#${esc(S.code)}</span></div></div>
+  <div class="cm-score"><div class="cm-team r"><small>${t('red')}</small><b>–</b><small>${t('left')}</small></div><div class="cm-center"></div><div class="cm-team b"><small>${t('blue')}</small><b>–</b><small>${t('left')}</small></div></div>
+  <div class="cm-banner"></div>
+  <div class="cm-body"><div class="cm-grid">${S.words.map((w,i)=>`<div class="cm-card" data-i="${i}"><span class="n">${i+1}</span><b>${esc(w)}</b><i class="vb"></i></div>`).join('')}</div>
+  <div class="cm-side"><div class="cm-box cm-vote"><div class="cm-ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" data-cmr="${view}" cx="32" cy="32" r="27"/></svg><b data-cmt="${view}">—</b></div><div class="cm-stats"></div><div class="cm-bars"></div><div class="cm-notes"></div></div>
+  <div class="cm-box"><h4>${t('log')}</h4><div class="cm-log"></div></div></div></div></div>`}
+const bar=(label,n,tot)=>`<div class="cm-bar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i><span>${label}</span><b>${n}</b></div>`;
+function stage(view,root,S,opts){opts=opts||{};if(!root||!S||!Array.isArray(S.words)||S.words.length!==25)return;
+  const L=S.lang||'ar',t=(k,p)=>tr(k,p,L),tn=x=>`<b class="${x}">${t(x==='r'?'red':'blue')}</b>`;
+  const sig=[view,L,S.code,S.words.join('|')].join('#');
+  if(root._sig!==sig){root._sig=sig;root._prev=null;root._ph=null;root.innerHTML=skeleton(view,S,L)}
+  const g=s=>root.querySelector(s),playing=S.phase==='playing';
+  const pill=g('.cm-st');pill.className='cm-pill cm-st ph-'+S.phase;pill.textContent=t('st_'+(S.paused&&playing?'paused':S.phase));
+  [['r',remOf(S,'r')],['b',remOf(S,'b')]].forEach(([c,n])=>{const el=g('.cm-team.'+c);el.classList.toggle('on',playing&&S.turn===c);el.querySelector('b').textContent=n==null?'–':n});
+  let center;
+  if(playing){const turn=`<div class="cm-turn">${t('turn')} ${tn(S.turn)}</div>`;
+    if(S.paused)center=turn+`<div class="cm-wait">⏸ ${t('st_paused')}</div>`;
+    else if(S.step==='hint')center=turn+`<div class="cm-wait">${t('w_hint')}</div>`;
+    else{const h=S.hint||{};center=`<div class="cm-cl"><span class="cm-cl-l">${t('clue')}</span><span class="cm-cl-w t-${h.team||S.turn}">${esc(h.word||'')}</span><span class="cm-cl-n">${h.num===0?'∞':(h.num==null?'':h.num)}</span></div><div class="cm-sub">${S.step==='resolve'?t('w_res'):t(S.mode==='first'?'w_first':'w_vote')} · ${t('guesses')}: ${S.guessesLeft>=99?'∞':S.guessesLeft}</div>`}
+  }else center=`<div class="cm-wait">${t('st_'+S.phase)}</div>`;
+  setH(g('.cm-center'),center);
+  const bn=g('.cm-banner');
+  if(S.phase==='finished'){bn.className='cm-banner w-'+(S.winner||'x');setH(bn,`<small>${S.winner?t('winner'):t('st_finished')}</small><h2>${S.winner?t(S.winner==='r'?'red':'blue'):'—'}</h2><p>${t('r_'+(S.reason||'ended'))}</p>${S.verified===true?`<p class="ok">${t('ok')}</p>`:S.verified===false?`<p class="bad">${t('bad')}</p>`:''}`)}
+  else{bn.className='cm-banner';setH(bn,'')}
+  const tally=S.tally||{},vals=Object.values(tally),mx=vals.length?Math.max(...vals):0,key=S.key||opts.key||null,prev=root._prev;
+  root.querySelectorAll('.cm-card').forEach(el=>{const i=+el.dataset.i,c=S.colors[i],k=!c&&key?key[i]:null,v=!c&&tally[i]?tally[i]:0;
+    const cls='cm-card'+(c?' rev c-'+c:'')+(k?' k-'+k:'')+(k&&S.key&&!opts.key?' ghost':'')+(v&&v===mx&&playing?' lead':'')+(playing&&S.askIdx===i&&!c?' asking':'');
+    if(el._c!==cls){const fl=el.classList.contains('flip');el._c=cls;el.className=cls+(fl?' flip':'')}
+    const vb=el.querySelector('.vb'),vt=v?String(v):'';if(vb.textContent!==vt)vb.textContent=vt;
+    if(prev&&c&&!prev[i]){el.classList.add('flip');setTimeout(()=>el.classList.remove('flip'),800);if(opts.sound){if(c==='a')sfx.fail();else sfx.click()}}});
+  if(root._ph&&root._ph!=='finished'&&S.phase==='finished'&&opts.sound&&S.winner){sfx.win();confetti()}
+  root._ph=S.phase;root._prev=S.colors.slice();
+  const vn=S.votesN||0,top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  setH(g('.cm-stats'),`<span>🗳️ ${vn} ${t('votes')}</span><span>👥 ${S.parts||0} ${t('parts')}</span>${S.teamMode?`<span class="r">● ${S.teamsN?S.teamsN.r:0}</span><span class="b">● ${S.teamsN?S.teamsN.b:0}</span>`:''}`);
+  setH(g('.cm-bars'),S.mode==='vote'&&playing&&S.step==='vote'?top.map(([i,n])=>bar(`${+i+1}. ${esc(S.words[i])}`,n,vn)).join('')+(S.pass?bar(t('pass'),S.pass,vn):''):'');
+  setH(g('.cm-notes'),[S.teamMode&&S.phase!=='finished'?t('teamJoin'):'',playing&&S.step==='vote'&&S.guessesMade>0?t('passHint'):''].filter(Boolean).map(x=>`<div>${x}</div>`).join(''));
+  setH(g('.cm-log'),(S.log||[]).slice(-8).reverse().map(e=>`<div>${evText(e,L)}</div>`).join(''));
+  TM[view]={on:playing&&S.step==='vote',paused:!!S.paused,left:S.left||0,end:Date.now()+(S.left||0),total:Math.max(1000,(S.voteSec||45)*1000)};tickTimers();
+}
+const TM={};
+function tickTimers(){for(const v in TM){const m=TM[v],ms=!m.on?0:m.paused?m.left:Math.max(0,m.end-Date.now());
+  document.querySelectorAll(`[data-cmt="${v}"]`).forEach(e=>{const x=m.on?String(Math.ceil(ms/1000)):'—';if(e.textContent!==x)e.textContent=x});
+  document.querySelectorAll(`[data-cmr="${v}"]`).forEach(e=>{e.style.strokeDashoffset=169.6*(1-(m.on?Math.min(1,ms/m.total):0));const r=e.closest('.cm-ring');if(r)r.classList.toggle('urgent',m.on&&ms<=5000)})}}
+setInterval(tickTimers,250);
+function copy(txt){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(tr('copied'),'success',2000)).catch(()=>prompt('',txt))}
+const kickOn=()=>{const s=document.getElementById('status');return !!(s&&s.classList.contains('on'))};
+
+/* ======================= شاشة الستريمر (المضيف) ======================= */
+let H=null,HB=null,HK={},HT={},hostConn=0,spySeen=0,pubT=null,lastMsg={},showPin=false;
+const prefs=Object.assign({mode:'vote',voteSec:45,tie:'extend',teamMode:false,wordLang:'ar',custom:''},store.get(LS_PREF,{}));
+const savePrefs=()=>store.set(LS_PREF,prefs);
+function hlog(k,p){H.log.push(Object.assign({k,at:Date.now()},p||{}));if(H.log.length>60)H.log.splice(0,H.log.length-60)}
+const spyOnline=()=>!!(H&&H.spy&&Date.now()-spySeen<15000);
+const remH=c=>(c===H.first?9:8)-H.colors.filter(x=>x===c).length;
+function snap(){const now=Date.now(),tally={};let pass=0;Object.values(H.votes||{}).forEach(v=>{if(v==='pass')pass++;else tally[v]=(tally[v]||0)+1});
+  const tn={r:0,b:0};Object.values(H.teams||{}).forEach(x=>{if(tn[x]!=null)tn[x]++});
+  const left=H.phase==='playing'&&H.step==='vote'?(H.paused?H.voteLeft:Math.max(0,H.voteEndsAt-now)):0,fin=H.phase==='finished';
+  return{ts:now,code:H.code,lang:H.lang,phase:H.phase,paused:H.paused,mode:H.mode,voteSec:H.extended?10:H.voteSec,teamMode:H.teamMode,words:H.words,colors:H.colors,first:H.first,turn:H.turn,step:H.step,
+    hint:H.hint?{word:H.hint.word,num:H.hint.num,team:H.hint.team}:null,guessesLeft:H.guessesLeft,guessesMade:H.guessesMade,tally,pass,votesN:Object.keys(H.votes||{}).length,left,
+    parts:Object.keys(H.parts||{}).length,teamsN:tn,turns:H.turns,log:H.log.slice(-14),winner:H.winner,reason:H.reason,spyName:H.spy?H.spy.name:null,spyOn:spyOnline(),
+    askIdx:H.ask?H.ask.idx:null,key:fin&&H.reveal&&H.reveal.ok?H.reveal.key:null,verified:H.reveal?H.reveal.ok:null}}
+function spyExtra(){return{seat:H.spy?H.spy.dev:null,gid:H.gid,commit:!!H.commit,ask:H.ask?{seq:H.ask.seq,idx:H.ask.idx}:null,wantReveal:H.phase==='finished'&&!!H.commit&&!H.reveal,revealed:!!H.reveal,lastHintId:H.lastHintId,hints:H.hints}}
+function hsched(){if(!H)return;clearTimeout(pubT);pubT=setTimeout(hpub,140)}
+async function hpub(){if(!H)return;store.set(LS_HOST,H);const s=snap();renderHost(s);if(!HB||!HK.pub)return;
+  try{HB.pub(HT.p,await enc(HK.pub,{type:'state',s}),true);HB.pub(HT.h,await enc(HK.spy,{type:'hstate',s:Object.assign({},s,spyExtra())}),true)}catch(e){}}
+async function hostConnect(){if(!H)return;if(!hasCrypto){toast(tr('noCrypto'),'warning',9000);return}
+  try{if(!HB){HB=new Bus(n=>{hostConn=n;renderHostInfo()});await HB.start()}}catch(e){HB=null;toast(tr('noRelay'),'warning',9000);return}
+  const code=H.code,pk=H.pubKey,pin=H.pin;
+  const [kp,ks,tp,ts]=await Promise.all([deriveKey(pk,code),deriveKey(pin,code),topicOf(code,pk),topicOf(code,pin)]);
+  if(!H||H.code!==code||H.pin!==pin)return;
+  HK={pub:kp,spy:ks};HT={p:tp+'/live',h:ts+'/host',s:ts+'/spy'};HB.handlers={};HB.handlers[HT.s]=onSpyMsg;HB.sub(HT.s);hpub()}
+async function onSpyMsg(str){const m=await dec(HK.spy,str);if(!m||!H||typeof m!=='object')return;const dev=String(m.dev||'');
+  if(m.type==='claim'){const name=String(m.name||'Spy').trim().slice(0,24)||'Spy';
+    if(!H.spy){H.spy={dev,name};spySeen=Date.now();if(H.phase==='waiting')H.phase='connected';hlog('spy',{n:name});sfx.click();hsched()}
+    else if(H.spy.dev===dev){spySeen=Date.now();if(H.spy.name!==name){H.spy.name=name;hsched()}}return}
+  if(!H.spy||H.spy.dev!==dev)return;spySeen=Date.now();
+  if(m.type==='ping'||m.gid!==H.gid)return;
+  if(m.type==='commit'){if(!H.commit&&(H.phase==='connected'||H.phase==='waiting')&&/^[0-9a-f]{64}$/.test(m.hash)&&(m.first==='r'||m.first==='b')){H.commit={hash:m.hash};H.first=m.first;H.phase='ready';hlog('ready');hsched()}}
+  else if(m.type==='hint')hostHint(m);else if(m.type==='ans')hostAns(m);else if(m.type==='reveal')hostReveal(m)}
+function newRound(){H.step='vote';H.votes={};H.vh=[];H.voteEndsAt=Date.now()+H.voteSec*1000;H.extended=false}
+function hostHint(m){if(H.phase!=='playing'||H.paused||H.step!=='hint'||m.id===H.lastHintId)return;
+  const word=String(m.word||'').trim().replace(/\s+/g,' ').slice(0,24),num=+m.num;
+  if(!validHint(word,H.words,H.colors)||!(Number.isInteger(num)&&num>=0&&num<=9))return;
+  H.lastHintId=m.id;H.hint={word,num,team:H.turn};H.guessesLeft=num===0?99:num+1;H.guessesMade=0;H.hints.push({team:H.turn,word,num});
+  hlog('hint',{t:H.turn,w:word,n:num});newRound();sfx.click();hsched()}
+function hostAsk(idx,by){H.seq=(H.seq||0)+1;H.ask={seq:H.seq,idx,by:by||null};H.askAt=Date.now();H.step='resolve';hsched()}
+function hostEndTurn(){H.turn=other(H.turn);H.step='hint';H.hint=null;H.votes={};H.vh=[];H.turns++;hlog('turn',{t:H.turn})}
+function hostAns(m){if(!H.ask||m.seq!==H.ask.seq||m.idx!==H.ask.idx||typeof m.c!=='string'||!/^[rbna]$/.test(m.c)||H.colors[m.idx])return;
+  const c=m.c,lim=c==='a'?1:c==='n'?7:(c===H.first?9:8);if(H.colors.filter(x=>x===c).length+1>lim)return;
+  const idx=H.ask.idx,by=H.ask.by,team=H.turn;H.ask=null;H.colors[idx]=c;H.picks.push({team,word:H.words[idx],c,by});hlog('pick',{t:team,w:H.words[idx],c});
+  if(c==='a'){sfx.fail();hostFinish(other(team),'assassin');return}
+  if(remH('r')===0){hostFinish('r','all');return}if(remH('b')===0){hostFinish('b','all');return}
+  if(c===team){sfx.click();if(by&&H.mode==='first')addPoints(by,50);H.guessesMade++;H.guessesLeft--;if(H.guessesLeft>0)newRound();else hostEndTurn()}
+  else{sfx.fail();hostEndTurn()}
+  hsched()}
+function hostFinish(w,reason){H.phase='finished';H.paused=false;H.winner=w;H.reason=reason;H.step=null;H.ask=null;H.votes={};hlog(w?'win':'end',w?{t:w}:null);saveHist();if(w){sfx.win();confetti()}hsched()}
+async function hostReveal(m){if(H.phase!=='finished'||H.reveal||!H.commit)return;const key=String(m.key||''),salt=String(m.salt||'');if(!/^[rbna]{25}$/.test(key))return;
+  const h=await sha(commitStr(H.gid,H.words,key,salt));const ok=h===H.commit.hash&&countsOk(key,H.first)&&H.colors.every((c,i)=>!c||c===key[i]);
+  H.reveal={key,ok};saveHist();hsched()}
+function saveHist(){const h=store.get(LS_HIST,[]).filter(x=>x.id!==H.gid);
+  h.unshift({id:H.gid,code:H.code,date:Date.now(),streamer:H.streamer||((typeof curSlug!=='undefined'&&curSlug)||''),spy:H.spy?H.spy.name:'',winner:H.winner,reason:H.reason,revealed:H.colors.filter(Boolean).length,parts:Object.keys(H.parts).length,turns:H.turns,hints:H.hints,picks:H.picks,verified:H.reveal?H.reveal.ok:null});
+  store.set(LS_HIST,h.slice(0,60))}
+function closeVote(){const fin={};Object.values(H.votes).forEach(v=>fin[v]=(fin[v]||0)+1);const keys=Object.keys(fin);
+  if(!keys.length){hlog('timeout');hostEndTurn();hsched();return}
+  const max=Math.max(...keys.map(k=>fin[k]));let lead=keys.filter(k=>fin[k]===max);
+  if(lead.length>1){
+    if(H.tie==='extend'&&!H.extended){H.extended=true;H.voteEndsAt=Date.now()+10000;hlog('tie');hsched();return}
+    if(H.tie==='first'){const run={},cur={},reach={};for(const [ts,u,v] of H.vh){const p=cur[u];if(p!==undefined)run[p]--;cur[u]=v;run[v]=(run[v]||0)+1;if(run[v]>=max&&reach[v]==null)reach[v]=ts}
+      lead.sort((a,b)=>(reach[a]==null?Infinity:reach[a])-(reach[b]==null?Infinity:reach[b]));lead=[lead[0]]}
+    else lead=[lead[crand(lead.length)]]}
+  if(lead[0]==='pass'){hlog('pass',{t:H.turn});hostEndTurn();hsched();return}
+  hostAsk(+lead[0],null)}
+function cmChat(user,text){if(!H)return;const raw=String(text||'').trim(),k=String(user).toLowerCase();
+  if(H.teamMode&&raw[0]==='!'){const tm=TEAMJ[norm(raw.slice(1))];if(tm&&(H.phase!=='playing'||!H.teams[k])){H.teams[k]=tm;hsched()}return}
+  if(H.phase!=='playing'||H.paused||H.step!=='vote')return;
+  const t=norm(raw);if(!t)return;const now=Date.now(),lm=lastMsg[k];if(lm&&lm.t===t&&now-lm.at<2500)return;lastMsg[k]={t,at:now};
+  if(H.teamMode&&H.teams[k]!==H.turn)return;
+  let v=null;
+  if(/^\d{1,2}$/.test(t)){const n=+t;if(n>=1&&n<=25&&!H.colors[n-1])v=n-1}
+  else if(PASSW.includes(t)){if(H.guessesMade>=1)v='pass'}
+  else{const i=H.wn.indexOf(t);if(i>=0&&!H.colors[i])v=i}
+  if(v===null)return;H.parts[k]=1;
+  if(H.mode==='first'){if(v==='pass'){hlog('pass',{t:H.turn});hostEndTurn();hsched();return}hostAsk(v,user);return}
+  H.votes[k]=v;H.vh.push([now,k,v]);if(H.vh.length>1500)H.vh.splice(0,500);hsched()}
+function freshGame(base,words){return Object.assign(base,{gid:rstr(8),mode:prefs.mode,voteSec:prefs.voteSec,tie:prefs.tie,teamMode:prefs.teamMode,words,wn:words.map(norm),
+  phase:base.spy?'connected':'waiting',paused:false,commit:null,first:null,turn:null,colors:Array(25).fill(null),hint:null,guessesLeft:0,guessesMade:0,step:null,votes:{},vh:[],
+  voteEndsAt:0,voteLeft:0,extended:false,ask:null,askAt:0,seq:0,teams:{},parts:{},turns:0,log:[],hints:[],picks:[],winner:null,reason:null,reveal:null,lastHintId:null,
+  created:Date.now(),started:0,streamer:(typeof curSlug!=='undefined'&&curSlug)||''})}
+
+const CM=window.CM={};
+CM.create=async()=>{if(H&&H.phase==='playing'&&!confirm(tr('confirmNew')))return;const words=pickWords(prefs.wordLang,prefs.custom);if(!words){toast(tr('needWords'),'warning');return}
+  if(H&&HB&&HT.h){HB.pub(HT.h,'',true);HB.pub(HT.p,'',true)}
+  H=freshGame({code:'CLUE'+(1000+crand(9000)),pubKey:rstr(16),pin:rstr(10),spy:null,lang:LANG},words);spySeen=0;hlog('created');store.set(LS_HOST,H);buildHost();await hostConnect()};
+CM.start=()=>{if(!H||H.phase!=='ready')return;if(!kickOn())toast(tr('needKick'),'warning',6000);H.phase='playing';H.turn=H.first;H.step='hint';H.turns=1;H.started=Date.now();hlog('start',{t:H.first});sfx.win();hsched()};
+CM.pause=()=>{if(!H||H.phase!=='playing'||H.paused)return;if(H.step==='vote')H.voteLeft=Math.max(0,H.voteEndsAt-Date.now());H.paused=true;hlog('pause');hsched()};
+CM.resume=()=>{if(!H||H.phase!=='playing'||!H.paused)return;if(H.step==='vote')H.voteEndsAt=Date.now()+H.voteLeft;H.paused=false;hlog('resume');hsched()};
+CM.end=()=>{if(!H||H.phase!=='playing'||!confirm(tr('confirmEnd')))return;hostFinish(null,'ended')};
+CM.restart=()=>{if(!H)return;if(H.phase==='playing'&&!confirm(tr('confirmRestart')))return;const words=pickWords(prefs.wordLang,prefs.custom);if(!words){toast(tr('needWords'),'warning');return}
+  H=freshGame({code:H.code,pubKey:H.pubKey,pin:H.pin,spy:H.spy,lang:H.lang},words);hlog('created');buildHost();hsched()};
+CM.newInv=async()=>{if(!H||H.phase==='playing'||!confirm(tr('confirmInv')))return;if(HB&&HT.h)HB.pub(HT.h,'',true);
+  H.pin=rstr(10);H.spy=null;H.commit=null;H.first=null;H.gid=rstr(8);if(H.phase!=='finished')H.phase='waiting';spySeen=0;hsched();await hostConnect()};
+const BASE=()=>location.origin+location.pathname;
+CM.copyInv=()=>H&&copy(`${BASE()}?cm=spy#${H.code}.${H.pin}`);
+CM.copyObs=()=>H&&copy(`${BASE()}?cm=live#${H.code}.${H.pubKey}`);
+CM.copyCode=()=>H&&copy(H.code);CM.copyPin=()=>H&&copy(fmtPin(H.pin));
+CM.togglePin=()=>{showPin=!showPin;renderHostInfo()};
+CM.lang=()=>{LANG=LANG==='ar'?'en':'ar';store.set('cm_lang',LANG);if(H)H.lang=LANG;buildHost();hsched()};
+CM.history=()=>{const h=store.get(LS_HIST,[]);let m=q('cm-hist');
+  if(!m){document.body.insertAdjacentHTML('beforeend','<div class="modal cm" id="cm-hist"><div class="glass cm-histbox"><div class="panel-head"><h3 id="cm-hist-t"></h3><button class="btn btn-icon" type="button" id="cm-hist-x">✕</button></div><div id="cm-hist-l"></div></div></div>');
+    m=q('cm-hist');m.onclick=e=>{if(e.target===m)m.classList.remove('show')};q('cm-hist-x').onclick=()=>m.classList.remove('show')}
+  m.dir=LANG==='ar'?'rtl':'ltr';q('cm-hist-t').textContent='📜 '+tr('history');
+  const tn=x=>x?`<b class="${x}">${tr(x==='r'?'red':'blue')}</b>`:'—';
+  q('cm-hist-l').innerHTML=h.length?h.map(g=>`<details class="cm-hi"><summary>${new Date(g.date).toLocaleString(LANG==='ar'?'ar':'en')} · ${tn(g.winner)} · #${esc(g.code)}</summary><div class="cm-hd">
+    <div>🎙️ ${esc(g.streamer||'—')} · 🕵️ ${esc(g.spy||'—')}</div><div>🃏 ${g.revealed}/25 · 👥 ${g.parts} · 🔁 ${g.turns} · ${g.verified===true?'✓':g.verified===false?'⚠️':'…'} · ${tr('r_'+(g.reason||'ended'))}</div>
+    <div><b>${tr('hintsLog')}:</b> ${(g.hints||[]).map(x=>`<span class="${x.team}">«${esc(x.word)}» ${x.num===0?'∞':x.num}</span>`).join(' · ')||'—'}</div>
+    <div><b>${tr('picks')}:</b> ${(g.picks||[]).map(x=>`<span class="c-${x.c}">${esc(x.word)}${x.by?' ('+esc(x.by)+')':''}</span>`).join(' · ')||'—'}</div></div></details>`).join(''):`<div class="empty">${tr('noHist')}</div>`;
+  m.classList.add('show')};
+
+function buildHost(){const el=q('cm-host');if(!el)return;el.dir=LANG==='ar'?'rtl':'ltr';const o=(v,l,cur)=>`<option value="${v}"${String(cur)===String(v)?' selected':''}>${l}</option>`;
+  const P=H?{mode:H.mode,voteSec:H.voteSec,tie:H.tie,teamMode:H.teamMode}:prefs;
+  el.innerHTML=`<div class="cm-panel">
+   <div class="cm-ph"><div class="cm-logo">${LOGO}</div><span class="cm-pill" id="cm-h-status"></span><span class="cm-pill" id="cm-h-conn"></span><button class="btn btn-ghost cm-sm" onclick="CM.lang()">${tr('lang')}</button></div>
+   <div class="cm-room" id="cm-h-room"></div>
+   <div class="cm-btns">
+    <button class="btn btn-pri" onclick="CM.create()">➕ ${tr('create')}</button>
+    <button class="btn btn-kick" id="cm-b-start" onclick="CM.start()">▶ ${tr('start')}</button>
+    <button class="btn btn-ghost" id="cm-b-pause" onclick="CM.pause()">⏸ ${tr('pause')}</button>
+    <button class="btn btn-ghost" id="cm-b-resume" onclick="CM.resume()">⏯ ${tr('resume')}</button>
+    <button class="btn btn-danger" id="cm-b-end" onclick="CM.end()">⏹ ${tr('end')}</button>
+    <button class="btn btn-ghost" id="cm-b-restart" onclick="CM.restart()">🔄 ${tr('restart')}</button></div>
+   <div class="cm-btns">
+    <button class="btn btn-ghost" id="cm-b-inv" onclick="CM.copyInv()">🕵️ ${tr('copyInv')}</button>
+    <button class="btn btn-ghost" id="cm-b-code" onclick="CM.copyCode()">#️⃣ ${tr('copyCode')}</button>
+    <button class="btn btn-ghost" id="cm-b-pin" onclick="CM.copyPin()">🔑 ${tr('copyPin')}</button>
+    <button class="btn btn-ghost" id="cm-b-obs" onclick="CM.copyObs()">🎥 ${tr('copyObs')}</button>
+    <button class="btn btn-ghost" id="cm-b-newinv" onclick="CM.newInv()">♻️ ${tr('newInv')}</button>
+    <button class="btn btn-ghost" onclick="CM.history()">📜 ${tr('history')}</button></div>
+   <div class="cm-set">
+    <label>${tr('mode')}<select class="input" id="cm-mode">${o('vote',tr('mVote'),P.mode)}${o('first',tr('mFirst'),P.mode)}</select></label>
+    <label>⏱️ ${tr('timer')}<select class="input" id="cm-timer">${[20,30,45,60,90,120].map(s=>o(s,s+(LANG==='ar'?' ث':'s'),P.voteSec)).join('')}</select></label>
+    <label>⚖️ ${tr('tie')}<select class="input" id="cm-tie">${o('extend',tr('tExtend'),P.tie)}${o('random',tr('tRandom'),P.tie)}${o('first',tr('tFirst'),P.tie)}</select></label>
+    <label>🔤 ${tr('wlang')}<select class="input" id="cm-wlang">${o('ar',tr('wAr'),prefs.wordLang)}${o('en',tr('wEn'),prefs.wordLang)}${o('custom',tr('wCustom'),prefs.wordLang)}</select></label>
+    <label class="switch"><input type="checkbox" id="cm-teams"${P.teamMode?' checked':''}><span></span>${tr('teams')}</label></div>
+   <textarea class="input cm-ta${prefs.wordLang==='custom'?'':' hidden'}" id="cm-custom" placeholder="${tr('custom')}">${esc(prefs.custom)}</textarea>
+  </div><div id="cm-h-stage"></div>`;
+  q('cm-mode').onchange=e=>{prefs.mode=e.target.value;savePrefs();if(H&&H.phase!=='playing'){H.mode=prefs.mode;hsched()}};
+  q('cm-timer').onchange=e=>{prefs.voteSec=+e.target.value;savePrefs();if(H){H.voteSec=prefs.voteSec;hsched()}};
+  q('cm-tie').onchange=e=>{prefs.tie=e.target.value;savePrefs();if(H){H.tie=prefs.tie;hsched()}};
+  q('cm-teams').onchange=e=>{prefs.teamMode=e.target.checked;savePrefs();if(H&&H.phase!=='playing'){H.teamMode=prefs.teamMode;hsched()}};
+  q('cm-wlang').onchange=e=>{prefs.wordLang=e.target.value;savePrefs();q('cm-custom').classList.toggle('hidden',prefs.wordLang!=='custom')};
+  q('cm-custom').oninput=e=>{prefs.custom=e.target.value;savePrefs()};
+  if(H)hpub();else{q('cm-h-stage').innerHTML=`<div class="cm-stage"><div class="cm-head"><div><div class="cm-logo">${LOGO}</div><div class="cm-tag">THINK. CONNECT. DECODE.</div></div></div><div class="cm-intro"><div>🧠</div>${tr('intro')}</div></div>`;renderHostInfo();syncControls()}}
+function syncControls(){const p=H&&H.phase,pl=p==='playing',dis=(id,d)=>{const e=q(id);if(e)e.disabled=!!d};
+  dis('cm-b-start',p!=='ready');dis('cm-b-pause',!(pl&&!H.paused));dis('cm-b-resume',!(pl&&H.paused));dis('cm-b-end',!pl);dis('cm-b-restart',!H);
+  ['cm-b-inv','cm-b-code','cm-b-pin','cm-b-obs'].forEach(i=>dis(i,!H));dis('cm-b-newinv',!H||pl);dis('cm-mode',pl);dis('cm-teams',pl)}
+function renderHostInfo(){const el=q('cm-h-room'),st=q('cm-h-status'),cn=q('cm-h-conn');if(!el)return;
+  if(cn)cn.textContent=H?`📡 ${tr('relay')}: ${hostConn}/${BROKERS.length}`:'';
+  if(!H){el.innerHTML='';if(st){st.className='cm-pill';st.textContent='—'}return}
+  st.className='cm-pill ph-'+H.phase;st.textContent=tr('st_'+(H.paused&&H.phase==='playing'?'paused':H.phase));
+  el.innerHTML=`<span class="cm-code">${H.code}</span><span class="cm-pill" dir="ltr">PIN: ${showPin?fmtPin(H.pin):'•••••-•••••'} <a href="#" onclick="CM.togglePin();return false">👁️</a></span>
+   <span class="cm-pill">🕵️ ${tr('spy')}: ${H.spy?esc(H.spy.name)+' '+(spyOnline()?'🟢':'⚪'):'—'}</span>
+   ${H.ask&&Date.now()-(H.askAt||0)>3500?`<span class="cm-pill" style="color:#fcd34d">⏳ ${tr('askWait')}</span>`:''}
+   ${!kickOn()?`<span class="cm-pill" style="color:#fca5a5">⚠️ ${tr('kickOff')}</span>`:''}`}
+function renderHost(s){if(!q('cm-host'))return;renderHostInfo();syncControls();const st=q('cm-h-stage');if(st&&s)stage('host',st,s,{})}
+
+/* ======================= رابط OBS (CLUE MASTER LIVE) ======================= */
+async function liveInit(code,sec){const root=q('cm-solo');document.title='CLUE MASTER LIVE';
+  root.innerHTML=`<div class="cm-join"><div class="cm-logo">${LOGO}</div><div class="cm-tag">THINK. CONNECT. DECODE.</div><p class="cm-wait" id="lv-msg">${tr('connecting')}</p></div>`;
+  if(!code||!sec){q('lv-msg').textContent=tr('badLink');return}if(!hasCrypto){q('lv-msg').textContent=tr('noCrypto');return}
+  const bus=new Bus(()=>{});try{await bus.start()}catch(e){q('lv-msg').textContent=tr('noRelay');return}
+  const k=await deriveKey(sec,code),t=(await topicOf(code,sec))+'/live';let last=0;
+  bus.handlers[t]=async str=>{const m=await dec(k,str);if(!m||m.type!=='state'||!m.s||m.s.ts<last)return;last=m.s.ts;stage('live',root,m.s,{sound:true})};bus.sub(t)}
+
+/* ======================= شاشة الضيف (CLUE MASTER SPY DESK) ======================= */
+const SP={};
+function spyInit(code,pin){document.title='CLUE MASTER · SPY DESK';SP.dev=store.get('cm_spy_dev',null)||rstr(12);store.set('cm_spy_dev',SP.dev);SP.name=store.get('cm_spy_name','');SP.lang=LANG;
+  if(code&&pin&&SP.name)return spyJoin(code,pin,SP.name);spyJoinForm(code||'',pin||'')}
+function spyJoinForm(code,pin){const t=k=>tr(k,null,SP.lang),root=q('cm-solo');root.dir=SP.lang==='ar'?'rtl':'ltr';
+  root.innerHTML=`<form class="cm-join" id="sj"><div class="cm-logo">${LOGO}</div><span class="cm-desk">SPY DESK</span>
+   <input class="input" id="sj-code" placeholder="${t('code')} · CLUE1234" value="${esc(code)}" dir="ltr" required>
+   <input class="input" id="sj-pin" placeholder="${t('pinL')} · XXXXX-XXXXX" value="${esc(pin&&pin.length===10?fmtPin(pin):pin)}" dir="ltr" required>
+   <input class="input" id="sj-name" placeholder="${t('name')}" value="${esc(SP.name)}" maxlength="24" required>
+   <button class="btn btn-pri big">${t('join')}</button><div class="cm-secret">${t('secretNote')}</div></form>`;
+  q('sj').onsubmit=e=>{e.preventDefault();spyJoin(q('sj-code').value,q('sj-pin').value,q('sj-name').value)}}
+async function spyJoin(code,pin,name){code=String(code).trim().toUpperCase().replace(/\s/g,'');pin=String(pin).toUpperCase().replace(/[^A-Z0-9]/g,'');name=String(name).trim().slice(0,24);
+  if(!/^CLUE\d{3,6}$/.test(code)||pin.length!==10||!name){toast(tr('badLink',null,SP.lang),'warning');return spyJoinForm(code,pin)}
+  if(!hasCrypto){toast(tr('noCrypto',null,SP.lang),'warning',9000);return}
+  SP.code=code;SP.pin=pin;SP.name=name;store.set('cm_spy_name',name);history.replaceState(null,'',location.pathname+location.search+'#'+code+'.'+pin);
+  SP.loc=store.get('cm_spy_'+code,{})||{};
+  q('cm-solo').innerHTML=`<div class="cm-spybar cm-box" id="sp-bar"></div><div id="sp-stage"><div class="cm-join"><p class="cm-wait" id="sp-wait">${tr('connecting',null,SP.lang)}</p></div></div>`;
+  buildSpyBar();
+  SP.bus=new Bus(n=>{SP.conn=n;renderSpy()});try{await SP.bus.start()}catch(e){toast(tr('noRelay',null,SP.lang),'warning');return}
+  SP.k=await deriveKey(pin,code);const base=await topicOf(code,pin);SP.t={h:base+'/host',s:base+'/spy'};
+  SP.bus.handlers[SP.t.h]=async str=>{const m=await dec(SP.k,str);if(!m||m.type!=='hstate'||!m.s)return;if(SP.state&&m.s.ts<SP.state.ts)return;SP.state=m.s;await spyAct();renderSpy()};
+  SP.bus.sub(SP.t.h);
+  setInterval(()=>{if(SP.state){spySend({type:'ping'});spyAct()}},5000);
+  setTimeout(()=>{if(!SP.state){const w=q('sp-wait');if(w)w.textContent=tr('noRoom',null,SP.lang)}},15000)}
+async function spySend(o){if(!SP.bus||!SP.k)return;o.dev=SP.dev;o.gid=SP.state?SP.state.gid:null;try{SP.bus.pub(SP.t.s,await enc(SP.k,o),false)}catch(e){}}
+async function spyGen(s){const first=crand(2)?'r':'b',arr=[...Array(9).fill(first),...Array(8).fill(other(first)),...Array(7).fill('n'),'a'];shuf(arr);
+  const key=arr.join(''),salt=rstr(16),hash=await sha(commitStr(s.gid,s.words,key,salt));SP.loc={gid:s.gid,key,first,salt,hash,answered:[]};store.set('cm_spy_'+SP.code,SP.loc)}
+async function spyAct(){const s=SP.state;if(!s)return;const now=Date.now();
+  if(!s.seat||(s.seat===SP.dev&&s.spyName!==SP.name)){if(now-(SP.lc||0)>2500){SP.lc=now;spySend({type:'claim',name:SP.name})}if(!s.seat)return}
+  if(s.seat!==SP.dev)return;
+  if(s.gid&&Array.isArray(s.words)&&s.words.length===25&&SP.loc.gid!==s.gid&&!SP.gen){SP.gen=true;try{await spyGen(s)}finally{SP.gen=false}}
+  const L=SP.loc.gid===s.gid?SP.loc:null;if(!L)return;
+  if(!s.commit&&now-(SP.lcm||0)>2500){SP.lcm=now;spySend({type:'commit',hash:L.hash,first:L.first})}
+  if(s.phase==='playing'&&s.ask){const idx=s.ask.idx;
+    if(Number.isInteger(idx)&&idx>=0&&idx<25&&!s.colors[idx]){const ans=L.answered||(L.answered=[]);
+      /* لا يجاوب على كلمة جديدة قبل ما تنكشف السابقة علناً — يمنع استخراج الخريطة */
+      if(!ans.some(i=>i!==idx&&!s.colors[i])){if(!ans.includes(idx)){ans.push(idx);store.set('cm_spy_'+SP.code,L)}
+        if(SP.las!==s.ask.seq||now-(SP.lat||0)>2500){SP.las=s.ask.seq;SP.lat=now;spySend({type:'ans',seq:s.ask.seq,idx,c:L.key[idx]})}}}}
+  if(SP.pend){if(s.lastHintId===SP.pend.id||s.step!=='hint'||s.phase!=='playing')SP.pend=null;else if(now-(SP.lh||0)>3000){SP.lh=now;spySend({type:'hint',id:SP.pend.id,word:SP.pend.word,num:SP.pend.num})}}
+  if(s.wantReveal&&now-(SP.lr||0)>3000){SP.lr=now;spySend({type:'reveal',key:L.key,salt:L.salt})}}
+function spyHint(e){e.preventDefault();const s=SP.state;if(!s||s.seat!==SP.dev||s.phase!=='playing'||s.paused||s.step!=='hint'||SP.pend)return;
+  const w=q('sp-word').value.trim().replace(/\s+/g,' '),n=+q('sp-num').value;
+  if(!validHint(w,s.words,s.colors)){toast(tr('hintBad',null,SP.lang),'warning');return}
+  SP.pend={id:rstr(8),word:w,num:n};SP.lh=Date.now();spySend({type:'hint',id:SP.pend.id,word:w,num:n});q('sp-word').value='';renderSpy()}
+function buildSpyBar(){const t=k=>tr(k,null,SP.lang),b=q('sp-bar');q('cm-solo').dir=SP.lang==='ar'?'rtl':'ltr';
+  b.innerHTML=`<div class="cm-ph"><div class="cm-logo">${LOGO}</div><span class="cm-desk">SPY DESK</span><span class="cm-pill" id="sp-who"></span><span class="cm-pill" id="sp-conn"></span><button class="btn btn-ghost cm-sm" id="sp-lang" type="button">${t('lang')}</button></div>
+   <div class="cm-secret">${t('secretNote')}</div>
+   <div id="sp-taken" class="cm-secret hidden" style="color:#fca5a5;border-color:rgba(239,68,68,.5)">${t('taken')}</div>
+   <div class="cm-sprow"><div id="sp-turn" class="cm-turn"></div><div class="cm-leg" id="sp-leg"></div></div>
+   <form class="cm-hform" id="sp-form"><input class="input" id="sp-word" maxlength="24" autocomplete="off" placeholder="${t('hintWord')}"><select class="input" id="sp-num">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<option value="${n}">${n===0?'∞':n}</option>`).join('')}</select><button class="btn btn-pri" id="sp-send">📡 ${t('sendHint')}</button></form>
+   <div class="cm-note" id="sp-msg"></div>
+   <details class="cm-hl"><summary>${t('hintsLog')}</summary><div id="sp-hints" class="cm-log"></div></details>`;
+  q('sp-form').onsubmit=spyHint;
+  q('sp-lang').onclick=()=>{SP.lang=SP.lang==='ar'?'en':'ar';LANG=SP.lang;store.set('cm_lang',LANG);buildSpyBar();const st=q('sp-stage');if(st)st._sig=null;renderSpy()}}
+function renderSpy(){const s=SP.state,t=(k,p)=>tr(k,p,SP.lang);
+  const c=q('sp-conn');if(c)c.textContent='📡 '+(SP.conn||0)+'/'+BROKERS.length;const who=q('sp-who');if(who)who.textContent='🕵️ '+(SP.name||'')+' · '+(SP.code||'');
+  if(!s)return;const taken=!!(s.seat&&s.seat!==SP.dev);q('sp-taken').classList.toggle('hidden',!taken);
+  const L=SP.loc.gid===s.gid?SP.loc:null,key=!taken&&L?L.key:null;
+  stage('spy',q('sp-stage'),Object.assign({},s,{lang:SP.lang}),{key});
+  if(key){const cnt={r:0,b:0,n:0,a:0};for(let i=0;i<25;i++)if(!s.colors[i])cnt[key[i]]++;
+    q('sp-leg').innerHTML=`<span class="r">■ ${cnt.r}</span><span class="b">■ ${cnt.b}</span><span class="c-n">■ ${cnt.n}</span><span>💀 ${cnt.a}</span>`}
+  else q('sp-leg').textContent=taken?'':t('generating');
+  const tn=x=>`<b class="${x}">${t(x==='r'?'red':'blue')}</b>`,pl=s.phase==='playing';
+  const can=!taken&&!!key&&pl&&!s.paused&&s.step==='hint'&&!SP.pend;q('sp-send').disabled=!can;
+  q('sp-turn').innerHTML=pl?(s.step==='hint'?'💡 '+t('giveHint',{t:tn(s.turn)}):`${t('turn')} ${tn(s.turn)}`):'';
+  q('sp-msg').textContent=taken?'':SP.pend?t('sent'):!pl?t('st_'+s.phase):s.paused?t('st_paused'):s.step!=='hint'?t('notYour'):'';
+  setH(q('sp-hints'),(s.hints||[]).slice().reverse().map(h=>`<div>${tn(h.team)} «${esc(h.word)}» ${h.num===0?'∞':h.num}</div>`).join(''))}
+
+/* ======================= التشغيل ======================= */
+const qp=new URLSearchParams(location.search),cmv=qp.get('cm');
+if(cmv==='live'||cmv==='spy'){document.body.classList.add('cm-solo-mode');document.body.insertAdjacentHTML('beforeend','<div id="cm-solo" class="cm"></div>');
+  const hp=decodeURIComponent(location.hash.slice(1)).split('.');if(cmv==='live')liveInit(hp[0],hp[1]);else spyInit(hp[0],hp[1]);return}
+
+GAMES.push({id:'cluemaster',type:'clue',t:'CLUE MASTER',e:'🧠',g:'#8a1328,#0d2a6b',tags:['clue'],isNew:1,d:'ربط كلمات وتلميحات: ضيف Spymaster يعطي التلميح، والشات يكشف الكلمات بالتصويت.'});
+TAGS.clue='🔤 كلمات';FILTERS.push({id:'clue',n:'🔤 كلمات'});
+const sec=document.querySelector('#gview .layout > section');
+if(sec)sec.insertAdjacentHTML('beforeend','<div id="tab-clue" class="tab-pane hidden"><div id="cm-host" class="cm"></div></div>');
+const _open=openGame;openGame=function(id){_open(id);if(curGame&&curGame.type==='clue')buildHost()};
+/* استقبال الشات من نفس اتصال Kick الحالي — بدون تعديل كوده */
+const _route=routeChat;routeChat=function(user,text){if(curTab==='clue'){cmChat(user,text);return}if(H&&H.phase==='playing')cmChat(user,text);_route(user,text)};
+renderFilters();renderHome();
+H=store.get(LS_HOST,null);if(H&&!(H.code&&Array.isArray(H.words)&&H.words.length===25))H=null;
+if(H)hostConnect();
+setInterval(()=>{if(H&&H.phase==='playing'&&!H.paused&&H.step==='vote'&&Date.now()>=H.voteEndsAt)closeVote()},250);
+setInterval(()=>{if(H&&HB)hpub()},4000);
+})();
+</script>
+<!-- ===================== نهاية CLUE MASTER ===================== -->
 </html>
