@@ -3260,5 +3260,24 @@ try {
 })();
 </script>
 <!-- ===================== نهاية إضافة الروليت ===================== -->
+<!-- ===================== الروليت: تدوير تلقائي ===================== -->
+<script>
+(function(){
+  const lb=$('rl-backfire').closest('label');
+  lb.insertAdjacentHTML('afterend','<label class="switch"><input type="checkbox" id="rl-auto"><span></span> 🔁 العجلة تدور لحالها بعد كل طرد أو إنعاش</label>');
+  const sw=$('rl-auto');sw.checked=store.get('rl_auto',false);sw.onchange=()=>store.set('rl_auto',sw.checked);
+  let prev=rl.state,timer=null;
+  setInterval(()=>{
+    const s=rl.state;
+    if(prev==='rolling'&&s==='idle'&&sw.checked&&curTab==='roulette'&&alive().length>=2){
+      clearTimeout(timer);
+      $('rl-callout').insertAdjacentHTML('beforeend','<div style="font-size:13px;font-weight:800;color:var(--gold2);margin-top:6px">🎡 العجلة بتدور بعد 4 ثواني...</div>');
+      timer=setTimeout(()=>{if(sw.checked&&curTab==='roulette'&&rl.state==='idle'&&!rl.spinning&&alive().length>=2)rlSpin()},4000);
+    }
+    prev=s;
+  },200);
+})();
+</script>
+<!-- ===================== نهاية التدوير التلقائي ===================== -->
 </body>
 </html>
