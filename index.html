@@ -3231,5 +3231,34 @@ try {
 } catch (e) { console.warn('تعذّر الاتصال بـ Firebase', e); }
 </script>
 <!-- ===================== نهاية ربط Firebase ===================== -->
+<!-- ===================== الروليت: إنعاش + طرد عشوائي ===================== -->
+<script>
+(function(){
+  const REV=['انعاش','احياء'].map(norm);
+  const rlOut=()=>rl.players.filter(p=>p.out);
+  function rlFindOut(t){if(!t)return null;const o=rlOut(),ex=o.find(p=>norm(p.name)===t);if(ex)return ex;if(t.length<3)return null;const m=o.filter(p=>norm(p.name).startsWith(t));return m.length===1?m[0]:null}
+  function rlRandomKick(){if(rl.state!=='choosing')return;const c=alive().filter(p=>p.name!==rl.chooser);if(!c.length)return;rlAttempt(c[Math.random()*c.length|0].name)}
+  function rlReviveTry(name){
+    if(rl.state!=='choosing')return;const out=rlOut();
+    if(!out.length){toast('ما فيه أحد مطرود عشان ينعشه','warning');return}
+    let tg;if(name){tg=rlFindOut(norm(name));if(!tg)return}else tg=out[Math.random()*out.length|0];
+    const ch=rl.chooser;rl.state='rolling';$('rl-spin-btn').disabled=true;rlRender();
+    callout(`<div class="big-name" style="font-size:22px">${esc(ch)} 💚 ${esc(tg.name)}</div><div style="font-weight:700">جاري الإنعاش...</div>`);
+    setTimeout(()=>{tg.out=false;sfx.win();
+      callout(`<div style="font-size:40px">💚</div><div class="big-name">${esc(tg.name)}</div><div style="font-weight:800;color:var(--kick)">رجع للعبة! ${esc(ch)} أنعشه</div>`);
+      rl.state='idle';rl.chooser=null;$('rl-spin-btn').disabled=false;rlRender();rlDraw()},1500);
+  }
+  const _landed=rlLanded;rlLanded=function(p){_landed(p);$('rl-callout').insertAdjacentHTML('beforeend','<div style="font-size:12px;font-weight:700;color:var(--muted);margin-top:6px">✍️ اسم = طرد · <b>@</b> = طرد عشوائي · <b>انعاش</b> = يرجّع لاعب مطرود</div>')};
+  const _route=routeChat;routeChat=function(user,text){
+    if(curTab==='roulette'&&rl.state==='choosing'&&rl.chooser&&String(user).toLowerCase()===rl.chooser.toLowerCase()){
+      const raw=String(text).trim();
+      if(raw==='@'){rlRandomKick();return}
+      const parts=raw.split(/\s+/);
+      if(REV.includes(norm(parts[0]))){rlReviveTry(parts.slice(1).join(' '));return}
+    }
+    _route(user,text)};
+})();
+</script>
+<!-- ===================== نهاية إضافة الروليت ===================== -->
 </body>
 </html>
