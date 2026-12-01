@@ -3188,5 +3188,48 @@ setInterval(()=>{if(H&&HB)hpub()},4000);
 })();
 </script>
 <!-- ===================== نهاية CLUE MASTER ===================== -->
+<!-- ===================== ربط ساحة بـ Firebase ===================== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db = getFirestore(initializeApp({
+  apiKey: "AIzaSyCqnWASA7vQDgoQGopz8d8mk-bI5g-edvE",
+  authDomain: "sahah-game.firebaseapp.com",
+  projectId: "sahah-game",
+  storageBucket: "sahah-game.firebasestorage.app",
+  messagingSenderId: "636659017541",
+  appId: "1:636659017541:web:d51659a08bfffb0f96002c"
+}));
+try {
+  const st = await getDoc(doc(db, 'config', 'settings'));
+  const S = st.exists() ? st.data() : {};
+  if (S.liveSync !== false) {
+    const [qs, gs] = await Promise.all([
+      getDocs(query(collection(db, 'questions'), where('published', '==', true))),
+      getDocs(collection(db, 'games'))
+    ]);
+    /* أسئلة الأدمن تنضاف للأسئلة الموجودة */
+    const fix = s => String(s || '').replace(/[|\n]/g, ' ').trim();
+    qs.forEach(d => {
+      const x = d.data(), ans = (x.answers || []).map(fix).filter(Boolean);
+      if (!fix(x.question) || !ans.length || !BANK[x.category]) return;
+      BANK[x.category].push([fix(x.question), ...ans].join('|'));
+    });
+    /* تفعيل/تعطيل الألعاب وترتيبها من الأدمن */
+    const meta = {}; gs.forEach(d => { const g = d.data(); meta[g.key || d.id] = g; });
+    for (let i = GAMES.length - 1; i >= 0; i--) {
+      const g = GAMES[i], m = meta[g.id]; if (!m) continue;
+      if (m.enabled === false) { GAMES.splice(i, 1); continue; }
+      if (m.updatedAt > m.createdAt) { if (m.name) g.t = m.name; if (m.icon) g.e = m.icon; if (m.desc) g.d = m.desc; }
+      g._o = m.order;
+    }
+    GAMES.sort((a, b) => (a._o ?? 999) - (b._o ?? 999));
+  }
+  const setSel = (id, v) => { const el = document.getElementById(id); if (el && v && [...el.options].some(o => +o.value === +v)) el.value = String(v); };
+  setSel('q-dur', S.quizTime); setSel('d-dur', S.detTime);
+  renderFilters(); renderHome();
+} catch (e) { console.warn('تعذّر الاتصال بـ Firebase', e); }
+</script>
+<!-- ===================== نهاية ربط Firebase ===================== -->
 </body>
 </html>
