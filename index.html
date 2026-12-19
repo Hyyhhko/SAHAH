@@ -53,4 +53,100 @@ document.getElementById('cancel').addEventListener('click',()=>overlay.hidden=tr
 document.getElementById('save').addEventListener('click',()=>{const values=[...fields.querySelectorAll('input')].map((x,i)=>x.value.trim()||labels[i]);labels=values;try{localStorage.setItem('ryo-labels-v3',JSON.stringify(labels))}catch{}draw();renderLegend();overlay.hidden=true;results=[];history.textContent='';result.querySelector('small').textContent='النتيجة تظهر هنا';result.querySelector('strong').textContent='جاهز؟';result.className='result';});
 draw();renderLegend();
 </script>
+<script>
+/* ===== KickChat — ربط شات Kick بأي موقع ===== */
+window.KickChat=(function(){
+  const KEYS=['34bf7a0ff419a2a775b9','32cbd69e4b950bf97679'];
+  const PROXIES=[u=>u,u=>'https://corsproxy.io/?url='+encodeURIComponent(u),u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)];
+  let ws=null,want=false,room=null,chanId=null,slug='',keyIdx=0,pKey=KEYS[0],pCluster='us2',retry=0,timeoutT=null;
+  const api={onMessage:null,onStatus:null,onError:null};
+
+  const status=(s,t)=>api.onStatus&&api.onStatus(s,t);
+  const error=t=>api.onError&&api.onError(t);
+  const parseSlug=v=>{v=String(v||'').trim();const m=v.match(/kick\.com\/([^/?#\s]+)/i);if(m)v=m[1];return v.replace(/^@/,'').toLowerCase()};
+  const rooms=()=>{try{return JSON.parse(localStorage.getItem('kick_rooms')||'{}')}catch(e){return{}}};
+  const saveRoom=(s,id)=>{try{const r=rooms();r[s]=id;localStorage.setItem('kick_rooms',JSON.stringify(r))}catch(e){}};
+
+  async function getChannel(s){
+    for(const w of PROXIES)for(const u of[`https://kick.com/api/v2/channels/${s}`,`https://kick.com/api/v1/channels/${s}`]){
+      try{const r=await fetch(w(u),{headers:{Accept:'application/json'}});if(!r.ok)continue;
+        const j=await r.json();if(j&&j.chatroom&&j.chatroom.id)return{room:j.chatroom.id,id:j.id}}catch(e){}
+    }return null;
+  }
+  async function resolveKey(){
+    if(!chanId)return null;
+    const u=`https://web.kick.com/api/v1/realtime/channels/${chanId}/chat/connection`;
+    const body=JSON.stringify({client:{id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),type:'web'},capabilities:{accepted_providers:[{provider:'pusher'}]}});
+    for(const w of PROXIES.slice(0,2)){
+      try{const r=await fetch(w(u),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body});
+        if(!r.ok)continue;const j=await r.json();
+        const c=((j.data&&j.data.connections)||[]).find(x=>x.provider==='pusher'&&x.credentials&&x.credentials.app_key);
+        if(c)return{key:c.credentials.app_key,cluster:c.credentials.cluster||'us2'}}catch(e){}
+    }return null;
+  }
+  function open(){
+    try{if(ws){ws.onclose=null;ws.close()}}catch(e){}
+    const sock=new WebSocket(`wss://ws-${pCluster}.pusher.com/app/${pKey}?protocol=7&client=js&version=8.4.0-rc2&flash=false`);ws=sock;
+    sock.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
+      if(m.event==='pusher:connection_established'){retry=0;sock.send(JSON.stringify({event:'pusher:subscribe',data:{auth:'',channel:`chatrooms.${room}.v2`}}))}
+      else if(m.event==='pusher_internal:subscription_succeeded'){clearTimeout(timeoutT);status('on','متصل · '+(slug||room))}
+      else if(m.event==='pusher:ping')sock.send(JSON.stringify({event:'pusher:pong',data:{}}));
+      else if(m.event==='pusher:error'){
+        let d=m.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){d={}}}d=d||{};
+        if([4001,4003,4005].includes(d.code)){keyIdx++;
+          if(keyIdx<KEYS.length){pKey=KEYS[keyIdx];pCluster='us2';open();return}
+          api.disconnect();error('كيك رفض مفاتيح الاتصال، جرب بعد شوي');
+        }else error(`خطأ من الشات (${d.code||'؟'}) ${d.message||''}`);
+      }
+      else if(m.event==='App\\Events\\ChatMessageEvent'){try{
+        const d=typeof m.data==='string'?JSON.parse(m.data):m.data;
+        const text=String(d.content||'').replace(/\[emote:\d+:[^\]]*\]/g,'').trim();
+        if(text&&api.onMessage)api.onMessage((d.sender&&d.sender.username)||'؟',text,d);
+      }catch(_){}}
+    };
+    sock.onclose=ev=>{
+      if(ws!==sock||!want)return;
+      if(ev.code>=4000&&ev.code<4100){api.disconnect();error(`انقطع الاتصال (${ev.code})`);return}
+      retry++;status('wait','إعادة الاتصال...');
+      setTimeout(()=>{if(want&&ws===sock)open()},Math.min(30000,2000*retry));
+    };
+    clearTimeout(timeoutT);timeoutT=setTimeout(()=>{if(want)error('ما وصل رد من الشات — تأكد من اسم القناة أو رقم الغرفة')},10000);
+  }
+
+  api.connect=async function(channel,roomId){
+    if(want)api.disconnect();
+    slug=parseSlug(channel);let id=String(roomId||'').replace(/\D/g,'');chanId=null;
+    if(!slug&&!id){error('اكتب اسم القناة');return false}
+    status('wait','جاري الربط...');
+    if(slug&&!id){const c=await getChannel(slug);if(c){chanId=c.id;id=String(c.room)}else id=String(rooms()[slug]||'')}
+    if(!id){status('off','غير متصل');error(`ما قدرت أجيب رقم غرفة ${slug} — مرره يدوياً: connect('${slug}', رقم_الغرفة)`);return false}
+    if(slug)saveRoom(slug,id);
+    room=id;want=true;retry=0;keyIdx=0;
+    const k=await resolveKey();
+    if(k){pKey=k.key;pCluster=k.cluster;if(!KEYS.includes(pKey))KEYS.unshift(pKey);keyIdx=KEYS.indexOf(pKey)}
+    else{pKey=KEYS[0];pCluster='us2'}
+    open();return true;
+  };
+  api.disconnect=function(){want=false;clearTimeout(timeoutT);try{if(ws){ws.onclose=null;ws.close()}}catch(e){}ws=null;status('off','غير متصل')};
+  api.isConnected=()=>!!(ws&&ws.readyState===1&&want);
+  return api;
+})();
+</script>
+
+<script>
+// كل رسالة من الشات توصل هنا
+KickChat.onMessage = (user, text) => {
+  console.log(user + ': ' + text);
+  // حط منطق موقعك هنا
+};
+
+// حالة الاتصال: 'on' أو 'wait' أو 'off'
+KickChat.onStatus = (state, label) => console.log(label);
+
+// الأخطاء
+KickChat.onError = msg => console.warn(msg);
+
+// الربط
+KickChat.connect('Ryo19');
+</script>
 </body></html>
