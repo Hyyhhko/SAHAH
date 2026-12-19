@@ -133,20 +133,50 @@ window.KickChat=(function(){
 })();
 </script>
 
+<div style="margin:16px;padding:14px;border:1px solid #2a3a5c;border-radius:14px;background:#0f1a2e;color:#fff">
+  <div id="kickStatus" style="text-align:center;color:#facc15;margin-bottom:10px">جاري الربط...</div>
+  <b>المشاركين (<span id="joinCount">0</span>)</b>
+  <span style="color:#8aa;font-size:13px"> — اكتب في الشات: !دخول</span>
+  <div id="joinList" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div>
+  <button id="pickBtn" style="width:100%;padding:12px;border:0;border-radius:10px;background:#53b3f5;color:#0a1222;font-weight:bold;font-size:16px">اختيار عشوائي</button>
+  <div id="winner" style="margin-top:10px;font-size:18px;text-align:center"></div>
+</div>
+
 <script>
-// كل رسالة من الشات توصل هنا
+const joined = new Set();
+
+function renderJoin() {
+  document.getElementById('joinCount').textContent = joined.size;
+  document.getElementById('joinList').innerHTML =
+    [...joined].map(n => '<span style="padding:4px 10px;border-radius:999px;background:#1e2d4a">' + n + '</span>').join('');
+}
+
 KickChat.onMessage = (user, text) => {
-  console.log(user + ': ' + text);
-  // حط منطق موقعك هنا
+  text = text.trim().toLowerCase();
+  if ((text === '!دخول' || text === '!join') && !joined.has(user)) {
+    joined.add(user);
+    renderJoin();
+  }
 };
 
-// حالة الاتصال: 'on' أو 'wait' أو 'off'
-KickChat.onStatus = (state, label) => console.log(label);
+KickChat.onStatus = (state, label) => {
+  const s = document.getElementById('kickStatus');
+  s.textContent = label;
+  s.style.color = state === 'on' ? '#4ade80' : '#facc15';
+};
 
-// الأخطاء
-KickChat.onError = msg => console.warn(msg);
+KickChat.onError = msg => alert(msg);
 
-// الربط
+document.getElementById('pickBtn').onclick = () => {
+  if (!joined.size) return alert('ما فيه مشاركين');
+  const arr = [...joined];
+  const w = arr[Math.floor(Math.random() * arr.length)];
+  document.getElementById('winner').textContent = '🎯 الدور على: ' + w;
+  joined.delete(w);
+  renderJoin();
+  [...document.querySelectorAll('button')].find(b => b.textContent.includes('لف الروليت'))?.click();
+};
+
 KickChat.connect('Ryo19');
 </script>
 </body></html>
